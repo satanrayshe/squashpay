@@ -38,7 +38,7 @@ jobs:
           if-no-files-found: ignore
 
   node:
-    name: Bot and verifier (strict type check, node --test)
+    name: Bot and verifier (type check, node --test)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

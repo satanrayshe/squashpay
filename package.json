@@ -1,0 +1,17 @@
+{
+  "name": "mergebox",
+  "version": "0.1.0",
+  "description": "Merge-to-pay bounties for GitHub issues, escrowed on Stellar",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

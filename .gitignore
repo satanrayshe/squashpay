@@ -1,0 +1,8 @@
+node_modules/
+target/
+.env
+.env.*
+!.env.example
+dist/
+*.log
+.demo/

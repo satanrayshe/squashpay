@@ -8,7 +8,7 @@ Pay a Stellar bounty when the pull request that closes its issue is merged, from
 
 ```bash
 git clone https://github.com/satanrayshe/squashpay && cd squashpay
-npm ci && npm run demo     # Node 22.12 or later; about 80 seconds; no accounts, tokens or wallets needed
+npm ci && npm run demo     # Node 22.12 or later; about 90 seconds; no accounts, tokens or wallets needed
 ```
 
 ## What it does
@@ -42,7 +42,12 @@ Residual (propose to an address the attacker registered): proposal accepted 5/5,
 
 The refused attempts never reach the ledger: the network rejects them when the transaction is simulated, so they have an error code instead of a transaction hash. Every attempt that succeeded has its hash in the trace.
 
-What the key can still do, stated plainly: it can call any function of the escrow in the treasury's name. So an attacker who registers their own address on an open bounty can **propose** its release to themselves. That proposal is on-chain, shows up in the ledger as "release proposed", and pays only after the veto window. The maintainer's key vetoes it with one transaction and revokes the CI rule with another. If nobody vetoes inside the window, that one bounty is lost; the treasury is not. The same key can also veto pending releases and withdraw unclaimed bounties back to the treasury, which is a nuisance and moves no money out. Choose the veto window per bounty with this in mind (the CLI default is one hour).
+What the key can still do, stated plainly: it can call any function of the escrow in the treasury's name. So an attacker who registers their own address on an open bounty can **propose** its release to themselves, and can do that for every open bounty at once. What is exposed is therefore the sum of the open bounties, never the rest of the treasury. Each proposal is on-chain, shows up in the ledger as "release proposed", and pays only after that bounty's veto window. Two things stand in the way:
+
+- The bot's hourly sweep re-checks every pending release before finalizing it and withdraws any whose payee is not the address claimed on the issue, or whose pull request no longer passes the checks ([`sweep` in `src/bot.js`](src/bot.js), tested in [`test/bot.test.js`](test/bot.test.js)). This only helps while the attacker cannot also stop the workflow, and `finalize` is open to anyone once the window has passed.
+- The maintainer's key vetoes a proposal with one transaction and revokes the CI rule with another.
+
+So the veto window is the real control, and it has to be long enough for a person to notice. The CLI defaults to one hour and refuses less than ten minutes without `--short-veto`; the contract itself accepts any window, including zero. The same key can also veto pending releases and withdraw unclaimed bounties back to the treasury, which is a nuisance and moves no money out.
 
 ## How a payout is decided
 
@@ -87,11 +92,11 @@ One scripted session on [satanrayshe/squashpay-demo](https://github.com/satanray
 | [unmerged](https://github.com/satanrayshe/squashpay-demo/pull/34) | no | refuses | PR_MERGED, ISSUE_COMPLETED, CLOSED_BY_THIS_MERGE, MERGED_AFTER_FUNDING | refuses | open |
 
 Score: verifier 16/16, baseline 7/16; traps paid: verifier 0/11, baseline 9/11.
-Payouts: 5; merge to paid 52-69 s (median 53 s); network fee for propose + finalize 0.0406702-0.1139819 XLM (median 0.0406749).
-Runs: 49 workflow runs, 0 not successful.
+Paid at merge: 5 (the other 3 released bounties are traps: one was paid to the earlier pull request that really closed it, two were paid by the later sweep once the contributor had registered or added the trustline); merge to paid 52-69 s (median 53 s); network fee for propose + finalize 0.0406702-0.1139819 XLM (median 0.0406749).
+Runs: 49 workflow runs recorded, 0 not successful.
 <!-- /SESSION -->
 
-Each case links to its pull request, where the bot's comment is.
+Each case links to its pull request, where the bot's comment is. The session's bounties used a 30 second veto window so that it could finish in one sitting; merge to paid is that window plus about 25 seconds of workflow start-up and two transactions. With the default one-hour window a payout lands on the first sweep after the hour. Every pull request in the session was opened by the repository owner's account or by `github-actions[bot]`: it tests the machinery, not adoption.
 
 ### Dry run on real Stellar repositories
 
@@ -149,7 +154,7 @@ A maintainer taking part in a Wave can use both: Wave points reward the issue as
 
 - **Escrow contract** ([`contracts/escrow/src/lib.rs`](contracts/escrow/src/lib.rs)): one small contract, an event for every state change, 12 typed errors, 23 tests including authorization failures. `propose` needs the releaser's authorization and a payee that registered itself; `finalize` is open to anyone once the window has passed; `veto` and `cancel` belong to the funder; `refund` is open to anyone after the deadline.
 - **Treasury** ([`src/treasury.js`](src/treasury.js)): deploys the stock `stellar-accounts` v0.8 account from the [published testnet deployment](https://github.com/stellar/smart-account-kit/blob/main/docs/deployments-stellar-accounts-0.8-2026-10-25.md) and adds one context rule, `CallContract(escrow)`, for the CI key with an expiry ledger. No custom policy contract. The CI job signs authorization entries headlessly with [Smart Account Kit](https://github.com/stellar/smart-account-kit).
-- **Action** ([`action.yml`](action.yml), [`src/bot.js`](src/bot.js)): triggers on pushes to the default branch, so it runs in the repository's own context for fork pull requests too and never on a pull-request event. A scheduled sweep finalizes releases whose window has passed, refunds expired bounties, re-checks pending releases (a revert inside the window withdraws the proposal) and retries merges that were refused for something since fixed.
+- **Action** ([`action.yml`](action.yml), [`src/bot.js`](src/bot.js)): triggers on pushes to the default branch, so it runs in the repository's own context for fork pull requests too and never on a pull-request event. It only acts on bounties its own treasury funded, so a bounty somebody else creates naming that treasury is ignored. A scheduled sweep finalizes releases whose window has passed, refunds expired bounties, re-checks pending releases (a revert inside the window withdraws the proposal) and retries merges that were refused for something since fixed.
 - **Ledger** ([`web/`](web)): a static page that reads the contract directly. Contributors register from it; anyone can finalize a due payout or return an expired bounty; the CSV export is built from the same chain data.
 
 ## Try it
@@ -170,8 +175,8 @@ The demo exits non-zero unless one bounty was paid, one was refused and the trea
 |---|---|
 | `npm run demo` | The flow above |
 | `npm run drill` | The leaked-key drill, 5 repeats, writes `traces/drill-<time>.json` |
-| `npm test` | 67 tests of the verifier and the bot against in-memory stand-ins |
-| `npm run typecheck` | Strict TypeScript check of the JavaScript in `src/` and `bin/` |
+| `npm test` | 70 tests of the verifier and the bot against in-memory stand-ins |
+| `npm run typecheck` | TypeScript check of the JSDoc-typed JavaScript in `src/` and `bin/` (`strict`, with implicit `any` allowed) |
 | `cargo test` | 23 contract tests (needs Rust; CI runs them) |
 
 Environment variables (none is needed for the demo; none is ever committed):
@@ -235,7 +240,7 @@ Contributors comment `/claim G...` on the issue and register that address from t
 | Working product | `npm run demo`; CI job "Quickstart from a clean clone" in [Actions](https://github.com/satanrayshe/squashpay/actions/workflows/ci.yml); receipts on [closed pull requests](https://github.com/satanrayshe/squashpay-demo/pulls?q=is%3Apr+is%3Aclosed) and the [runs behind them](https://github.com/satanrayshe/squashpay-demo/actions); the [ledger](https://satanrayshe.github.io/squashpay/); [`traces/live-session.json`](traces/live-session.json) |
 | Innovation | Scoped CI authority: [`src/treasury.js`](src/treasury.js), [`scripts/drill.js`](scripts/drill.js), `traces/drill-*.json`; veto window and self-registered payees: `propose`, `veto`, `finalize`, `register` in [`contracts/escrow/src/lib.rs`](contracts/escrow/src/lib.rs) |
 | Market fit | [Where it fits](#where-it-fits); [`traces/dry-run.json`](traces/dry-run.json) on 1,000 real merged pull requests |
-| Code quality | [`.github/workflows/ci.yml`](.github/workflows/ci.yml): clippy with warnings as errors, rustfmt, 23 contract tests, strict type check, 67 bot tests, timed quickstart; typed inputs in [`action.yml`](action.yml) |
+| Code quality | [`.github/workflows/ci.yml`](.github/workflows/ci.yml): clippy with warnings as errors, rustfmt, 23 contract tests, type check, 70 bot tests, timed quickstart; the Action's inputs are declared in [`action.yml`](action.yml) |
 
 ### On testnet
 
@@ -267,6 +272,7 @@ Stand-ins and gaps:
 - `npm run demo` replays recorded GitHub answers with the two additions described above; unit tests use in-memory stand-ins for GitHub and the chain ([`src/testing/`](src/testing)).
 - The ledger's "Connect Varial" button is written against `@stellar/varial-sdk` 7.0 and has not been tested with the extension installed. The test-key path next to it is tested.
 - Refused attacks in the drill are rejected at simulation, so they are recorded with error codes, not transaction hashes.
+- No outside maintainer or contributor has used it yet. The demo repository's pull requests come from one account and the Actions bot.
 - Testnet only. Nothing here has been audited.
 
 Next:
@@ -279,6 +285,7 @@ Next:
 ## Limits
 
 - The bot decides what to propose; the contract cannot see GitHub. The veto window, the registered-payee rule and the fixed amount are what bound a wrong or malicious proposal.
+- Registering is open to anyone, and one registration stops the funder from cancelling until the deadline. That protects a contributor mid-work; it also lets a stranger lock a bounty in place for its full term. Keep deadlines as short as the work allows (the CLI default is 30 days).
 - A maintainer who wants to avoid paying can veto a legitimate release. What the contract guarantees the contributor is narrower: once they have registered, the funder cannot withdraw before the deadline, and nobody else can be paid without registering too.
 - Revert detection reads the 100 most recent commits on the default branch since the merge and the pull requests that reference it.
 - Smart Account Kit describes itself as ["unaudited integration software"](https://github.com/stellar/smart-account-kit#readme) and advises to "limit balances, signer permissions, policy allowances". That advice is the design here: a treasury that holds what the bounties need, and a CI signer limited to one contract.

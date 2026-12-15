@@ -367,3 +367,48 @@ test('a push to the default branch settles the pull requests its commits came fr
   assert.equal(await status(w, id), RELEASED);
   assert.deepEqual(await handleEvent(w.ctx, 'push', push('refs/heads/main')), []);
 });
+
+test('an issue linked in the sidebar, with no mention in the text, is paid at merge', async () => {
+  const w = world();
+  const id = await w.ready(7);
+  w.hub.pull(42, { author: 'alice', body: 'Tidy the parser', linked: [7] });
+  const [rec] = await onMerge(w.ctx, REPO, w.merged(42));
+  assert.equal(rec.kind, 'paid');
+  assert.equal(await status(w, id), RELEASED);
+});
+
+test('a release proposed to an address other than the claimed one is withdrawn, not finalized', async () => {
+  const w = world();
+  const treasury = { address: 'CTREASURY', signAuthEntry: async (e) => e };
+  w.ctx.as = treasury;
+  w.hub.issue(7, { assignees: ['alice'] });
+  const { value: id } = await w.chain.create(w.funder, { releaser: 'CTREASURY', token: 'CTOKEN', amount: 1n, repo: REPO, issue: 7, deadline: w.now() + DAY, vetoWindow: HOUR }, { as: treasury });
+  w.hub.comment(7, 'alice', `/claim ${w.alice.publicKey}`);
+  await w.chain.register(w.alice, id);
+  w.hub.tick(60);
+  w.hub.pull(42, { author: 'alice', body: 'Closes #7' });
+  w.merged(42);
+  // Someone holding the CI key registers their own address and proposes alice's real pull request to it.
+  const mallory = w.key();
+  await w.chain.register(mallory, id);
+  await w.chain.propose(w.ci, id, mallory.publicKey, 42, { as: treasury });
+  w.hub.tick(2 * HOUR);
+  const recs = await sweep(w.ctx, REPO);
+  assert.deepEqual(recs.map((r) => [r.kind, r.code]), [['withdrawn', 'PAYEE_IS_CLAIMANT']]);
+  assert.equal(await status(w, id), OPEN);
+  assert.match(w.hub.posted.at(-1).body, /not the address claimed on the issue/);
+});
+
+test('a bounty that names the treasury as releaser but was funded by someone else is ignored', async () => {
+  const w = world();
+  w.ctx.as = { address: 'CTREASURY', signAuthEntry: async (e) => e };
+  w.hub.issue(7, { assignees: ['alice'] });
+  const { value: id } = await w.chain.create(w.key(), { releaser: 'CTREASURY', token: 'CFAKEUSDC', amount: 1n, repo: REPO, issue: 7, deadline: w.now() + DAY });
+  w.hub.comment(7, 'alice', `/claim ${w.alice.publicKey}`);
+  await w.chain.register(w.alice, id);
+  w.hub.tick(60);
+  w.hub.pull(42, { author: 'alice', body: 'Closes #7' });
+  assert.deepEqual(await onMerge(w.ctx, REPO, w.merged(42)), []);
+  assert.deepEqual(await sweep(w.ctx, REPO), []);
+  assert.equal(await status(w, id), OPEN);
+});

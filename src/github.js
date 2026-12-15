@@ -53,6 +53,11 @@ export const QUERIES = Object.freeze({
     issueOrPullRequest(number: $issue) { __typename ... on Issue { ...IssueParts } }
   }
 }${ISSUE_PARTS}`,
+  Closing: `query Closing($owner: String!, $name: String!, $pr: Int!) {
+  repository(owner: $owner, name: $name) {
+    pullRequest(number: $pr) { closingIssuesReferences(first: 50) { nodes { number repository { nameWithOwner } } } }
+  }
+}`,
   RevertScan: `query RevertScan($owner: String!, $name: String!, $ref: String!, $since: GitTimestamp!) {
   repository(owner: $owner, name: $name) {
     ref(qualifiedName: $ref) { target { ... on Commit { history(first: 100, since: $since) { nodes { oid message } } } } }
@@ -240,6 +245,13 @@ export function makeGitHub(opts = {}) {
         issue,
         comments,
       };
+    },
+
+    /** Issues of this repository that GitHub lists as closed by a pull request, whether linked by keyword or by hand. @returns {Promise<number[]>} */
+    async closingIssues(repo, prNumber) {
+      const data = await transport.graphql('Closing', { ...split(repo), pr: prNumber });
+      const nodes = data.repository?.pullRequest?.closingIssuesReferences?.nodes ?? [];
+      return nodes.filter((n) => n.repository.nameWithOwner.toLowerCase() === repo.toLowerCase()).map((n) => n.number);
     },
 
     /** State, assignees, comments and merged referrers of one issue. */

@@ -20,7 +20,7 @@ Maintainer (key in SQUASHPAY_ADMIN_SECRET)
   treasury revoke <ruleId>              remove a rule (the kill switch for a CI key)
   treasury rules                        list the treasury's rules
   fund --repo o/r --issue N --amount A  lock a bounty        [--token xlm|usdc|C...] [--days 30]
-                                        [--veto 3600]        veto window in seconds
+                                        [--veto 3600]        veto window in seconds (600 or more, unless --short-veto)
                                         [--releaser G...]    plain CI key instead of the treasury
   veto <id> | cancel <id>               stop a pending release | withdraw an unclaimed bounty
 
@@ -128,9 +128,12 @@ const commands = {
     const token = await tokenId(chain, flags.token);
     const info = await chain.tokenInfo(token);
     const releaser = flags.releaser ?? as?.address ?? fail('pass --releaser G... (the CI key), or set SQUASHPAY_TREASURY to use a treasury');
+    const veto = Number(flags.veto ?? 3600);
+    // The veto window is the time the maintainer has to stop a release proposed with a stolen CI key.
+    if (!(veto >= 600) && !flags['short-veto']) fail('--veto is below 600 seconds: too short for a person to react to a release they did not expect. Pass --short-veto to accept that (demos, tests).');
     const tx = await chain.create(
       signer,
-      { releaser, token, amount: toUnits(flag('amount'), info.decimals), repo: flag('repo'), issue: Number(flag('issue')), deadline: (await chain.now()) + Math.round(Number(flags.days ?? 30) * 86400), vetoWindow: Number(flags.veto ?? 3600) },
+      { releaser, token, amount: toUnits(flag('amount'), info.decimals), repo: flag('repo'), issue: Number(flag('issue')), deadline: (await chain.now()) + Math.round(Number(flags.days ?? 30) * 86400), vetoWindow: veto },
       { as },
     );
     done(`bounty ${tx.value}: ${flags.amount} ${info.symbol} locked for ${flags.repo}#${flags.issue}`, tx, chain);

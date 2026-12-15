@@ -140,7 +140,7 @@ for (const [name, title] of [['pay', 'Merge 1: a pull request that closes its is
   console.log(dim(`   "${c.title}"  ${c.url}`));
   console.log(dim(`   really merged ${c.mergedAt}; the demo shifts every timestamp so the merge follows the bounty`));
   const before = await chain.balance(xlm, contributor.address);
-  const [record] = await onMerge(ctx, c.repo, { number: c.pr, title: c.title, body: c.body });
+  const [record] = await onMerge(ctx, c.repo, { number: c.pr, title: c.title, body: c.body, closes: live ? undefined : [] });
   results[name] = record;
   const verdict = record.facts ? (await import('../src/verifier.js')).decide(record.facts) : null;
   for (const check of verdict?.checks ?? []) console.log(`   ${check.ok ? 'pass' : bold('FAIL')}  ${check.id.padEnd(22)} ${dim(check.detail)}`);

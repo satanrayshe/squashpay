@@ -30,8 +30,8 @@ if (files.includes('live-session.json')) {
   const secs = pays.map((c) => c.payout.secondsFromMergeToPaid).sort((a, b) => a - b);
   const fees = pays.map((c) => Number(c.payout.feeStroops) / 1e7).sort((a, b) => a - b);
   const mid = (a) => a[Math.floor(a.length / 2)];
-  console.log(`Payouts: ${pays.length}; merge to paid ${secs[0]}-${secs.at(-1)} s (median ${mid(secs)} s); network fee for propose + finalize ${fees[0]}-${fees.at(-1)} XLM (median ${mid(fees)}).`);
-  console.log(`Runs: ${s.runs.length} workflow runs, ${s.runs.filter((r) => r.conclusion !== 'success').length} not successful.\n`);
+  console.log(`Paid at merge: ${pays.length} (the other ${s.cases.filter((c) => c.finalStatus === 'released').length - pays.length} released bounties are traps: one was paid to the earlier pull request that really closed it, two were paid by the later sweep once the contributor had registered or added the trustline); merge to paid ${secs[0]}-${secs.at(-1)} s (median ${mid(secs)} s); network fee for propose + finalize ${fees[0]}-${fees.at(-1)} XLM (median ${mid(fees)}).`);
+  console.log(`Runs: ${s.runs.length} workflow runs recorded, ${s.runs.filter((r) => r.conclusion !== 'success').length} not successful.\n`);
 }
 
 if (files.includes('dry-run.json')) {

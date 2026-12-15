@@ -12,6 +12,7 @@ const txLink = (env, tx) => `[\`${tx.hash.slice(0, 12)}...\`](${env.chain.txUrl(
 
 /** What each failed check means for the person reading the refusal. */
 const ADVICE = {
+  PAYEE_IS_CLAIMANT: 'This bot did not make that proposal. Check who holds the CI key and replace it (`treasury revoke`, then `treasury allow-ci` with a new key).',
   PR_MERGED: 'Nothing is paid until the pull request is merged.',
   DEFAULT_BRANCH: 'Bounties pay for work that lands on the default branch.',
   CLOSING_REFERENCE: 'Put a closing keyword such as `Closes #N` in the pull request description before it merges.',

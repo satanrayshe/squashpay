@@ -26,6 +26,7 @@ export function fakeGitHub(repo, opts = {}) {
   const item = (n) => items.get(Number(n)) ?? null;
   const repoRef = { nameWithOwner: repo };
 
+  const closes = (pr) => [...new Set([...closingRefs(`${pr.title}\n${pr.body}`, repo), ...(pr.linked ?? [])])];
   const api = {
     repo,
     posted,
@@ -57,8 +58,9 @@ export function fakeGitHub(repo, opts = {}) {
       it.events.push({ __typename: 'ReopenedEvent', createdAt: iso() });
       return api;
     },
-    pull(number, { author, title = `PR ${number}`, body = '', base = defaultBranch }) {
-      const pr = { number, kind: 'pull', title, body, author, base, merged: false, mergedAt: null, mergeSha: null, comments: [], xrefs: [] };
+    /** `linked`: issues attached in the sidebar, which GitHub closes on merge without any keyword in the text. */
+    pull(number, { author, title = `PR ${number}`, body = '', base = defaultBranch, linked = [] }) {
+      const pr = { number, kind: 'pull', title, body, author, base, merged: false, mergedAt: null, mergeSha: null, comments: [], xrefs: [], linked };
       items.set(number, pr);
       for (const n of mentions(`${title}\n${body}`, repo)) if (item(n) && n !== number) item(n).xrefs.push(pr);
       return api;
@@ -71,7 +73,7 @@ export function fakeGitHub(repo, opts = {}) {
       commits.push({ oid: pr.mergeSha, at: clock, branch: pr.base, message: `${pr.title} (#${number})\n\n${pr.body}` });
       if (pr.base === defaultBranch) {
         clock += 1;
-        for (const n of closingRefs(`${pr.title}\n${pr.body}`, repo)) {
+        for (const n of closes(pr)) {
           const target = item(n);
           if (target?.kind === 'issue' && target.state === 'OPEN') api.close(n, 'COMPLETED', { __typename: 'PullRequest', number, repository: repoRef });
         }
@@ -113,13 +115,18 @@ export function fakeGitHub(repo, opts = {}) {
                       author: { login: pr.author },
                       mergeCommit: pr.mergeSha ? { oid: pr.mergeSha } : null,
                       // GitHub links closing keywords only for pull requests that target the default branch.
-                      closingIssuesReferences: { nodes: pr.base === defaultBranch ? closingRefs(`${pr.title}\n${pr.body}`, repo).filter((n) => item(n)?.kind === 'issue').map((n) => ({ number: n, repository: repoRef })) : [] },
+                      closingIssuesReferences: { nodes: pr.base === defaultBranch ? closes(pr).filter((n) => item(n)?.kind === 'issue').map((n) => ({ number: n, repository: repoRef })) : [] },
                       xrefs: { nodes: pr.xrefs.map(source) },
                     }
                   : null,
               issueOrPullRequest: issueNode(item(v.issue)),
             },
           };
+        }
+        if (operation === 'Closing') {
+          const pr = item(v.pr);
+          const linked = pr?.kind === 'pull' && pr.base === defaultBranch ? closes(pr) : [];
+          return { repository: { pullRequest: pr?.kind === 'pull' ? { closingIssuesReferences: { nodes: linked.filter((n) => item(n)?.kind === 'issue').map((n) => ({ number: n, repository: repoRef })) } } : null } };
         }
         if (operation === 'IssueThread') {
           const it = item(v.issue);

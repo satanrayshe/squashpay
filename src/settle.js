@@ -115,9 +115,20 @@ function closePending(facts, verdict) {
   return age < 120 && verdict.failed.every((id) => id === 'ISSUE_COMPLETED' || id === 'CLOSED_BY_THIS_MERGE');
 }
 
-/** Bounties on `repo#issue` in one of `statuses` that name this bot's releaser. */
+/**
+ * Whether a bounty is this bot's to act on: it names the bot's releaser and,
+ * when that releaser is a treasury, the treasury also funded it. Anyone can
+ * create a bounty that names somebody else's treasury as releaser; the bot
+ * neither advertises nor settles those.
+ */
+export function isOurs(ctx, bounty) {
+  const releaser = releaserAddress(ctx);
+  if (!releaser) return true;
+  return bounty.releaser === releaser && (!ctx.as || bounty.funder === releaser);
+}
+
+/** Bounties on `repo#issue` in one of `statuses` that are this bot's to act on. */
 export async function ourBounties(ctx, repo, issue, /** @type {number[]} */ statuses = [STATUS.OPEN]) {
   const all = await ctx.chain.forIssue(repo, issue);
-  const releaser = releaserAddress(ctx);
-  return all.filter((b) => statuses.includes(b.status) && (!releaser || b.releaser === releaser));
+  return all.filter((b) => statuses.includes(b.status) && isOurs(ctx, b));
 }

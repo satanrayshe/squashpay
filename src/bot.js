@@ -4,7 +4,7 @@
 import { parseClaim, resolveClaim } from './claims.js';
 import { mentions } from './keywords.js';
 import * as msg from './messages.js';
-import { clock, finalizeWhenDue, gatherFacts, ourBounties, releaserAddress, settleBounty } from './settle.js';
+import { clock, finalizeWhenDue, gatherFacts, isOurs, ourBounties, releaserAddress, settleBounty } from './settle.js';
 import { STATUS, decide, decideNaive } from './verifier.js';
 
 /**
@@ -111,9 +111,14 @@ export async function onPush(ctx, repo, payload) {
   return records;
 }
 
-/** A pull request was merged: settle every open bounty on the issues it mentions. */
+/**
+ * A pull request was merged: settle every open bounty on the issues it
+ * mentions or that GitHub lists as closed by it (a link made in the sidebar
+ * leaves no mention in the text).
+ */
 export async function onMerge(ctx, repo, pull) {
-  const issues = mentions(`${pull.title}\n${pull.body ?? ''}`, repo).filter((n) => n !== pull.number).slice(0, 10);
+  const linked = pull.closes ?? (await ctx.gh.closingIssues(repo, pull.number));
+  const issues = [...new Set([...linked, ...mentions(`${pull.title}\n${pull.body ?? ''}`, repo)])].filter((n) => n !== pull.number).slice(0, 10);
   const records = [];
   for (const issue of issues) {
     const all = await ourBounties(ctx, repo, issue, [STATUS.OPEN, STATUS.PROPOSED, STATUS.RELEASED]);
@@ -168,14 +173,20 @@ async function settleAndReport(ctx, repo, pr, bounty, existingComments) {
 export async function sweep(ctx, repo) {
   const now = await clock(ctx);
   const releaser = releaserAddress(ctx);
-  const mine = (await ctx.chain.all()).filter((b) => (b.status === STATUS.OPEN || b.status === STATUS.PROPOSED) && b.repo.toLowerCase() === repo.toLowerCase() && b.releaser === releaser);
+  const mine = (await ctx.chain.all()).filter((b) => (b.status === STATUS.OPEN || b.status === STATUS.PROPOSED) && b.repo.toLowerCase() === repo.toLowerCase() && isOurs(ctx, b));
   const records = [];
   for (const bounty of mine) {
     const base = { repo, issue: bounty.issue, bounty: bounty.id };
     if (bounty.status === STATUS.PROPOSED) {
       // Look again before the money moves: a revert inside the veto window changes the answer.
       const facts = await gatherFacts(ctx, repo, bounty.pr, bounty.issue, { ...bounty, status: STATUS.OPEN });
-      const verdict = decide(facts);
+      let verdict = decide(facts);
+      // The proposal on-chain must be the one this bot would make: same pull request facts, same payee.
+      // Anything else was proposed by someone else holding the key, and is withdrawn.
+      if (verdict.pay && bounty.payee !== facts.claim?.address) {
+        const check = { id: 'PAYEE_IS_CLAIMANT', ok: false, detail: `the release was proposed to ${bounty.payee}, which is not the address claimed on the issue` };
+        verdict = { pay: false, code: check.id, checks: [...verdict.checks, check], failed: [check.id] };
+      }
       const record = { ...base, pr: bounty.pr, code: verdict.code, failed: verdict.failed, naive: decideNaive(facts).pay ? 'pay' : 'refuse', facts: ctx.trace ? facts : undefined };
       if (!verdict.pay) {
         const canVeto = bounty.funder === releaser;

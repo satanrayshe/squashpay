@@ -2,7 +2,7 @@
 // verdict. This is the only place where a release is proposed.
 
 import { fromUnits } from './chain.js';
-import { resolveClaim } from './claims.js';
+import { parseClaim, resolveClaim } from './claims.js';
 import { STATUS, decide } from './verifier.js';
 
 /**
@@ -13,6 +13,7 @@ import { STATUS, decide } from './verifier.js';
  * @property {import('./chain.js').Authorizer} [as]       set when the releaser is a treasury account the CI key signs for
  * @property {boolean} [openClaims]
  * @property {boolean} [dryRun]       decide but never send a transaction
+ * @property {boolean} [trace]        keep the facts behind each decision in the returned records
  * @property {number} [maxWait]       longest veto window (seconds) to wait out inside one run; default 90
  * @property {(ms: number) => Promise<void>} [sleep]
  * @property {() => number|Promise<number>} [now]   unix seconds; defaults to the latest ledger's close time
@@ -42,6 +43,7 @@ export async function gatherFacts(ctx, repo, prNumber, issueNumber, bounty) {
     issue: g.issue,
     claim,
     claimProblem: problem,
+    anyClaim: g.comments.some((c) => !c.bot && parseClaim(c.body).kind === 'claim'),
     bounty: bounty
       ? { id: bounty.id, status: bounty.status, deadline: bounty.deadline, created: bounty.created, vetoWindow: bounty.vetoWindow, amount: fromUnits(bounty.amount, info.decimals), symbol: info.symbol }
       : null,

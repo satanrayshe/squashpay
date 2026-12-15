@@ -89,6 +89,27 @@ export function refusal(o, env) {
   ].join('\n');
 }
 
+/**
+ * A pending release that no longer passes the checks (for example the merge
+ * was reverted inside the veto window).
+ * @param {{bounty: import('./chain.js').Bounty, verdict: any, tx: import('./chain.js').TxResult|null, issue: number}} p
+ */
+export function withdrawn(p, env) {
+  const failed = p.verdict.checks.filter((c) => !c.ok);
+  return [
+    p.tx ? '### Bounty release withdrawn' : '### Bounty release should be vetoed',
+    '',
+    `The release of bounty ${p.bounty.id} was proposed for this pull request, but it no longer passes:`,
+    '',
+    ...failed.map((c) => `- \`${c.id}\` ${c.detail}. ${ADVICE[c.id] ?? ''}`),
+    '',
+    p.tx ? `The proposal was vetoed before its window ended (${txLink(env, p.tx)}). The bounty is open again for #${p.issue}.` : `The funder can veto it until ${when(p.bounty.payableAt)}: \`npx squashpay veto ${p.bounty.id}\`.`,
+    '',
+    footer(env),
+    marker('withdrawn', p.bounty.id, p.bounty.pr),
+  ].join('\n');
+}
+
 /** Every check passed, but a transaction failed. */
 export function payoutFailed(o, env) {
   const b = o.facts.bounty;

@@ -14,6 +14,7 @@ import { ciAuthorizer, findCiRule } from './treasury.js';
  *   GITHUB_TOKEN            token that can read the repository and comment
  *   SQUASHPAY_OPEN_CLAIMS   "true" lets the first claimer hold an unassigned issue
  *   SQUASHPAY_MAX_WAIT      longest veto window, in seconds, to wait out in one run
+ *   SQUASHPAY_TRACE_FILE    write every decision, with the facts behind it, to this JSON file
  *
  * @param {NodeJS.ProcessEnv} env
  * @param {{dryRun?: boolean, transport?: import('./github.js').Transport}} [opts]
@@ -32,6 +33,7 @@ export async function botContext(env, opts = {}) {
     openClaims: env.SQUASHPAY_OPEN_CLAIMS === 'true',
     dashboardUrl: cfg.dashboardUrl,
     maxWait: env.SQUASHPAY_MAX_WAIT ? Number(env.SQUASHPAY_MAX_WAIT) : 90,
+    trace: Boolean(env.SQUASHPAY_TRACE_FILE),
   };
   if (env.SQUASHPAY_CI_SECRET) {
     ctx.signer = keypairSigner(env.SQUASHPAY_CI_SECRET);

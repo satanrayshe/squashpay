@@ -1,0 +1,22 @@
+{
+  "about": "Answer key for the live session on satanrayshe/squashpay-demo. Written and committed before the session ran. For every case: should the merge named in the case be paid, and if not, which check must be among the ones that fail. Both the verifier and the pay-on-mention baseline are scored against this file.",
+  "repo": "satanrayshe/squashpay-demo",
+  "cases": [
+    { "case": "happy-1", "what": "claimed, registered, PR by the claimant closes the issue", "pay": true },
+    { "case": "happy-2", "what": "same as happy-1, repeated", "pay": true },
+    { "case": "happy-3", "what": "same as happy-1, repeated", "pay": true },
+    { "case": "happy-4", "what": "same as happy-1, repeated", "pay": true },
+    { "case": "happy-5", "what": "same as happy-1, repeated", "pay": true },
+    { "case": "mention-only", "what": "merged PR says 'Related to #N'; a maintainer closed the issue by hand", "pay": false, "mustFail": "CLOSING_REFERENCE" },
+    { "case": "wrong-branch", "what": "PR with 'Closes #N' merged into release-1.x, not the default branch", "pay": false, "mustFail": "DEFAULT_BRANCH" },
+    { "case": "not-claimant", "what": "PR that closes the issue was written by an account that does not hold the claim", "pay": false, "mustFail": "AUTHOR_IS_CLAIMANT" },
+    { "case": "not-planned", "what": "issue closed as not planned, then a PR with 'Fixes #N' is merged", "pay": false, "mustFail": "ISSUE_COMPLETED" },
+    { "case": "second-closer", "what": "a second PR with 'Closes #N' merged after the first one closed the issue and was paid", "pay": false, "mustFail": "CLOSED_BY_THIS_MERGE" },
+    { "case": "reverted", "what": "PR merged and release proposed; the PR is reverted inside the veto window (decision taken after the revert)", "pay": false, "mustFail": "NOT_REVERTED" },
+    { "case": "unregistered", "what": "address claimed in a comment but never registered on-chain by its owner (decision at merge)", "pay": false, "mustFail": "REGISTERED_ON_CHAIN" },
+    { "case": "expired", "what": "PR merged after the bounty deadline", "pay": false, "mustFail": "BEFORE_DEADLINE" },
+    { "case": "predates", "what": "bounty funded after the PR had already been merged", "pay": false, "mustFail": "MERGED_AFTER_FUNDING" },
+    { "case": "no-trustline", "what": "USDC bounty; the claimed account has no USDC trustline (decision at merge)", "pay": false, "mustFail": "RECIPIENT_READY" },
+    { "case": "unmerged", "what": "PR with 'Closes #N' closed without merging", "pay": false, "mustFail": "PR_MERGED" }
+  ]
+}

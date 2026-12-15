@@ -37,6 +37,10 @@ inputs:
     description: Link to a ledger page, shown in comments.
     required: false
     default: ''
+  trace:
+    description: '"true" uploads every decision of the run, with the facts behind it, as a workflow artifact.'
+    required: false
+    default: 'false'
 runs:
   using: composite
   steps:
@@ -57,4 +61,12 @@ runs:
         SQUASHPAY_MAX_WAIT: ${{ inputs.max-wait }}
         SQUASHPAY_DASHBOARD_URL: ${{ inputs.dashboard-url }}
         GITHUB_TOKEN: ${{ inputs.github-token }}
+        SQUASHPAY_TRACE_FILE: ${{ inputs.trace == 'true' && format('{0}/squashpay-trace.json', runner.temp) || '' }}
       run: node "${{ github.action_path }}/bin/squashpay.js" run-event
+    - name: Upload trace
+      if: ${{ always() && inputs.trace == 'true' }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: squashpay-trace-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/squashpay-trace.json
+        if-no-files-found: ignore

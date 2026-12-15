@@ -15,6 +15,7 @@ function good(overrides = {}) {
     issue: { number: 7, isPullRequest: false, state: 'closed', stateReason: 'completed', assignees: ['alice'], closedAt: at(1001), closedBy: { pr: 42 } },
     claim: { login: 'alice', address: ADDR, commentId: 1 },
     claimProblem: null,
+    anyClaim: true,
     bounty: { id: 1, status: 0, deadline: T + 86400, created: T, vetoWindow: 3600, amount: '25', symbol: 'USDC' },
     registered: true,
     recipient: { ok: true, detail: 'ok' },
@@ -84,4 +85,5 @@ test('the naive baseline pays on any mention with an open bounty', () => {
   assert.equal(decideNaive(good({ pr: { body: 'no reference' } })).pay, false);
   assert.equal(decideNaive(good({ bounty: { status: 3 } })).pay, false);
   assert.equal(decideNaive(good({ pr: { merged: false } })).pay, false);
+  assert.equal(decideNaive(good({ anyClaim: false })).pay, false);
 });

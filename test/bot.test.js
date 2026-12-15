@@ -311,3 +311,46 @@ test('unmerged pull requests and unrelated events do nothing', async () => {
   assert.deepEqual(await handleEvent(w.ctx, 'push', { repository: { full_name: REPO } }), []);
   assert.equal(w.hub.posted.length, 0);
 });
+
+test('a revert inside the veto window withdraws the release', async () => {
+  const w = world();
+  // The treasury funds and releases, so the bot's key may veto in its name.
+  const treasury = { address: 'CTREASURY', signAuthEntry: async (e) => e };
+  w.ctx.as = treasury;
+  w.hub.issue(7, { assignees: ['alice'] });
+  const { value: id } = await w.chain.create(w.ci, { releaser: 'CTREASURY', token: 'CTOKEN', amount: 250_000_000n, repo: REPO, issue: 7, deadline: w.now() + DAY, vetoWindow: HOUR }, { as: treasury });
+  w.hub.comment(7, 'alice', `/claim ${w.alice.publicKey}`);
+  await w.chain.register(w.alice, id);
+  w.hub.tick(60);
+  w.hub.pull(42, { author: 'alice', body: 'Closes #7' });
+  const [rec] = await onMerge(w.ctx, REPO, w.merged(42));
+  assert.equal(rec.kind, 'proposed');
+  assert.equal(rec.naive, 'pay');
+
+  w.hub.tick(300);
+  w.hub.revert(42, 43);
+  w.hub.tick(60);
+  const [again] = await sweep(w.ctx, REPO);
+  assert.equal(again.kind, 'withdrawn');
+  assert.deepEqual(again.failed, ['NOT_REVERTED']);
+  assert.equal(await status(w, id), OPEN);
+  assert.match(w.hub.posted.at(-1).body, /Bounty release withdrawn/);
+
+  w.hub.tick(2 * HOUR);
+  assert.deepEqual((await sweep(w.ctx, REPO)).map((r) => r.kind), ['vetoed-earlier']);
+});
+
+test('a later pull request on an already settled bounty is recorded but not commented', async () => {
+  const w = world();
+  await w.ready(7);
+  w.hub.pull(42, { author: 'alice', body: 'Closes #7' });
+  w.hub.pull(43, { author: 'alice', body: 'Closes #7' });
+  await onMerge(w.ctx, REPO, w.merged(42));
+  const posts = w.hub.posted.length;
+  w.hub.tick(600);
+  const [rec] = await onMerge(w.ctx, REPO, w.merged(43));
+  assert.equal(rec.kind, 'refused');
+  assert.deepEqual(rec.failed, ['CLOSED_BY_THIS_MERGE', 'BOUNTY_OPEN']);
+  assert.equal(rec.naive, 'refuse');
+  assert.equal(w.hub.posted.length, posts);
+});

@@ -44,6 +44,7 @@ export const STATUS_NAMES = Object.freeze(['open', 'release pending', 'released'
  * @property {IssueFacts} issue
  * @property {import('./claims.js').Claim|null} claim
  * @property {string|null} claimProblem
+ * @property {boolean} anyClaim           somebody, whoever it is, posted a valid `/claim` on the issue
  * @property {BountyFacts|null} bounty
  * @property {boolean} registered        the claimed address registered itself on-chain for this bounty
  * @property {{ok: boolean, code?: string, detail?: string}|null} recipient
@@ -169,9 +170,9 @@ export function decide(f) {
 }
 
 /**
- * The baseline: pay whenever a merged pull request mentions the issue and an
- * open bounty exists. This is what a hand-rolled webhook or a "pay on merge"
- * script does.
+ * The baseline: when a merged pull request mentions the issue and the bounty
+ * is open, pay whatever address was claimed on the issue. This is what a
+ * hand-rolled webhook or a "pay on merge" script does.
  * @param {Facts} f
  * @returns {{pay: boolean, code: string}}
  */
@@ -179,6 +180,7 @@ export function decideNaive(f) {
   if (!f.pr.merged) return { pay: false, code: 'PR_MERGED' };
   if (!mentions(`${f.pr.title}\n${f.pr.body}`, f.repo).includes(f.issue.number)) return { pay: false, code: 'NO_MENTION' };
   if (f.bounty?.status !== STATUS.OPEN) return { pay: false, code: 'BOUNTY_OPEN' };
+  if (!f.anyClaim) return { pay: false, code: 'NO_ADDRESS' };
   return { pay: true, code: 'PAY' };
 }
 

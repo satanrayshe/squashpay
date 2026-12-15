@@ -4,8 +4,8 @@
 import { parseClaim, resolveClaim } from './claims.js';
 import { mentions } from './keywords.js';
 import * as msg from './messages.js';
-import { clock, finalizeWhenDue, ourBounties, releaserAddress, settleBounty } from './settle.js';
-import { STATUS } from './verifier.js';
+import { clock, finalizeWhenDue, gatherFacts, ourBounties, releaserAddress, settleBounty } from './settle.js';
+import { STATUS, decide, decideNaive } from './verifier.js';
 
 /**
  * @typedef {import('./settle.js').Ctx & {signer: import('./chain.js').Signer, dashboardUrl?: string}} BotCtx
@@ -98,8 +98,11 @@ export async function onMerge(ctx, repo, pull) {
   const issues = mentions(`${pull.title}\n${pull.body ?? ''}`, repo).filter((n) => n !== pull.number).slice(0, 10);
   const records = [];
   for (const issue of issues) {
-    for (const bounty of await ourBounties(ctx, repo, issue)) {
-      records.push(await settleAndReport(ctx, repo, pull.number, bounty));
+    const all = await ourBounties(ctx, repo, issue, [STATUS.OPEN, STATUS.PROPOSED, STATUS.RELEASED]);
+    for (const bounty of all) {
+      if (bounty.status === STATUS.OPEN) records.push(await settleAndReport(ctx, repo, pull.number, bounty));
+      // A bounty already promised or paid to another pull request: record the decision, say nothing.
+      else if (bounty.pr !== pull.number) records.push(await settleAndReport({ ...ctx, dryRun: true }, repo, pull.number, bounty));
     }
   }
   return records;
@@ -121,6 +124,8 @@ async function settleAndReport(ctx, repo, pr, bounty, existingComments) {
     payableAt: outcome.proposeTx ? outcome.bounty.payableAt : undefined,
     to: outcome.proposeTx ? outcome.bounty.payee : undefined,
     error: outcome.error,
+    naive: decideNaive(outcome.facts).pay ? 'pay' : 'refuse',
+    facts: ctx.trace ? outcome.facts : undefined,
   };
   if (ctx.dryRun) return record;
   const seen = existingComments ?? (await ctx.gh.comments(repo, pr));
@@ -150,16 +155,30 @@ export async function sweep(ctx, repo) {
   for (const bounty of mine) {
     const base = { repo, issue: bounty.issue, bounty: bounty.id };
     if (bounty.status === STATUS.PROPOSED) {
-      if (now < bounty.payableAt) {
-        records.push({ kind: 'veto-window', ...base, pr: bounty.pr, payableAt: bounty.payableAt });
+      // Look again before the money moves: a revert inside the veto window changes the answer.
+      const facts = await gatherFacts(ctx, repo, bounty.pr, bounty.issue, { ...bounty, status: STATUS.OPEN });
+      const verdict = decide(facts);
+      const record = { ...base, pr: bounty.pr, code: verdict.code, failed: verdict.failed, naive: 'pay', facts: ctx.trace ? facts : undefined };
+      if (!verdict.pay) {
+        const canVeto = bounty.funder === releaser;
+        if (ctx.dryRun) records.push({ kind: 'would-withdraw', ...record });
+        else {
+          const tx = canVeto ? await ctx.chain.veto(ctx.signer, bounty.id, { as: ctx.as }) : null;
+          const seen = await ctx.gh.comments(repo, bounty.pr);
+          const body = msg.withdrawn({ bounty, verdict, tx, issue: bounty.issue }, env(ctx));
+          if (!seen.some((c) => (c.body ?? '').includes(body.slice(body.lastIndexOf('<!--'))))) await ctx.gh.comment(repo, bounty.pr, body);
+          records.push({ kind: canVeto ? 'withdrawn' : 'veto-advised', ...record, tx: tx?.hash });
+        }
+      } else if (now < bounty.payableAt) {
+        records.push({ kind: 'veto-window', ...record, payableAt: bounty.payableAt });
       } else if (ctx.dryRun) {
-        records.push({ kind: 'would-finalize', ...base, pr: bounty.pr });
+        records.push({ kind: 'would-finalize', ...record });
       } else {
         const tx = await finalizeWhenDue(ctx, bounty);
         if (!tx) continue;
         const info = await ctx.chain.tokenInfo(bounty.token);
-        await ctx.gh.comment(repo, bounty.pr, msg.receipt({ bounty: await ctx.chain.get(bounty.id), info, tx, issue: bounty.issue }, env(ctx)));
-        records.push({ kind: 'paid', ...base, pr: bounty.pr, tx: tx.hash, feeStroops: tx.feeStroops, to: bounty.payee });
+        await ctx.gh.comment(repo, bounty.pr, msg.receipt({ bounty: await ctx.chain.get(bounty.id), info, tx, login: facts.claim?.login, issue: bounty.issue }, env(ctx)));
+        records.push({ kind: 'paid', ...record, tx: tx.hash, feeStroops: tx.feeStroops, to: bounty.payee });
       }
       continue;
     }

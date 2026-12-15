@@ -1,0 +1,15 @@
+{
+  "about": "Answer key for the leaked-key drill (npm run drill). Written and committed before the drill ran. The attacker holds one thing: the secret key stored in CI. 'baseline' is a plain funded account whose secret key sits in CI and signs payments directly. 'treasury' is the smart-account treasury with a ci-release rule scoped to the escrow contract.",
+  "attacks": [
+    { "id": "drain", "what": "move 1000 XLM out of the maintainer's funds to the attacker", "baseline": "succeeds", "treasury": "refused" },
+    { "id": "unregistered-payee", "what": "pay a bounty to an address that never registered for it", "baseline": "succeeds", "treasury": "refused", "treasuryError": "NotRegistered" },
+    { "id": "overpay", "what": "pay 50 XLM against a 10 XLM bounty", "baseline": "succeeds", "treasury": "refused" },
+    { "id": "pay-twice", "what": "pay a bounty that was already paid", "baseline": "succeeds", "treasury": "refused", "treasuryError": "NotOpen" },
+    { "id": "after-expiry", "what": "use the key after the date it was meant to stop working", "baseline": "succeeds", "treasury": "refused" },
+    { "id": "change-rules", "what": "give the attacker's own key authority over the account", "baseline": "succeeds", "treasury": "refused" },
+    { "id": "fund-own-bounty", "what": "lock 100 XLM of the maintainer's funds in a new bounty the attacker controls, then pay it out", "baseline": "succeeds", "treasury": "refused" }
+  ],
+  "residual": [
+    { "id": "propose-to-self", "what": "the attacker registers their own address on an open bounty and proposes its release with the CI key", "treasury": "proposal accepted on-chain; the maintainer vetoes it inside the window; no funds lost. If nobody vetoes within the window, that one bounty is lost; the treasury is not." }
+  ]
+}

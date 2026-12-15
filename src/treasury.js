@@ -57,23 +57,35 @@ export async function deployTreasury(chain, payer, adminPublicKey) {
 }
 
 /**
+ * Sign as the treasury with one key under one rule, with no client-side
+ * checks at all. The account contract decides on-chain whether the rule lets
+ * that key do what the entry asks. The leaked-key drill uses this to act as
+ * an attacker who holds a key and does not care what a polite client refuses.
+ * @param {string} treasury  C... address
+ * @param {string} secret
+ * @param {number} ruleId
+ * @returns {import('./chain.js').Authorizer}
+ */
+export function keyAuthorizer(treasury, secret, ruleId, networkPassphrase) {
+  const signer = ed25519(secret);
+  return {
+    address: treasury,
+    async signAuthEntry(entry, expirationLedger) {
+      const ruleIds = Array(contexts(entry.rootInvocation)).fill(ruleId);
+      const { authDigest } = computeEntryAuthDigest(networkPassphrase, entry, expirationLedger, ruleIds, SCHEME);
+      return withSignature(entry, expirationLedger, ruleIds, signer.signer, signer.signAuthDigest(authDigest));
+    },
+  };
+}
+
+/**
  * The maintainer acting as the treasury. Signs under the Default rule, so it
  * can authorize anything, including changes to the account itself.
  * @param {string} treasury  C... address
  * @param {string} adminSecret
  * @returns {import('./chain.js').Authorizer}
  */
-export function adminAuthorizer(treasury, adminSecret, networkPassphrase) {
-  const signer = ed25519(adminSecret);
-  return {
-    address: treasury,
-    async signAuthEntry(entry, expirationLedger) {
-      const ruleIds = Array(contexts(entry.rootInvocation)).fill(ADMIN_RULE);
-      const { authDigest } = computeEntryAuthDigest(networkPassphrase, entry, expirationLedger, ruleIds, SCHEME);
-      return withSignature(entry, expirationLedger, ruleIds, signer.signer, signer.signAuthDigest(authDigest));
-    },
-  };
-}
+export const adminAuthorizer = (treasury, adminSecret, networkPassphrase) => keyAuthorizer(treasury, adminSecret, ADMIN_RULE, networkPassphrase);
 
 /**
  * The CI key acting as the treasury under one context rule. Uses the kit's

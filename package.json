@@ -5,7 +5,8 @@
   "scripts": {
     "demo": "node scripts/demo.js",
     "test": "node --test",
-    "deploy": "node scripts/deploy.js"
+    "deploy": "node scripts/deploy.js",
+    "drill": "node scripts/drill.js"
   },
   "license": "MIT",
   "type": "module",
@@ -16,7 +17,7 @@
   },
   "private": true,
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12"
   },
   "bin": {
     "squashpay": "bin/squashpay.js"

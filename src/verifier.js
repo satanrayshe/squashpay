@@ -1,13 +1,11 @@
 // The payout decision. Pure: it reads a Facts object and touches no network,
 // so every rule can be tested and replayed from a recorded trace.
 
-import { closingRefs, mentions } from './keywords.js';
+import { mentions } from './keywords.js';
 
-/** How long after a merge GitHub may take to close the linked issue. */
-export const CLOSE_WINDOW_SECONDS = 300;
 /** Bounty status values, as stored by the contract. */
-export const STATUS = Object.freeze({ OPEN: 0, RELEASED: 1, REFUNDED: 2, CANCELLED: 3 });
-export const STATUS_NAMES = Object.freeze(['open', 'released', 'refunded', 'cancelled']);
+export const STATUS = Object.freeze({ OPEN: 0, PROPOSED: 1, RELEASED: 2, REFUNDED: 3, CANCELLED: 4 });
+export const STATUS_NAMES = Object.freeze(['open', 'release pending', 'released', 'refunded', 'cancelled']);
 
 /**
  * @typedef {Object} PrFacts
@@ -19,6 +17,7 @@ export const STATUS_NAMES = Object.freeze(['open', 'released', 'refunded', 'canc
  * @property {string|null} mergeSha
  * @property {string} title
  * @property {string} body
+ * @property {number[]} closes         issues GitHub lists as closed by this pull request (closingIssuesReferences)
  * @property {string|null} revertedBy   evidence of a later revert, or null
  *
  * @typedef {Object} IssueFacts
@@ -28,13 +27,13 @@ export const STATUS_NAMES = Object.freeze(['open', 'released', 'refunded', 'canc
  * @property {string|null} stateReason  'completed', 'not_planned', 'duplicate', ...
  * @property {string[]} assignees
  * @property {string|null} closedAt     ISO time of the close that still stands
+ * @property {{pr: number}|{commit: string}|null} closedBy  what GitHub records as the closer; null for a manual close
  *
  * @typedef {Object} BountyFacts
  * @property {number} id
  * @property {number} status
  * @property {number} deadline          unix seconds
  * @property {number} created           unix seconds
- * @property {string|null} assignee     Stellar address assigned on-chain
  * @property {string} amount            display units, e.g. "25"
  * @property {string} symbol
  *
@@ -46,6 +45,7 @@ export const STATUS_NAMES = Object.freeze(['open', 'released', 'refunded', 'canc
  * @property {import('./claims.js').Claim|null} claim
  * @property {string|null} claimProblem
  * @property {BountyFacts|null} bounty
+ * @property {boolean} registered        the claimed address registered itself on-chain for this bounty
  * @property {{ok: boolean, code?: string, detail?: string}|null} recipient
  * @property {number} now               unix seconds
  *
@@ -84,8 +84,8 @@ export function decide(f) {
     pr.base === f.defaultBranch ? `merged into ${pr.base}` : `merged into ${pr.base}, not the default branch ${f.defaultBranch}`,
   );
 
-  const closes = closingRefs(`${pr.title}\n${pr.body}`, f.repo).includes(n);
-  add('CLOSING_KEYWORD', closes, closes ? `the description closes #${n}` : `the description mentions #${n} at most; it has no closing keyword for it`);
+  const closes = pr.closes.includes(n);
+  add('CLOSING_REFERENCE', closes, closes ? `GitHub lists #${n} as closed by this pull request` : `GitHub does not list #${n} as closed by this pull request (a mention is not a closing keyword)`);
 
   const completed = !issue.isPullRequest && issue.state === 'closed' && issue.stateReason === 'completed';
   add(
@@ -100,18 +100,21 @@ export function decide(f) {
           : `issue #${n} was closed as ${issue.stateReason ?? 'unknown'}`,
   );
 
-  let byMerge = false;
-  let byMergeDetail = 'no close time to compare';
-  if (pr.mergedAt && issue.closedAt) {
-    const gap = secs(issue.closedAt) - secs(pr.mergedAt);
-    byMerge = gap >= -5 && gap <= CLOSE_WINDOW_SECONDS;
-    byMergeDetail = byMerge
-      ? `the issue closed ${Math.max(gap, 0)}s after this merge`
-      : gap < 0
-        ? `the issue was already closed ${describe(-gap)} before this merge`
-        : `the issue closed ${describe(gap)} after this merge, so something else closed it`;
-  }
-  add('CLOSED_BY_THIS_MERGE', byMerge, byMergeDetail);
+  const by = issue.closedBy;
+  const byMerge = Boolean(by) && (by.pr === pr.number || (Boolean(by.commit) && by.commit === pr.mergeSha));
+  add(
+    'CLOSED_BY_THIS_MERGE',
+    byMerge,
+    byMerge
+      ? 'GitHub records this pull request as what closed the issue'
+      : issue.state !== 'closed'
+        ? 'the issue is not closed'
+        : by?.pr
+          ? `the issue was closed by pull request #${by.pr}, not this one`
+          : by?.commit
+            ? `the issue was closed by commit ${by.commit.slice(0, 7)}, not this merge`
+            : 'the issue was closed by hand, not by this merge',
+  );
 
   add('NOT_REVERTED', !pr.revertedBy, pr.revertedBy ? `reverted: ${pr.revertedBy}` : 'no revert found on the default branch');
 
@@ -153,14 +156,10 @@ export function decide(f) {
     !claim ? 'no claim to compare' : sameAuthor ? `the author @${pr.author} holds the claim` : `the author is @${pr.author}, but the claim belongs to @${claim.login}`,
   );
 
-  const assigned = Boolean(bounty?.assignee);
-  add('ASSIGNED_ON_CHAIN', assigned, assigned ? `escrow is bound to ${short(bounty.assignee)}` : 'the escrow has no assignee yet');
-
-  const sameAddress = assigned && Boolean(claim) && bounty.assignee === claim.address;
   add(
-    'ADDRESS_MATCHES',
-    sameAddress,
-    !assigned || !claim ? 'nothing to compare' : sameAddress ? 'the on-chain assignee is the claimed address' : `the escrow pays ${short(bounty.assignee)}, the claim says ${short(claim.address)}`,
+    'REGISTERED_ON_CHAIN',
+    Boolean(claim) && f.registered,
+    !claim ? 'no claimed address to look up' : f.registered ? `${short(claim.address)} registered itself for this bounty` : `${short(claim.address)} has not registered on-chain for this bounty`,
   );
 
   add('RECIPIENT_READY', Boolean(f.recipient?.ok), f.recipient ? (f.recipient.detail ?? (f.recipient.ok ? 'the address can receive the token' : f.recipient.code)) : 'no recipient to check');
@@ -191,9 +190,3 @@ function short(address) {
   return address ? `${address.slice(0, 4)}...${address.slice(-4)}` : '';
 }
 
-function describe(seconds) {
-  if (seconds < 120) return `${seconds}s`;
-  if (seconds < 7200) return `${Math.round(seconds / 60)} min`;
-  if (seconds < 172800) return `${Math.round(seconds / 3600)} h`;
-  return `${Math.round(seconds / 86400)} days`;
-}

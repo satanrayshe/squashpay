@@ -4,11 +4,11 @@
 import { parseClaim, resolveClaim } from './claims.js';
 import { mentions } from './keywords.js';
 import * as msg from './messages.js';
-import { clock, ourOpenBounties, settleBounty } from './settle.js';
+import { clock, finalizeWhenDue, ourBounties, releaserAddress, settleBounty } from './settle.js';
 import { STATUS } from './verifier.js';
 
 /**
- * @typedef {import('./settle.js').Ctx & {releaser: import('./chain.js').Signer, dashboardUrl?: string, log?: (line: string) => void}} BotCtx
+ * @typedef {import('./settle.js').Ctx & {signer: import('./chain.js').Signer, dashboardUrl?: string}} BotCtx
  */
 
 const env = (ctx) => ({ chain: ctx.chain, dashboardUrl: ctx.dashboardUrl });
@@ -26,10 +26,10 @@ export async function handleEvent(ctx, eventName, payload) {
     if (payload.issue.pull_request || payload.comment.user?.type === 'Bot') return [];
     const body = payload.comment.body ?? '';
     if (/^[ \t]*\/claim\b/m.test(body)) return onClaim(ctx, repo, payload.issue.number, payload.comment);
-    if (/^[ \t]*\/bounty\b/m.test(body)) return onStatus(ctx, repo, payload.issue.number);
+    if (/^[ \t]*\/bounty\b/m.test(body)) return syncClaim(ctx, repo, payload.issue.number, { always: true });
     return [];
   }
-  if (eventName === 'issues' && payload.action === 'assigned') return syncClaim(ctx, repo, payload.issue.number, { quietIfNothing: true });
+  if (eventName === 'issues' && payload.action === 'assigned') return syncClaim(ctx, repo, payload.issue.number);
   if ((eventName === 'pull_request_target' || eventName === 'pull_request') && payload.action === 'closed') {
     return payload.pull_request.merged ? onMerge(ctx, repo, payload.pull_request) : [];
   }
@@ -37,36 +37,27 @@ export async function handleEvent(ctx, eventName, payload) {
   return [];
 }
 
-/** `/bounty`: show what is locked for the issue and how to earn it. */
-export async function onStatus(ctx, repo, issue) {
-  const bounties = await ourOpenBounties(ctx, repo, issue);
-  const infos = await Promise.all(bounties.map((b) => ctx.chain.tokenInfo(b.token)));
-  const thread = await ctx.gh.issueThread(repo, issue);
-  const { claim, problem } = resolveClaim(thread.comments, thread.assignees, { openClaims: ctx.openClaims });
-  await ctx.gh.comment(repo, issue, msg.status({ bounties, infos, claim, problem, notes: [] }, env(ctx)));
-  return [{ kind: 'status', repo, issue, bounties: bounties.map((b) => b.id) }];
-}
-
-/** `/claim G...`: validate the address and bind it where the bounty allows. */
+/** `/claim G...`: check the address and say what is still missing. */
 export async function onClaim(ctx, repo, issue, comment) {
   const parsed = parseClaim(comment.body);
   if (parsed.kind === 'invalid') {
     await ctx.gh.comment(repo, issue, msg.note(`@${comment.user.login} that claim could not be read: ${parsed.reason}.`, env(ctx), 'claim-invalid'));
     return [{ kind: 'claim-invalid', repo, issue, by: comment.user.login, reason: parsed.reason }];
   }
-  return syncClaim(ctx, repo, issue, { by: comment.user.login });
+  return syncClaim(ctx, repo, issue, { by: comment.user.login, always: true });
 }
 
 /**
- * Bring the on-chain assignment in line with the claim the issue thread shows.
- * Runs after a `/claim` comment, after a maintainer assigns the issue, and in
- * every sweep.
+ * Report where the claim on an issue stands: who holds it, and whether their
+ * address is registered on-chain and able to receive the token. The bot never
+ * registers anyone; only the address owner can.
+ * @param {{by?: string, always?: boolean}} [opts]  always: comment even when there is nothing new to say
  */
 export async function syncClaim(ctx, repo, issue, opts = {}) {
-  const bounties = await ourOpenBounties(ctx, repo, issue);
+  const bounties = await ourBounties(ctx, repo, issue);
   if (bounties.length === 0) {
-    if (opts.by) await ctx.gh.comment(repo, issue, msg.note(`@${opts.by} there is no open bounty on this issue, so there is nothing to claim yet.`, env(ctx), 'claim-nobounty'));
-    return [{ kind: 'claim-nobounty', repo, issue }];
+    if (opts.always) await ctx.gh.comment(repo, issue, msg.status({ bounties, infos: [], claim: null, problem: null, notes: [] }, env(ctx)));
+    return [{ kind: 'no-bounty', repo, issue }];
   }
   const thread = await ctx.gh.issueThread(repo, issue);
   const { claim, problem } = resolveClaim(thread.comments, thread.assignees, { openClaims: ctx.openClaims });
@@ -75,44 +66,39 @@ export async function syncClaim(ctx, repo, issue, opts = {}) {
   const notes = [];
 
   if (!claim) {
-    if (opts.quietIfNothing || opts.quiet) return [];
-    if (problem === 'CLAIMS_CLOSED') notes.push(`@${opts.by} your address is noted. A maintainer has to assign you this issue before the claim counts.`);
-    else notes.push(`@${opts.by} your address is noted, but this issue is assigned to someone else, so the claim is theirs.`);
+    if (!opts.by && !opts.always) return [];
+    if (opts.by) {
+      notes.push(
+        problem === 'CLAIMS_CLOSED'
+          ? `@${opts.by} your address is noted. A maintainer has to assign you this issue before the claim counts.`
+          : `@${opts.by} your address is noted, but this issue is assigned to someone else, so the claim is theirs.`,
+      );
+    }
     records.push({ kind: 'claim-waiting', repo, issue, by: opts.by, problem });
   } else {
-    if (opts.by && opts.by.toLowerCase() !== claim.login.toLowerCase()) {
-      notes.push(`@${opts.by} the claim on this issue is held by @${claim.login}.`);
-    }
-    for (const [i, b] of bounties.entries()) {
-      const ready = await ctx.chain.recipientReady(claim.address, b.token);
+    if (opts.by && opts.by.toLowerCase() !== claim.login.toLowerCase()) notes.push(`@${opts.by} the claim on this issue is held by @${claim.login}.`);
+    for (const b of bounties) {
+      const [registered, ready] = await Promise.all([ctx.chain.isRegistered(b.id, claim.address), ctx.chain.recipientReady(claim.address, b.token)]);
       if (!ready.ok) notes.push(`Heads up @${claim.login}: ${ready.detail}. Fix that before the merge or bounty ${b.id} cannot be paid.`);
-      if (b.assignee === claim.address) {
-        records.push({ kind: 'claim-bound', repo, issue, bounty: b.id, login: claim.login, address: claim.address });
-      } else if (b.assignee) {
-        notes.push(`Bounty ${b.id} is bound on-chain to \`${short(b.assignee)}\`. Only that address can release it (dashboard, "Give up claim").`);
-        records.push({ kind: 'claim-conflict', repo, issue, bounty: b.id });
-      } else if (b.autoAssign && !ctx.dryRun) {
-        const tx = await ctx.chain.assign(ctx.releaser, b.id, claim.address);
-        bounties[i] = await ctx.chain.get(b.id);
-        notes.push(`Bounty ${b.id} is now bound on-chain to @${claim.login} at \`${short(claim.address)}\` ([transaction](${ctx.chain.txUrl(tx.hash)})). The funder can no longer withdraw it before the deadline.`);
-        records.push({ kind: 'claim-assigned', repo, issue, bounty: b.id, login: claim.login, address: claim.address, tx: tx.hash });
+      if (registered) {
+        notes.push(`Bounty ${b.id}: \`${short(claim.address)}\` is registered on-chain. The funder can no longer withdraw this bounty before its deadline.`);
       } else {
-        const link = ctx.dashboardUrl ? ` ([approve in the dashboard](${ctx.dashboardUrl}#bounty-${b.id}))` : '';
-        notes.push(`Bounty ${b.id} waits for its funder \`${short(b.funder)}\` to approve @${claim.login} on-chain${link}. The CI key cannot do this, by design.`);
-        records.push({ kind: 'claim-pending', repo, issue, bounty: b.id, login: claim.login, address: claim.address });
+        const link = ctx.dashboardUrl ? ` Do it from the [ledger](${ctx.dashboardUrl}#bounty-${b.id}) with your wallet, or run \`npx squashpay register ${b.id}\`.` : ` Run \`npx squashpay register ${b.id}\`.`;
+        notes.push(`Bounty ${b.id}: one step left for @${claim.login}. Register \`${short(claim.address)}\` with the escrow from that address, which proves you control it.${link}`);
       }
+      records.push({ kind: registered ? 'claim-registered' : 'claim-unregistered', repo, issue, bounty: b.id, login: claim.login, address: claim.address });
     }
   }
-  if (!opts.quiet) await ctx.gh.comment(repo, issue, msg.status({ bounties, infos, claim, problem, notes }, env(ctx)));
+  await ctx.gh.comment(repo, issue, msg.status({ bounties, infos, claim, problem, notes }, env(ctx)));
   return records;
 }
 
-/** A pull request was merged: settle every bounty on the issues it mentions. */
+/** A pull request was merged: settle every open bounty on the issues it mentions. */
 export async function onMerge(ctx, repo, pull) {
   const issues = mentions(`${pull.title}\n${pull.body ?? ''}`, repo).filter((n) => n !== pull.number).slice(0, 10);
   const records = [];
   for (const issue of issues) {
-    for (const bounty of await ourOpenBounties(ctx, repo, issue)) {
+    for (const bounty of await ourBounties(ctx, repo, issue)) {
       records.push(await settleAndReport(ctx, repo, pull.number, bounty));
     }
   }
@@ -122,61 +108,86 @@ export async function onMerge(ctx, repo, pull) {
 async function settleAndReport(ctx, repo, pr, bounty, existingComments) {
   const outcome = await settleBounty(ctx, repo, pr, bounty);
   const record = {
-    kind: outcome.tx ? 'paid' : outcome.error ? 'payout-failed' : 'refused',
+    kind: outcome.tx ? 'paid' : outcome.error ? 'payout-failed' : outcome.proposeTx ? 'proposed' : outcome.verdict.pay ? 'would-pay' : 'refused',
     repo,
     pr,
     issue: bounty.issue,
     bounty: bounty.id,
     code: outcome.verdict.code,
     failed: outcome.verdict.failed,
+    proposeTx: outcome.proposeTx?.hash,
     tx: outcome.tx?.hash,
-    feeStroops: outcome.tx?.feeStroops,
-    to: outcome.tx ? outcome.bounty.assignee : undefined,
+    feeStroops: outcome.tx || outcome.proposeTx ? String(BigInt(outcome.proposeTx?.feeStroops ?? 0) + BigInt(outcome.tx?.feeStroops ?? 0)) : undefined,
+    payableAt: outcome.proposeTx ? outcome.bounty.payableAt : undefined,
+    to: outcome.proposeTx ? outcome.bounty.payee : undefined,
+    error: outcome.error,
   };
   if (ctx.dryRun) return record;
-  const body = outcome.tx ? msg.receipt(outcome, env(ctx)) : outcome.verdict.pay ? msg.payoutFailed(outcome, env(ctx)) : msg.refusal(outcome, env(ctx));
-  const mark = body.slice(body.lastIndexOf('<!--'));
   const seen = existingComments ?? (await ctx.gh.comments(repo, pr));
-  if (!seen.some((c) => (c.body ?? '').includes(mark))) await ctx.gh.comment(repo, pr, body);
+  const post = async (body) => {
+    const mark = body.slice(body.lastIndexOf('<!--'));
+    if (!seen.some((c) => (c.body ?? '').includes(mark))) await ctx.gh.comment(repo, pr, body);
+  };
+  if (outcome.tx) {
+    const info = await ctx.chain.tokenInfo(bounty.token);
+    await post(msg.receipt({ bounty: outcome.bounty, info, tx: outcome.tx, login: outcome.facts.claim.login, verdict: outcome.verdict, issue: bounty.issue }, env(ctx)));
+  } else if (outcome.proposeTx && !outcome.error) await post(msg.proposed(outcome, env(ctx)));
+  else if (outcome.error) await post(msg.payoutFailed(outcome, env(ctx)));
+  else await post(msg.refusal(outcome, env(ctx)));
   return record;
 }
 
 /**
- * Go through every open bounty this key controls in `repo`: refund the expired
- * ones, bind new claims, and pay merges that an event missed.
+ * Go through every bounty this bot's releaser controls in `repo`: finalize
+ * releases whose veto window has passed, refund the expired, and settle merges
+ * that an event missed or that were refused for something since fixed.
  */
 export async function sweep(ctx, repo) {
   const now = await clock(ctx);
-  const mine = (await ctx.chain.all()).filter(
-    (b) => b.status === STATUS.OPEN && b.repo.toLowerCase() === repo.toLowerCase() && b.releaser === ctx.releaser.publicKey,
-  );
+  const releaser = releaserAddress(ctx);
+  const mine = (await ctx.chain.all()).filter((b) => (b.status === STATUS.OPEN || b.status === STATUS.PROPOSED) && b.repo.toLowerCase() === repo.toLowerCase() && b.releaser === releaser);
   const records = [];
   for (const bounty of mine) {
+    const base = { repo, issue: bounty.issue, bounty: bounty.id };
+    if (bounty.status === STATUS.PROPOSED) {
+      if (now < bounty.payableAt) {
+        records.push({ kind: 'veto-window', ...base, pr: bounty.pr, payableAt: bounty.payableAt });
+      } else if (ctx.dryRun) {
+        records.push({ kind: 'would-finalize', ...base, pr: bounty.pr });
+      } else {
+        const tx = await finalizeWhenDue(ctx, bounty);
+        if (!tx) continue;
+        const info = await ctx.chain.tokenInfo(bounty.token);
+        await ctx.gh.comment(repo, bounty.pr, msg.receipt({ bounty: await ctx.chain.get(bounty.id), info, tx, issue: bounty.issue }, env(ctx)));
+        records.push({ kind: 'paid', ...base, pr: bounty.pr, tx: tx.hash, feeStroops: tx.feeStroops, to: bounty.payee });
+      }
+      continue;
+    }
     if (now > bounty.deadline) {
       if (ctx.dryRun) {
-        records.push({ kind: 'would-refund', repo, issue: bounty.issue, bounty: bounty.id });
+        records.push({ kind: 'would-refund', ...base });
         continue;
       }
-      const tx = await ctx.chain.refund(ctx.releaser, bounty.id);
+      const tx = await ctx.chain.refund(ctx.signer, bounty.id);
       const info = await ctx.chain.tokenInfo(bounty.token);
       await ctx.gh.comment(repo, bounty.issue, msg.refunded(bounty, info, tx, env(ctx)));
-      records.push({ kind: 'refunded', repo, issue: bounty.issue, bounty: bounty.id, tx: tx.hash, feeStroops: tx.feeStroops });
+      records.push({ kind: 'refunded', ...base, tx: tx.hash, feeStroops: tx.feeStroops });
       continue;
     }
     const thread = await ctx.gh.issueThread(repo, bounty.issue);
-    if (!bounty.assignee && bounty.autoAssign) {
-      records.push(...(await syncClaim(ctx, repo, bounty.issue, { quiet: true })));
-    }
-    if (thread.state !== 'closed') {
-      records.push({ kind: 'waiting', repo, issue: bounty.issue, bounty: bounty.id });
+    if (thread.state !== 'closed' || thread.mergedReferrers.length === 0) {
+      records.push({ kind: 'waiting', ...base });
       continue;
     }
-    let current = await ctx.chain.get(bounty.id);
-    const candidates = [...new Set(thread.mergedReferrers)];
-    if (candidates.length === 0) records.push({ kind: 'waiting', repo, issue: bounty.issue, bounty: bounty.id, note: 'issue closed without a merged pull request' });
-    for (const pr of candidates) {
+    let current = bounty;
+    for (const pr of thread.mergedReferrers) {
       if (current.status !== STATUS.OPEN) break;
       const seen = ctx.dryRun ? [] : await ctx.gh.comments(repo, pr);
+      // A release proposed for this pull request before and no longer pending was vetoed: leave it alone.
+      if (seen.some((c) => (c.body ?? '').includes(msg.marker('proposed', bounty.id, pr)))) {
+        records.push({ kind: 'vetoed-earlier', ...base, pr });
+        continue;
+      }
       records.push(await settleAndReport(ctx, repo, pr, current, seen));
       current = await ctx.chain.get(bounty.id);
     }

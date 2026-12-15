@@ -1,24 +1,27 @@
 // Gathers the facts for one (pull request, issue, bounty) and acts on the
-// verdict. This is the only place where a payout is sent.
+// verdict. This is the only place where a release is proposed.
 
 import { fromUnits } from './chain.js';
 import { resolveClaim } from './claims.js';
-import { closingRefs } from './keywords.js';
 import { STATUS, decide } from './verifier.js';
 
 /**
  * @typedef {Object} Ctx
  * @property {ReturnType<import('./github.js').makeGitHub>} gh
  * @property {ReturnType<import('./chain.js').makeChain>} chain
- * @property {import('./chain.js').Signer} [releaser]   absent in dry runs
+ * @property {import('./chain.js').Signer} [signer]       the CI key: pays fees and signs; absent in dry runs
+ * @property {import('./chain.js').Authorizer} [as]       set when the releaser is a treasury account the CI key signs for
  * @property {boolean} [openClaims]
- * @property {boolean} [dryRun]     decide but never send a transaction
+ * @property {boolean} [dryRun]       decide but never send a transaction
+ * @property {number} [maxWait]       longest veto window (seconds) to wait out inside one run; default 90
  * @property {(ms: number) => Promise<void>} [sleep]
  * @property {() => number|Promise<number>} [now]   unix seconds; defaults to the latest ledger's close time
  */
 
 /** The time to judge deadlines by: the ledger's own clock unless a test overrides it. */
 export const clock = async (ctx) => (ctx.now ? ctx.now() : ctx.chain.now());
+/** The address bounties must name as releaser for this bot to act on them. */
+export const releaserAddress = (ctx) => ctx.as?.address ?? ctx.signer?.publicKey ?? null;
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -31,8 +34,7 @@ export async function gatherFacts(ctx, repo, prNumber, issueNumber, bounty) {
   const g = await ctx.gh.pairFacts(repo, prNumber, issueNumber);
   const { claim, problem } = resolveClaim(g.comments, g.issue.assignees, { openClaims: ctx.openClaims });
   const info = bounty ? await ctx.chain.tokenInfo(bounty.token) : null;
-  const target = bounty?.assignee ?? claim?.address ?? null;
-  const recipient = bounty && target ? await ctx.chain.recipientReady(target, bounty.token) : null;
+  const [recipient, registered] = bounty && claim ? await Promise.all([ctx.chain.recipientReady(claim.address, bounty.token), ctx.chain.isRegistered(bounty.id, claim.address)]) : [null, false];
   return {
     repo: g.repo,
     defaultBranch: g.defaultBranch,
@@ -41,16 +43,9 @@ export async function gatherFacts(ctx, repo, prNumber, issueNumber, bounty) {
     claim,
     claimProblem: problem,
     bounty: bounty
-      ? {
-          id: bounty.id,
-          status: bounty.status,
-          deadline: bounty.deadline,
-          created: bounty.created,
-          assignee: bounty.assignee,
-          amount: fromUnits(bounty.amount, info.decimals),
-          symbol: info.symbol,
-        }
+      ? { id: bounty.id, status: bounty.status, deadline: bounty.deadline, created: bounty.created, vetoWindow: bounty.vetoWindow, amount: fromUnits(bounty.amount, info.decimals), symbol: info.symbol }
       : null,
+    registered,
     recipient,
     now: await clock(ctx),
   };
@@ -60,17 +55,18 @@ export async function gatherFacts(ctx, repo, prNumber, issueNumber, bounty) {
  * @typedef {Object} Outcome
  * @property {number} pr
  * @property {number} issue
- * @property {import('./chain.js').Bounty} bounty
+ * @property {import('./chain.js').Bounty} bounty        as it is after this call
  * @property {import('./verifier.js').Facts} facts
  * @property {import('./verifier.js').Verdict} verdict
- * @property {import('./chain.js').TxResult} [tx]        the payout, when one was sent
- * @property {import('./chain.js').TxResult} [assignTx]  auto-assign, when one was needed
- * @property {string} [error]                            payout was approved but the transaction failed
+ * @property {import('./chain.js').TxResult} [proposeTx] the release proposal, when one was sent
+ * @property {import('./chain.js').TxResult} [tx]        the payout, when the veto window was short enough to wait out
+ * @property {string} [error]                            the verdict was pay, but a transaction failed
  */
 
 /**
- * Verify one merged pull request against one bounty and pay if every check
- * passes.
+ * Verify one merged pull request against one open bounty. If every check
+ * passes, propose the release, and finalize it too when the veto window is
+ * short enough to wait for.
  * @param {Ctx} ctx
  * @param {import('./chain.js').Bounty} bounty
  * @returns {Promise<Outcome>}
@@ -89,36 +85,37 @@ export async function settleBounty(ctx, repo, prNumber, bounty) {
 
   /** @type {Outcome} */
   const outcome = { pr: prNumber, issue: bounty.issue, bounty, facts, verdict };
-  if (ctx.dryRun || !ctx.releaser) return outcome;
+  if (ctx.dryRun || !ctx.signer || !verdict.pay) return outcome;
 
-  // An auto-assign bounty lets the releaser bind the claimed address itself.
-  const onlyAssignmentMissing = verdict.failed.length > 0 && verdict.failed.every((id) => id === 'ASSIGNED_ON_CHAIN' || id === 'ADDRESS_MATCHES');
-  if (onlyAssignmentMissing && bounty.autoAssign && !bounty.assignee && facts.claim) {
-    outcome.assignTx = await ctx.chain.assign(ctx.releaser, bounty.id, facts.claim.address);
+  try {
+    outcome.proposeTx = await ctx.chain.propose(ctx.signer, bounty.id, facts.claim.address, prNumber, { as: ctx.as });
     outcome.bounty = await ctx.chain.get(bounty.id);
-    outcome.facts = await gatherFacts(ctx, repo, prNumber, bounty.issue, outcome.bounty);
-    outcome.verdict = decide(outcome.facts);
-  }
-
-  if (outcome.verdict.pay) {
-    try {
-      outcome.tx = await ctx.chain.release(ctx.releaser, bounty.id, prNumber);
-    } catch (err) {
-      outcome.error = err?.message ?? String(err);
-    }
+    if (bounty.vetoWindow <= (ctx.maxWait ?? 90)) outcome.tx = await finalizeWhenDue(ctx, outcome.bounty);
+    if (outcome.tx) outcome.bounty = await ctx.chain.get(bounty.id);
+  } catch (err) {
+    outcome.error = err?.message ?? String(err);
   }
   return outcome;
 }
 
+/** Wait for the end of a short veto window, then finalize. Resolves undefined if the release was vetoed meanwhile. */
+export async function finalizeWhenDue(ctx, bounty) {
+  const wait = ctx.sleep ?? sleep;
+  for (let i = 0; i < 120 && (await clock(ctx)) < bounty.payableAt; i += 1) await wait(2000);
+  const current = await ctx.chain.get(bounty.id);
+  if (current.status !== STATUS.PROPOSED) return undefined;
+  return ctx.chain.finalize(ctx.signer, bounty.id);
+}
+
 function closePending(facts, verdict) {
-  if (!facts.pr.merged || facts.issue.state !== 'open') return false;
-  if (!closingRefs(`${facts.pr.title}\n${facts.pr.body}`, facts.repo).includes(facts.issue.number)) return false;
+  if (!facts.pr.merged || facts.issue.state !== 'open' || !facts.pr.closes.includes(facts.issue.number)) return false;
   const age = facts.now - Math.floor(new Date(facts.pr.mergedAt).getTime() / 1000);
   return age < 120 && verdict.failed.every((id) => id === 'ISSUE_COMPLETED' || id === 'CLOSED_BY_THIS_MERGE');
 }
 
-/** Open bounties on `repo#issue` that this releaser key controls. */
-export async function ourOpenBounties(ctx, repo, issue) {
+/** Bounties on `repo#issue` in one of `statuses` that name this bot's releaser. */
+export async function ourBounties(ctx, repo, issue, statuses = [STATUS.OPEN]) {
   const all = await ctx.chain.forIssue(repo, issue);
-  return all.filter((b) => b.status === STATUS.OPEN && (!ctx.releaser || b.releaser === ctx.releaser.publicKey));
+  const releaser = releaserAddress(ctx);
+  return all.filter((b) => statuses.includes(b.status) && (!releaser || b.releaser === releaser));
 }

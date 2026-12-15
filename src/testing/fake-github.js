@@ -1,10 +1,9 @@
-// An in-process stand-in for the GitHub REST API.
+// An in-memory repository that answers the same GraphQL operations and REST
+// calls as GitHub, in GitHub's response shapes, for unit tests.
 //
-// It answers the handful of endpoints src/github.js calls, in GitHub's own
-// response shapes, and applies GitHub's linking rule: merging a pull request
-// into the default branch closes the issues its description closes. The unit
-// tests and `npm run demo` use it so they need no token and write to no real
-// repository. Runs against the real API are recorded under traces/.
+// It applies GitHub's linking rule: a pull request with a closing keyword that
+// is merged into the default branch closes the issue and is recorded as its
+// closer. Runs against the real API are recorded under traces/.
 
 import { closingRefs, mentions } from '../keywords.js';
 
@@ -24,150 +23,145 @@ export function fakeGitHub(repo, opts = {}) {
 
   const iso = (t = clock) => new Date(t * 1000).toISOString().replace('.000Z', 'Z');
   const sha = () => (nextSha++).toString(16).padStart(40, '0');
-  const item = (n) => {
-    const it = items.get(Number(n));
-    if (!it) throw Object.assign(new Error('Not Found'), { status: 404 });
-    return it;
-  };
-  const event = (it, e) => it.timeline.push({ id: nextId++, created_at: iso(), ...e });
+  const item = (n) => items.get(Number(n)) ?? null;
+  const repoRef = { nameWithOwner: repo };
 
   const api = {
     repo,
     posted,
-    /** Move the fake clock forward. */
+    /** Move the fake clock forward and return it. */
     tick(seconds = 1) {
       clock += seconds;
       return clock;
     },
-    setClock(unix) {
-      clock = unix;
-    },
-    issue(number, { author = 'maintainer', title = `Issue ${number}`, assignees = [] } = {}) {
-      items.set(number, { number, kind: 'issue', title, body: '', user: author, state: 'open', state_reason: null, assignees, timeline: [], created_at: iso() });
-      return api;
-    },
-    assign(number, login) {
-      item(number).assignees.push(login);
+    issue(number, { assignees = [] } = {}) {
+      items.set(number, { number, kind: 'issue', state: 'OPEN', stateReason: null, assignees, events: [], comments: [], xrefs: [] });
       return api;
     },
     comment(number, author, body, type = 'User') {
-      const it = item(number);
-      const c = { id: nextId++, event: 'commented', user: { login: author, type }, body, created_at: iso(), updated_at: iso(), html_url: `https://github.com/${repo}/issues/${number}#issuecomment-${nextId}` };
-      it.timeline.push(c);
-      return c;
+      const c = { databaseId: nextId++, author: { login: author, __typename: type }, body, createdAt: iso(), url: `https://github.com/${repo}/issues/${number}#issuecomment-${nextId}` };
+      item(number).comments.push(c);
+      return { id: c.databaseId, body, user: { login: author, type } };
     },
-    close(number, reason = 'completed') {
+    close(number, reason = 'COMPLETED', closer = null) {
       const it = item(number);
-      it.state = 'closed';
-      it.state_reason = reason;
-      event(it, { event: 'closed' });
+      it.state = 'CLOSED';
+      it.stateReason = reason;
+      it.events.push({ __typename: 'ClosedEvent', createdAt: iso(), closer });
       return api;
     },
     reopen(number) {
       const it = item(number);
-      it.state = 'open';
-      it.state_reason = 'reopened';
-      event(it, { event: 'reopened' });
+      it.state = 'OPEN';
+      it.stateReason = 'REOPENED';
+      it.events.push({ __typename: 'ReopenedEvent', createdAt: iso() });
       return api;
     },
     pull(number, { author, title = `PR ${number}`, body = '', base = defaultBranch }) {
-      const pr = { number, kind: 'pull', title, body, user: author, base, state: 'open', merged: false, merged_at: null, merge_commit_sha: null, timeline: [], assignees: [], created_at: iso() };
+      const pr = { number, kind: 'pull', title, body, author, base, merged: false, mergedAt: null, mergeSha: null, comments: [], xrefs: [] };
       items.set(number, pr);
-      for (const n of mentions(`${title}\n${body}`, repo)) {
-        if (items.has(n) && n !== number) event(items.get(n), { event: 'cross-referenced', source: { type: 'issue', issue: sourceOf(pr) } });
-      }
+      for (const n of mentions(`${title}\n${body}`, repo)) if (item(n) && n !== number) item(n).xrefs.push(pr);
       return api;
     },
     merge(number) {
       const pr = item(number);
-      pr.state = 'closed';
       pr.merged = true;
-      pr.merged_at = iso();
-      pr.merge_commit_sha = sha();
-      commits.push({ sha: pr.merge_commit_sha, at: clock, branch: pr.base, message: `${pr.title} (#${number})\n\n${pr.body}` });
+      pr.mergedAt = iso();
+      pr.mergeSha = sha();
+      commits.push({ oid: pr.mergeSha, at: clock, branch: pr.base, message: `${pr.title} (#${number})\n\n${pr.body}` });
       if (pr.base === defaultBranch) {
         clock += 1;
         for (const n of closingRefs(`${pr.title}\n${pr.body}`, repo)) {
-          const target = items.get(n);
-          if (target?.kind === 'issue' && target.state === 'open') api.close(n, 'completed');
+          const target = item(n);
+          if (target?.kind === 'issue' && target.state === 'OPEN') api.close(n, 'COMPLETED', { __typename: 'PullRequest', number, repository: repoRef });
         }
       }
-      return pr;
+      return api.payload(number);
     },
     /** What GitHub's Revert button does: a new merged pull request that undoes `number`. */
     revert(number, revertNumber) {
       const pr = item(number);
       api.pull(revertNumber, { author: 'maintainer', title: `Revert "${pr.title}"`, body: `Reverts ${repo}#${number}` });
-      const merged = api.merge(revertNumber);
-      commits.at(-1).message = `Revert "${pr.title}" (#${revertNumber})\n\nThis reverts commit ${pr.merge_commit_sha}.`;
-      return merged;
+      api.merge(revertNumber);
+      commits.at(-1).message = `Revert "${pr.title}" (#${revertNumber})\n\nThis reverts commit ${pr.mergeSha}.`;
+      return api;
     },
-    /** Use as the `fetch` option of makeGitHub. */
-    fetch: async (url, init = {}) => {
-      try {
-        return json(route(new URL(url), init));
-      } catch (err) {
-        if (err.status) return json({ message: err.message }, err.status);
-        throw err;
-      }
+    /** The `pull_request` object of a webhook payload. */
+    payload(number) {
+      const pr = item(number);
+      return { number, title: pr.title, body: pr.body, merged: pr.merged, user: { login: pr.author } };
+    },
+
+    /** @type {import('../github.js').Transport} */
+    transport: {
+      async graphql(operation, v) {
+        if (operation === 'PairFacts') {
+          const pr = item(v.pr);
+          return {
+            repository: {
+              nameWithOwner: repo,
+              defaultBranchRef: { name: defaultBranch },
+              pullRequest:
+                pr?.kind === 'pull'
+                  ? {
+                      number: pr.number,
+                      title: pr.title,
+                      body: pr.body,
+                      merged: pr.merged,
+                      mergedAt: pr.mergedAt,
+                      baseRefName: pr.base,
+                      author: { login: pr.author },
+                      mergeCommit: pr.mergeSha ? { oid: pr.mergeSha } : null,
+                      // GitHub links closing keywords only for pull requests that target the default branch.
+                      closingIssuesReferences: { nodes: pr.base === defaultBranch ? closingRefs(`${pr.title}\n${pr.body}`, repo).filter((n) => item(n)?.kind === 'issue').map((n) => ({ number: n, repository: repoRef })) : [] },
+                      xrefs: { nodes: pr.xrefs.map(source) },
+                    }
+                  : null,
+              issueOrPullRequest: issueNode(item(v.issue)),
+            },
+          };
+        }
+        if (operation === 'IssueThread') {
+          const it = item(v.issue);
+          const node = issueNode(it);
+          if (node?.__typename === 'Issue') node.xrefs = { nodes: it.xrefs.map(source) };
+          return { repository: { issueOrPullRequest: node } };
+        }
+        if (operation === 'RevertScan') {
+          const from = Math.floor(new Date(v.since).getTime() / 1000);
+          const nodes = commits.filter((c) => `refs/heads/${c.branch}` === v.ref && c.at >= from).reverse().map(({ oid, message }) => ({ oid, message }));
+          return { repository: { ref: { target: { history: { nodes } } } } };
+        }
+        throw new Error(`fake GitHub has no operation ${operation}`);
+      },
+      async rest(method, path, body) {
+        const m = path.match(/\/issues\/(\d+)\/comments/);
+        if (!m) throw new Error(`fake GitHub has no route ${method} ${path}`);
+        const it = item(m[1]);
+        if (method === 'POST') {
+          posted.push({ number: it.number, body: body.body });
+          return api.comment(it.number, 'github-actions[bot]', body.body, 'Bot');
+        }
+        return it.comments.map((c) => ({ id: c.databaseId, body: c.body, user: { login: c.author.login } }));
+      },
     },
   };
 
-  function sourceOf(pr) {
-    // The timeline embeds a live view of the referring pull request.
+  const source = (pr) => ({ source: { __typename: 'PullRequest', number: pr.number, title: pr.title, body: pr.body, merged: pr.merged, repository: repoRef } });
+
+  function issueNode(it) {
+    if (!it) return null;
+    if (it.kind === 'pull') return { __typename: 'PullRequest' };
     return {
-      get number() { return pr.number; },
-      get title() { return pr.title; },
-      get body() { return pr.body; },
-      get user() { return { login: pr.user }; },
-      get pull_request() { return { merged_at: pr.merged_at }; },
-      repository_url: `https://api.github.com/repos/${repo}`,
+      __typename: 'Issue',
+      number: it.number,
+      state: it.state,
+      stateReason: it.stateReason,
+      assignees: { nodes: it.assignees.map((login) => ({ login })) },
+      closes: { nodes: structuredClone(it.events) },
+      comments: { pageInfo: { hasNextPage: false, endCursor: null }, nodes: structuredClone(it.comments) },
     };
   }
 
-  function route(url, init) {
-    const path = url.pathname;
-    const method = init.method ?? 'GET';
-    const prefix = `/repos/${repo}`;
-    if (!path.startsWith(prefix)) throw Object.assign(new Error('Not Found'), { status: 404 });
-    const rest = path.slice(prefix.length);
-    let m;
-    if ((m = rest.match(/^\/pulls\/(\d+)$/)) && method === 'GET') {
-      const pr = item(m[1]);
-      if (pr.kind !== 'pull') throw Object.assign(new Error('Not Found'), { status: 404 });
-      return { number: pr.number, title: pr.title, body: pr.body, state: pr.state, merged: pr.merged, merged_at: pr.merged_at, merge_commit_sha: pr.merge_commit_sha, user: { login: pr.user }, base: { ref: pr.base, repo: { default_branch: defaultBranch } } };
-    }
-    if ((m = rest.match(/^\/issues\/(\d+)$/)) && method === 'GET') {
-      const it = item(m[1]);
-      return { number: it.number, title: it.title, body: it.body, state: it.state, state_reason: it.state_reason, assignees: it.assignees.map((login) => ({ login })), user: { login: it.user }, ...(it.kind === 'pull' ? { pull_request: { merged_at: it.merged_at } } : {}) };
-    }
-    if ((m = rest.match(/^\/issues\/(\d+)\/timeline$/)) && method === 'GET') return page(url, JSON.parse(JSON.stringify(item(m[1]).timeline)));
-    if ((m = rest.match(/^\/issues\/(\d+)\/comments$/))) {
-      const it = item(m[1]);
-      if (method === 'GET') return page(url, it.timeline.filter((e) => e.event === 'commented'));
-      const body = JSON.parse(init.body).body;
-      const c = api.comment(it.number, 'github-actions[bot]', body, 'Bot');
-      posted.push({ number: it.number, body });
-      return c;
-    }
-    if (rest === '/commits' && method === 'GET') {
-      const since = url.searchParams.get('since');
-      const branch = url.searchParams.get('sha') ?? defaultBranch;
-      const from = since ? Math.floor(new Date(since).getTime() / 1000) : 0;
-      return commits.filter((c) => c.branch === branch && c.at >= from).reverse().map((c) => ({ sha: c.sha, commit: { message: c.message } }));
-    }
-    throw Object.assign(new Error('Not Found'), { status: 404 });
-  }
-
-  function page(url, list) {
-    const per = Number(url.searchParams.get('per_page') ?? 30);
-    const n = Number(url.searchParams.get('page') ?? 1);
-    return list.slice((n - 1) * per, n * per);
-  }
-
   return api;
-}
-
-function json(body, status = 200) {
-  return new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 }

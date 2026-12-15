@@ -23,12 +23,12 @@ if (!process.env.DEPLOYER_SECRET) {
   await chain.friendbot(signer.publicKey);
 }
 
-const wasmHash = hash(wasm);
+const wasmHash = Buffer.from(hash(wasm));
 console.log(`uploading ${wasm.length} bytes, hash ${wasmHash.toString('hex')}`);
-const upload = await chain.submit(signer, Operation.uploadContractWasm({ wasm }), true);
+const upload = await chain.submit(signer, Operation.uploadContractWasm({ wasm }), { soroban: true });
 console.log(`  ${chain.txUrl(upload.hash)}`);
 
-const create = await chain.submit(signer, Operation.createCustomContract({ address: new Address(signer.publicKey), wasmHash }), true);
+const create = await chain.submit(signer, Operation.createCustomContract({ address: new Address(signer.publicKey), wasmHash }), { soroban: true });
 const contractId = create.value;
 console.log(`contract ${contractId}`);
 console.log(`  ${chain.txUrl(create.hash)}`);

@@ -11,11 +11,12 @@ function good(overrides = {}) {
   const base = {
     repo: 'acme/widgets',
     defaultBranch: 'main',
-    pr: { number: 42, merged: true, mergedAt: at(1000), base: 'main', author: 'alice', mergeSha: 'abc', title: 'Fix the widget', body: 'Closes #7', revertedBy: null },
-    issue: { number: 7, isPullRequest: false, state: 'closed', stateReason: 'completed', assignees: ['alice'], closedAt: at(1001) },
+    pr: { number: 42, merged: true, mergedAt: at(1000), base: 'main', author: 'alice', mergeSha: 'abc', title: 'Fix the widget', body: 'Closes #7', closes: [7], revertedBy: null },
+    issue: { number: 7, isPullRequest: false, state: 'closed', stateReason: 'completed', assignees: ['alice'], closedAt: at(1001), closedBy: { pr: 42 } },
     claim: { login: 'alice', address: ADDR, commentId: 1 },
     claimProblem: null,
-    bounty: { id: 1, status: 0, deadline: T + 86400, created: T, assignee: ADDR, amount: '25', symbol: 'USDC' },
+    bounty: { id: 1, status: 0, deadline: T + 86400, created: T, vetoWindow: 3600, amount: '25', symbol: 'USDC' },
+    registered: true,
     recipient: { ok: true, detail: 'ok' },
     now: T + 1010,
   };
@@ -28,19 +29,21 @@ test('pays when every check passes', () => {
   const v = decide(good());
   assert.equal(v.pay, true);
   assert.equal(v.code, 'PAY');
-  assert.equal(v.checks.length, 14);
+  assert.equal(v.checks.length, 13);
   assert.deepEqual(v.failed, []);
 });
 
 const refusals = [
   ['PR_MERGED', { pr: { merged: false, mergedAt: null } }],
   ['DEFAULT_BRANCH', { pr: { base: 'release-1.x' } }],
-  ['CLOSING_KEYWORD', { pr: { body: 'Related to #7' } }],
+  ['CLOSING_REFERENCE', { pr: { body: 'Related to #7', closes: [] } }],
+  ['CLOSING_REFERENCE', { pr: { closes: [8] } }],
   ['ISSUE_COMPLETED', { issue: { stateReason: 'not_planned' } }],
   ['ISSUE_COMPLETED', { issue: { state: 'open', stateReason: null, closedAt: null } }],
   ['ISSUE_COMPLETED', { issue: { isPullRequest: true } }],
-  ['CLOSED_BY_THIS_MERGE', { issue: { closedAt: at(100) } }],
-  ['CLOSED_BY_THIS_MERGE', { issue: { closedAt: at(1000 + 3600) } }],
+  ['CLOSED_BY_THIS_MERGE', { issue: { closedBy: { pr: 41 } } }],
+  ['CLOSED_BY_THIS_MERGE', { issue: { closedBy: null } }],
+  ['CLOSED_BY_THIS_MERGE', { issue: { closedBy: { commit: 'def' } } }],
   ['NOT_REVERTED', { pr: { revertedBy: 'pull request #43 reverted it' } }],
   ['BOUNTY_OPEN', { bounty: { status: 1 } }],
   ['BOUNTY_OPEN', { bounty: null }],
@@ -48,8 +51,8 @@ const refusals = [
   ['MERGED_AFTER_FUNDING', { bounty: { created: T + 2000 } }],
   ['CLAIMED', { claim: null, claimProblem: 'NO_CLAIM' }],
   ['AUTHOR_IS_CLAIMANT', { pr: { author: 'mallory' } }],
-  ['ASSIGNED_ON_CHAIN', { bounty: { assignee: null } }],
-  ['ADDRESS_MATCHES', { bounty: { assignee: 'GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5' } }],
+  ['REGISTERED_ON_CHAIN', { registered: false }],
+  ['BOUNTY_OPEN', { bounty: { status: 1 } }],
   ['RECIPIENT_READY', { recipient: { ok: false, code: 'NO_TRUSTLINE', detail: 'no trustline' } }],
 ];
 
@@ -71,15 +74,14 @@ test('login comparison ignores case', () => {
   assert.equal(decide(good({ pr: { author: 'Alice' } })).pay, true);
 });
 
-test('the issue may close a few seconds after the merge, not minutes', () => {
-  assert.equal(decide(good({ issue: { closedAt: at(1000 + 299) } })).pay, true);
-  assert.equal(decide(good({ issue: { closedAt: at(1000 + 301) } })).pay, false);
+test('a close by the merge commit itself also counts', () => {
+  assert.equal(decide(good({ issue: { closedBy: { commit: 'abc' } } })).pay, true);
 });
 
 test('the naive baseline pays on any mention with an open bounty', () => {
   assert.equal(decideNaive(good()).pay, true);
-  assert.equal(decideNaive(good({ pr: { body: 'Related to #7', author: 'mallory', base: 'dev' } })).pay, true);
+  assert.equal(decideNaive(good({ pr: { body: 'Related to #7', closes: [], author: 'mallory', base: 'dev' } })).pay, true);
   assert.equal(decideNaive(good({ pr: { body: 'no reference' } })).pay, false);
-  assert.equal(decideNaive(good({ bounty: { status: 2 } })).pay, false);
+  assert.equal(decideNaive(good({ bounty: { status: 3 } })).pay, false);
   assert.equal(decideNaive(good({ pr: { merged: false } })).pay, false);
 });

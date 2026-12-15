@@ -7,53 +7,69 @@ const MARK = 'squashpay';
 
 export const marker = (...parts) => `<!-- ${MARK}:${parts.join(':')} -->`;
 const short = (a) => `${a.slice(0, 6)}...${a.slice(-6)}`;
-const when = (unix) => new Date(unix * 1000).toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+const when = (unix) => `${new Date(unix * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC`;
+const txLink = (env, tx) => `[\`${tx.hash.slice(0, 12)}...\`](${env.chain.txUrl(tx.hash)})`;
 
 /** What each failed check means for the person reading the refusal. */
 const ADVICE = {
   PR_MERGED: 'Nothing is paid until the pull request is merged.',
   DEFAULT_BRANCH: 'Bounties pay for work that lands on the default branch.',
-  CLOSING_KEYWORD: 'Use a closing keyword such as `Closes #N` in the pull request description. A mention does not count.',
+  CLOSING_REFERENCE: 'Put a closing keyword such as `Closes #N` in the pull request description before it merges.',
   ISSUE_COMPLETED: 'The issue has to be closed as completed.',
-  CLOSED_BY_THIS_MERGE: 'The issue must be closed by this merge, not before it or by something else.',
+  CLOSED_BY_THIS_MERGE: 'Only the merge that closed the issue earns its bounty.',
   NOT_REVERTED: 'The change was reverted, so the bounty stays locked for the next fix.',
   BOUNTY_OPEN: 'There is no open bounty to pay from.',
   BEFORE_DEADLINE: 'The bounty ran past its deadline and returns to the funder.',
   MERGED_AFTER_FUNDING: 'Work merged before the bounty existed is not covered by it.',
   CLAIMED: 'The contributor needs to comment `/claim G...` on the issue with their Stellar address.',
   AUTHOR_IS_CLAIMANT: 'Only the contributor who holds the claim can be paid for it.',
-  ASSIGNED_ON_CHAIN: 'The funder has not yet approved the claim on-chain.',
-  ADDRESS_MATCHES: 'The escrow is bound to a different address than the claim. The assignee can release it from the dashboard.',
-  RECIPIENT_READY: 'The payout address cannot receive this token yet.',
+  REGISTERED_ON_CHAIN: 'The contributor has to register that address with the escrow from their own wallet, which proves they control it. The next sweep pays once that is done.',
+  RECIPIENT_READY: 'Once the address can receive the token, the next sweep pays.',
 };
 
+const checksBlock = (verdict) => [`<details><summary>${verdict.checks.length} checks passed</summary>`, '', ...verdict.checks.map((c) => `- \`${c.id}\` ${c.detail}`), '', '</details>'];
+
 /**
+ * Release proposed; the veto window is running.
  * @param {import('./settle.js').Outcome} o
  * @param {{chain: any, dashboardUrl?: string}} env
  */
-export function receipt(o, env) {
-  const { facts, bounty, tx } = o;
-  const b = facts.bounty;
-  const fee = fromUnits(tx.feeStroops, 7);
+export function proposed(o, env) {
+  const b = o.facts.bounty;
   return [
-    `### Bounty paid: ${b.amount} ${b.symbol} to @${facts.claim.login}`,
+    `### Bounty release proposed: ${b.amount} ${b.symbol} to @${o.facts.claim.login}`,
+    '',
+    `This merge passed all ${o.verdict.checks.length} checks, so the release of bounty ${b.id} is proposed on-chain (${txLink(env, o.proposeTx)}).`,
+    '',
+    `**It pays out after ${when(o.bounty.payableAt)}** unless the funder vetoes it before then. After that time anyone can finalize it, including @${o.facts.claim.login}${env.dashboardUrl ? ` from the [ledger](${env.dashboardUrl}#bounty-${b.id})` : ''}; the next scheduled sweep does it automatically.`,
+    '',
+    ...checksBlock(o.verdict),
+    '',
+    footer(env),
+    marker('proposed', b.id, o.pr),
+  ].join('\n');
+}
+
+/**
+ * The money has moved.
+ * @param {{bounty: import('./chain.js').Bounty, info: any, tx: import('./chain.js').TxResult, login?: string, verdict?: any, issue: number}} p
+ */
+export function receipt(p, env) {
+  const amount = `${fromUnits(p.bounty.amount, p.info.decimals)} ${p.info.symbol}`;
+  return [
+    `### Bounty paid: ${amount}${p.login ? ` to @${p.login}` : ''}`,
     '',
     '| | |',
     '|---|---|',
-    `| Transaction | [\`${tx.hash.slice(0, 12)}...\`](${env.chain.txUrl(tx.hash)}) |`,
-    `| Recipient | [\`${short(bounty.assignee)}\`](${env.chain.accountUrl(bounty.assignee)}) |`,
-    `| For | #${o.issue}, closed by this pull request |`,
-    `| Escrow | bounty ${b.id} on [\`${short(env.chain.contractId)}\`](${env.chain.contractUrl()}) |`,
-    `| Network fee | ${fee} XLM |`,
+    `| Transaction | ${txLink(env, p.tx)} |`,
+    `| Recipient | [\`${short(p.bounty.payee)}\`](${env.chain.accountUrl(p.bounty.payee)}) |`,
+    `| For | #${p.issue}, closed by this pull request |`,
+    `| Escrow | bounty ${p.bounty.id} on [\`${short(env.chain.contractId)}\`](${env.chain.contractUrl()}) |`,
+    `| Network fee | ${fromUnits(p.tx.feeStroops, 7)} XLM, paid by the bot |`,
     '',
-    `<details><summary>${o.verdict.checks.length} checks passed before the money moved</summary>`,
-    '',
-    ...o.verdict.checks.map((c) => `- \`${c.id}\` ${c.detail}`),
-    '',
-    '</details>',
-    '',
-    `${footer(env)}`,
-    marker('paid', b.id),
+    ...(p.verdict ? [...checksBlock(p.verdict), ''] : []),
+    footer(env),
+    marker('paid', p.bounty.id),
   ].join('\n');
 }
 
@@ -61,26 +77,25 @@ export function receipt(o, env) {
 export function refusal(o, env) {
   const b = o.facts.bounty;
   const failed = o.verdict.checks.filter((c) => !c.ok);
-  const lines = [
+  return [
     `### Bounty not paid for this merge`,
     '',
     `Bounty ${b.id} (${b.amount} ${b.symbol}) on #${o.issue} stays locked. ${failed.length} of ${o.verdict.checks.length} checks did not pass:`,
     '',
     ...failed.map((c) => `- \`${c.id}\` ${c.detail}. ${ADVICE[c.id] ?? ''}`),
     '',
-  ];
-  if (o.error) lines.push(`The payout transaction failed: ${o.error}`, '');
-  lines.push(footer(env), marker('refused', b.id, o.pr, o.verdict.code));
-  return lines.join('\n');
+    footer(env),
+    marker('refused', b.id, o.pr, o.verdict.code),
+  ].join('\n');
 }
 
-/** Payout approved by the verifier, but the transaction itself failed. */
+/** Every check passed, but a transaction failed. */
 export function payoutFailed(o, env) {
   const b = o.facts.bounty;
   return [
     `### Bounty payout did not go through`,
     '',
-    `Every check passed for bounty ${b.id} (${b.amount} ${b.symbol}), but the network refused the transaction: ${o.error}`,
+    `Every check passed for bounty ${b.id} (${b.amount} ${b.symbol}), but the network refused a transaction: ${o.error}`,
     '',
     'The money is still in escrow. The next scheduled sweep tries again.',
     '',
@@ -94,12 +109,10 @@ export function payoutFailed(o, env) {
  */
 export function status(s, env) {
   if (s.bounties.length === 0) return [`No open bounty is locked for this issue.`, '', footer(env), marker('status')].join('\n');
-  const lines = [`### Bounty locked for this issue`, '', '| Bounty | Amount | Deadline | Pays | Funder |', '|---|---|---|---|---|'];
+  const lines = [`### Bounty locked for this issue`, '', '| Bounty | Amount | Deadline | Veto window | Funder |', '|---|---|---|---|---|'];
   s.bounties.forEach((b, i) => {
     const info = s.infos[i];
-    lines.push(
-      `| ${b.id} | **${fromUnits(b.amount, info.decimals)} ${info.symbol}** | ${when(b.deadline)} | ${b.assignee ? `\`${short(b.assignee)}\`` : 'nobody yet'} | [\`${short(b.funder)}\`](${env.chain.accountUrl(b.funder)}) |`,
-    );
+    lines.push(`| ${b.id} | **${fromUnits(b.amount, info.decimals)} ${info.symbol}** | ${when(b.deadline)} | ${span(b.vetoWindow)} | [\`${short(b.funder)}\`](${env.chain.accountUrl(b.funder)}) |`);
   });
   lines.push(
     '',
@@ -109,7 +122,7 @@ export function status(s, env) {
       ? `Claim: @${s.claim.login} with \`${short(s.claim.address)}\`.`
       : s.problem === 'CLAIMS_CLOSED'
         ? 'To work on it, ask a maintainer to assign you the issue, then comment `/claim G...` with your Stellar address.'
-        : 'To be paid for it, comment `/claim G...` with your Stellar address, then open a pull request whose description says `Closes #' + s.bounties[0].issue + '`.',
+        : `To be paid for it, comment \`/claim G...\` with your Stellar address, then open a pull request whose description says \`Closes #${s.bounties[0].issue}\`.`,
     ...s.notes.map((n) => `\n${n}`),
     '',
     footer(env),
@@ -122,9 +135,9 @@ export function refunded(bounty, info, tx, env) {
   return [
     `### Bounty refunded`,
     '',
-    `Bounty ${bounty.id} (${fromUnits(bounty.amount, info.decimals)} ${info.symbol}) passed its deadline of ${when(bounty.deadline)} unclaimed and went back to its funder \`${short(bounty.funder)}\`.`,
+    `Bounty ${bounty.id} (${fromUnits(bounty.amount, info.decimals)} ${info.symbol}) passed its deadline of ${when(bounty.deadline)} unpaid and went back to its funder \`${short(bounty.funder)}\`.`,
     '',
-    `Transaction: [\`${tx.hash.slice(0, 12)}...\`](${env.chain.txUrl(tx.hash)})`,
+    `Transaction: ${txLink(env, tx)}`,
     '',
     footer(env),
     marker('refunded', bounty.id),
@@ -133,6 +146,13 @@ export function refunded(bounty, info, tx, env) {
 
 export function note(text, env, ...markerParts) {
   return [text, '', footer(env), marker(...markerParts)].join('\n');
+}
+
+function span(seconds) {
+  if (seconds === 0) return 'none';
+  if (seconds < 120) return `${seconds} s`;
+  if (seconds < 7200) return `${Math.round(seconds / 60)} min`;
+  return `${Math.round(seconds / 3600)} h`;
 }
 
 function footer(env) {

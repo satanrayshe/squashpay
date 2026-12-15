@@ -36,10 +36,12 @@ export const ERRORS = Object.freeze({
   4: 'BadDeadline',
   5: 'Expired',
   6: 'NotExpired',
-  7: 'Assigned',
-  8: 'NotAssigned',
-  9: 'NotAllowed',
-  10: 'BadRepo',
+  7: 'Claimed',
+  8: 'NotRegistered',
+  9: 'NotProposed',
+  10: 'TooEarly',
+  11: 'BadRepo',
+  12: 'BadWindow',
 });
 
 export class EscrowError extends Error {
@@ -71,6 +73,14 @@ export function keypairSigner(secret) {
 }
 
 /**
+ * Signs authorization entries for a contract account (for example a treasury
+ * smart account), so that a key can act in that account's name.
+ * @typedef {Object} Authorizer
+ * @property {string} address   the C... account this authorizer signs for
+ * @property {(entry: any, expirationLedger: number) => Promise<any>} signAuthEntry
+ *
+ * @typedef {{as?: Authorizer}} WriteOpts  `as`: act as this contract account instead of the signer's own address
+ *
  * @typedef {Object} Bounty
  * @property {number} id
  * @property {string} funder
@@ -81,11 +91,13 @@ export function keypairSigner(secret) {
  * @property {number} issue
  * @property {number} deadline    unix seconds
  * @property {number} created     unix seconds
- * @property {number} status      0 open, 1 released, 2 refunded, 3 cancelled
- * @property {boolean} autoAssign
- * @property {string|null} assignee
+ * @property {number} status      0 open, 1 proposed, 2 released, 3 refunded, 4 cancelled
+ * @property {number} vetoWindow  seconds between propose and the earliest finalize
+ * @property {number} claims      how many contributors registered
+ * @property {string|null} payee  payee of the pending or completed release
  * @property {number} pr
- * @property {number} settled     unix seconds, 0 while open
+ * @property {number} payableAt   unix seconds, 0 unless a release is pending or done
+ * @property {number} settled     unix seconds, 0 before settlement
  *
  * @typedef {Object} TxResult
  * @property {string} hash
@@ -140,35 +152,52 @@ export function makeChain(cfg) {
 
   /**
    * Simulate, sign, submit and wait for one contract call.
-   * @param {Signer} signer
+   * @param {Signer} signer  pays the fee and signs the transaction
+   * @param {WriteOpts} [opts]
    * @returns {Promise<TxResult>}
    */
-  async function write(signer, contract, method, ...args) {
-    return submit(signer, contract.call(method, ...args), true);
+  async function write(signer, contract, method, args, opts = {}) {
+    return submit(signer, contract.call(method, ...args), { soroban: true, auth: opts.as ? [opts.as] : [] });
   }
 
-  /** Sign and submit any single operation; `soroban` adds the simulation step. */
-  async function submit(signer, operation, soroban = false) {
-    const account = await server.getAccount(signer.publicKey);
-    let tx = new TransactionBuilder(account, { fee: BASE_FEE, networkPassphrase }).addOperation(operation).setTimeout(90).build();
-    if (soroban) {
-      try {
-        tx = await server.prepareTransaction(tx);
-      } catch (err) {
-        throw toEscrowError(err?.message ?? String(err));
+  /**
+   * Sign and submit one operation.
+   * @param {Signer} signer
+   * @param {{soroban?: boolean, auth?: Authorizer[]}} [opts]  soroban: simulate first; auth: contract accounts to sign for
+   * @returns {Promise<TxResult>}
+   */
+  async function submit(signer, operation, opts = {}) {
+    const build = async (op) => new TransactionBuilder(await server.getAccount(signer.publicKey), { fee: BASE_FEE, networkPassphrase }).addOperation(op).setTimeout(90).build();
+    let tx = await build(operation);
+    if (opts.soroban) {
+      let sim = await server.simulateTransaction(tx);
+      if (rpc.Api.isSimulationError(sim)) throw toEscrowError(sim.error);
+      const entries = sim.result?.auth ?? [];
+      const signed = [];
+      for (const entry of entries) {
+        const authorizer = (opts.auth ?? []).find((a) => a.address === entryAddress(entry));
+        signed.push(authorizer ? await authorizer.signAuthEntry(entry, sim.latestLedger + 120) : entry);
       }
+      if (signed.some((entry, i) => entry !== entries[i])) {
+        // A contract account checks its signatures on-chain, so simulate again
+        // with them attached to size the transaction correctly.
+        tx = await build(Operation.invokeHostFunction({ func: tx.operations[0].func, auth: signed }));
+        sim = await server.simulateTransaction(tx);
+        if (rpc.Api.isSimulationError(sim)) throw toEscrowError(sim.error);
+      }
+      tx = rpc.assembleTransaction(tx, sim).build();
     }
-    const signed = TransactionBuilder.fromXDR(await signer.signTransaction(tx.toXDR(), networkPassphrase), networkPassphrase);
-    const sent = await server.sendTransaction(signed);
+    const signedTx = TransactionBuilder.fromXDR(await signer.signTransaction(tx.toXDR(), networkPassphrase), networkPassphrase);
+    const sent = await server.sendTransaction(signedTx);
     if (sent.status !== 'PENDING' && sent.status !== 'DUPLICATE') {
-      throw new EscrowError(`the network rejected the transaction (${sent.status}${sent.errorResult ? `: ${sent.errorResult.result().switch().name}` : ''})`);
+      throw new EscrowError(`the network rejected the transaction (${sent.status}${sent.errorResult?.result?.type ? `: ${sent.errorResult.result.type}` : ''})`);
     }
     const done = await server.pollTransaction(sent.hash, { attempts: 40, sleepStrategy: () => 1000 });
     if (done.status !== 'SUCCESS') throw new EscrowError(`transaction ${sent.hash} ended as ${done.status}`);
     return {
       hash: sent.hash,
       value: done.returnValue ? scValToNative(done.returnValue) : undefined,
-      feeStroops: done.resultXdr.feeCharged().toString(),
+      feeStroops: String(done.resultXdr.feeCharged),
       ledger: done.ledger,
     };
   }
@@ -186,9 +215,11 @@ export function makeChain(cfg) {
       deadline: Number(raw.deadline),
       created: Number(raw.created),
       status: Number(raw.status),
-      autoAssign: Boolean(raw.auto_assign),
-      assignee: raw.assignee ?? null,
+      vetoWindow: Number(raw.veto_window),
+      claims: Number(raw.claims),
+      payee: raw.payee ?? null,
       pr: raw.pr,
+      payableAt: Number(raw.payable_at),
       settled: Number(raw.settled),
     };
   }
@@ -238,6 +269,7 @@ export function makeChain(cfg) {
     tokenInfo,
     recipientReady,
     submit,
+    entryAddress,
 
     txUrl: (hash) => `${explorer}/tx/${hash}`,
     contractUrl: () => `${explorer}/contract/${cfg.contractId}`,
@@ -270,37 +302,45 @@ export function makeChain(cfg) {
       return Promise.all(ids.map(async (id) => toBounty(await read(escrow, 'get', u32(id)))));
     },
 
+    /** @returns {Promise<boolean>} */
+    isRegistered: (id, address) => read(escrow, 'is_registered', u32(id), addr(address)),
+
     /**
      * Lock a bounty. Resolves with `value` set to the new bounty id.
-     * @param {Signer} funder
-     * @param {{releaser: string, token: string, amount: bigint, repo: string, issue: number, deadline: number, autoAssign?: boolean}} p
+     * The funder is `opts.as` when given, otherwise the signer.
+     * @param {Signer} signer
+     * @param {{releaser: string, token: string, amount: bigint, repo: string, issue: number, deadline: number, vetoWindow?: number}} p
+     * @param {WriteOpts} [opts]
      */
-    create: (funder, p) =>
+    create: (signer, p, opts = {}) =>
       write(
-        funder,
+        signer,
         escrow,
         'create',
-        addr(funder.publicKey),
-        addr(p.releaser),
-        addr(p.token),
-        nativeToScVal(p.amount, { type: 'i128' }),
-        nativeToScVal(p.repo),
-        u32(p.issue),
-        nativeToScVal(BigInt(p.deadline), { type: 'u64' }),
-        nativeToScVal(Boolean(p.autoAssign)),
+        [
+          addr(opts.as?.address ?? signer.publicKey),
+          addr(p.releaser),
+          addr(p.token),
+          nativeToScVal(p.amount, { type: 'i128' }),
+          nativeToScVal(p.repo),
+          u32(p.issue),
+          nativeToScVal(BigInt(p.deadline), { type: 'u64' }),
+          nativeToScVal(BigInt(p.vetoWindow ?? 0), { type: 'u64' }),
+        ],
+        opts,
       ),
-    /** @param {Signer} by  the funder, or the releaser of an auto-assign bounty */
-    assign: (by, id, contributor) => write(by, escrow, 'assign', u32(id), addr(by.publicKey), addr(contributor)),
-    /** @param {Signer} assignee */
-    unassign: (assignee, id) => write(assignee, escrow, 'unassign', u32(id)),
-    /** @param {Signer} releaser */
-    release: (releaser, id, pr) => write(releaser, escrow, 'release', u32(id), u32(pr)),
+    /** A contributor registers their own address as a possible payee. @param {Signer} contributor */
+    register: (contributor, id) => write(contributor, escrow, 'register', [u32(id), addr(contributor.publicKey)]),
+    /** The releaser proposes a registered payee; the veto window starts. @param {Signer} signer @param {WriteOpts} [opts] */
+    propose: (signer, id, payee, pr, opts) => write(signer, escrow, 'propose', [u32(id), addr(payee), u32(pr)], opts),
+    /** The funder stops a pending release. @param {Signer} signer @param {WriteOpts} [opts] */
+    veto: (signer, id, opts) => write(signer, escrow, 'veto', [u32(id)], opts),
+    /** Pay a pending release after its veto window. @param {Signer} anyone */
+    finalize: (anyone, id) => write(anyone, escrow, 'finalize', [u32(id)]),
     /** @param {Signer} anyone  pays the fee; the money goes to the funder */
-    refund: (anyone, id) => write(anyone, escrow, 'refund', u32(id)),
-    /** @param {Signer} funder */
-    cancel: (funder, id) => write(funder, escrow, 'cancel', u32(id)),
-    /** @param {Signer} funder */
-    setReleaser: (funder, id, releaser) => write(funder, escrow, 'set_releaser', u32(id), addr(releaser)),
+    refund: (anyone, id) => write(anyone, escrow, 'refund', [u32(id)]),
+    /** The funder withdraws an unclaimed bounty. @param {Signer} signer @param {WriteOpts} [opts] */
+    cancel: (signer, id, opts) => write(signer, escrow, 'cancel', [u32(id)], opts),
 
     /** Balance of `address` in `tokenId`, smallest units. @returns {Promise<bigint>} */
     balance: async (tokenId, address) => BigInt(await read(new Contract(tokenId), 'balance', addr(address))),
@@ -316,10 +356,21 @@ export function makeChain(cfg) {
     /** Add a trustline so `signer` can hold a classic asset. */
     trust: (signer, asset) => submit(signer, Operation.changeTrust({ asset })),
 
+    /** Call any contract function: `invoke(signer, contractId, 'transfer', [args], { as })`. */
+    invoke: (signer, contractId, method, args, opts) => write(signer, new Contract(contractId), method, args, opts),
+    /** Read any contract function without sending a transaction. */
+    view: (contractId, method, ...args) => read(new Contract(contractId), method, ...args),
+
     /** Buy exactly `amount` of a classic asset with XLM on the built-in exchange. */
     buy: (signer, asset, amount, maxXlm) =>
       submit(signer, Operation.pathPaymentStrictReceive({ sendAsset: Asset.native(), sendMax: String(maxXlm), destination: signer.publicKey, destAsset: asset, destAmount: String(amount) })),
   };
+}
+
+/** The address an authorization entry is for, or null for source-account credentials. */
+export function entryAddress(entry) {
+  const creds = entry.credentials.addressV2 ?? entry.credentials.address ?? entry.credentials.addressWithDelegates?.addressCredentials;
+  return creds ? Address.fromScAddress(creds.address).toString() : null;
 }
 
 function isMissing(err) {
@@ -332,6 +383,7 @@ function toEscrowError(text) {
   const message = String(text);
   const m = message.match(/Error\(Contract, #(\d+)\)/);
   if (m && ERRORS[m[1]]) return new EscrowError(`the escrow refused: ${ERRORS[m[1]]}`, ERRORS[m[1]]);
+  if (/Error\(Auth, /.test(message)) return new EscrowError(`authorization refused: ${message.match(/Error\(Auth, (\w+)\)/)?.[1] ?? 'not allowed'}`, 'AuthRefused');
   if (/trustline/i.test(message)) return new EscrowError('the escrow refused: a trustline is missing', 'NoTrustline');
   if (/balance is not sufficient|insufficient/i.test(message)) return new EscrowError('the escrow refused: not enough balance', 'Balance');
   return new EscrowError(message.split('\n')[0].slice(0, 300));

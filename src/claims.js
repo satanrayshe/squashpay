@@ -35,6 +35,7 @@ export function parseClaim(body) {
  * @property {string} author       GitHub login
  * @property {string} body
  * @property {string} createdAt    ISO time
+ * @property {boolean} [bot]       written by a bot account; never counts as a claim
  * @property {string} [url]
  */
 
@@ -66,6 +67,7 @@ export function resolveClaim(comments, assignees, opts = {}) {
   const allowed = new Set(assignees.map(lower));
   const valid = [];
   for (const c of comments) {
+    if (c.bot) continue;
     const parsed = parseClaim(c.body);
     if (parsed.kind === 'claim') valid.push({ ...c, address: parsed.address });
   }

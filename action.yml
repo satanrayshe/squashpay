@@ -1,0 +1,60 @@
+name: Squashpay
+description: Pay a Stellar bounty when the pull request that closes its issue is merged
+author: satanrayshe
+branding:
+  icon: git-merge
+  color: gray-dark
+inputs:
+  ci-secret:
+    description: >-
+      Stellar secret key (S...) the bot signs with. Its account pays the network fees.
+      Store it as a repository secret. With a treasury it can only propose releases;
+      it cannot move treasury funds or change the treasury's rules.
+    required: true
+  treasury:
+    description: >-
+      Treasury smart account (C...) the key acts for. Leave empty if bounties name the
+      key's own address as releaser.
+    required: false
+    default: ''
+  contract-id:
+    description: Escrow contract id (C...). Defaults to the testnet deployment recorded in this action.
+    required: false
+    default: ''
+  github-token:
+    description: Token used to read issues and pull requests and to comment.
+    required: false
+    default: ${{ github.token }}
+  open-claims:
+    description: '"true" lets the first person to claim an unassigned issue hold its bounty.'
+    required: false
+    default: 'false'
+  max-wait:
+    description: Longest veto window, in seconds, that a run waits out to finalize in the same job.
+    required: false
+    default: '90'
+  dashboard-url:
+    description: Link to a ledger page, shown in comments.
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - name: Install
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: npm ci --omit=dev --no-audit --no-fund
+    - name: Handle event
+      shell: bash
+      env:
+        SQUASHPAY_CI_SECRET: ${{ inputs.ci-secret }}
+        SQUASHPAY_TREASURY: ${{ inputs.treasury }}
+        SQUASHPAY_CONTRACT_ID: ${{ inputs.contract-id }}
+        SQUASHPAY_OPEN_CLAIMS: ${{ inputs.open-claims }}
+        SQUASHPAY_MAX_WAIT: ${{ inputs.max-wait }}
+        SQUASHPAY_DASHBOARD_URL: ${{ inputs.dashboard-url }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+      run: node "${{ github.action_path }}/bin/squashpay.js" run-event

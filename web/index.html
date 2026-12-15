@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squashpay ledger</title>
+<meta name="description" content="Every bounty locked in the Squashpay escrow contract on Stellar: what is open, what is waiting out its veto window, what was paid and to whom.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231b1a17'/%3E%3Cpath d='M4 5h8M4 8h8M4 11h5' stroke='%23f4f1ea' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@17.5.0/dist/stellar-sdk.min.js" integrity="sha384-aNdKfB2RHoGc/Ywyjf+Uuen9CehQ/YPSLNiD8kYm1EyaTmGwXOwKeou7PYdo1rqm" crossorigin="anonymous"></script>
+<script type="importmap">{"imports":{"@stellar/stellar-sdk":"./stellar-sdk.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#ledger">Skip to the ledger</a>
+<header class="top">
+  <div>
+    <h1>Squashpay <span>ledger</span></h1>
+    <p class="where">Escrow contract <a id="contract-link" href="#" rel="noopener"></a> on the Stellar <b>testnet</b></p>
+  </div>
+  <div class="wallet" id="wallet" aria-live="polite"></div>
+</header>
+
+<main>
+  <section class="totals" id="totals" aria-label="Totals"></section>
+
+  <section aria-labelledby="ledger-title">
+    <div class="bar">
+      <h2 id="ledger-title">Bounties</h2>
+      <div class="filters" role="group" aria-label="Filter by status" id="filters"></div>
+      <label class="search"><span class="sr">Filter by repository</span><input id="search" type="search" placeholder="owner/repo" autocomplete="off" spellcheck="false"></label>
+      <button class="quiet" id="refresh" type="button">Refresh</button>
+      <button class="quiet" id="csv" type="button">Download CSV</button>
+    </div>
+    <div id="ledger" tabindex="-1"></div>
+  </section>
+
+  <section class="how" aria-labelledby="how-title">
+    <h2 id="how-title">Reading this ledger</h2>
+    <dl>
+      <div><dt>Open</dt><dd>The money is in the contract. A contributor claims the issue on GitHub and registers a Stellar address here from their own wallet. Nobody can register an address for someone else.</dd></div>
+      <div><dt>Release proposed</dt><dd>A merged pull request passed every check, and the maintainer's CI key proposed the payout. It pays after the veto window shown unless the funder stops it. Once the window has passed, anyone may finalize it.</dd></div>
+      <div><dt>Paid</dt><dd>The full amount went to the registered address. The amount is fixed when the bounty is locked and cannot be changed by the CI key.</dd></div>
+      <div><dt>Returned</dt><dd>The deadline passed without a payout, or the funder withdrew a bounty nobody had claimed. The money went back to the funder.</dd></div>
+    </dl>
+    <p>Every row is read from the contract when this page loads. <a href="https://github.com/satanrayshe/squashpay">Source and documentation</a>.</p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

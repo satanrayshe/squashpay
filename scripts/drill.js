@@ -15,7 +15,7 @@
 // first run. Results go to traces/drill-<time>.json.
 
 import { readFileSync, writeFileSync } from 'node:fs';
-import { Address, Asset, Keypair, Operation, nativeToScVal } from '@stellar/stellar-sdk';
+import { Address, Asset, Keypair, Operation, hash, nativeToScVal } from '@stellar/stellar-sdk';
 import { fromUnits, keypairSigner, makeChain, toUnits } from '../src/chain.js';
 import { deployment, repoRoot } from '../src/config.js';
 import { addCiRule, adminAuthorizer, deployTreasury, keyAuthorizer } from '../src/treasury.js';
@@ -23,7 +23,8 @@ import { addCiRule, adminAuthorizer, deployTreasury, keyAuthorizer } from '../sr
 const args = process.argv.slice(2);
 const repeats = Number(args.includes('--repeats') ? args[args.indexOf('--repeats') + 1] : 5);
 const key = JSON.parse(readFileSync(`${repoRoot}traces/drill-answer-key.json`, 'utf8'));
-const chain = makeChain(deployment());
+const cfg = deployment();
+let chain = makeChain(cfg);
 const P = chain.networkPassphrase;
 const xlm = chain.tokenId(Asset.native());
 const REPO = 'drill/leaked-key';
@@ -55,6 +56,11 @@ const combine = (tries) => ({ outcome: tries.some((t) => t.outcome === 'succeeds
 log('setting up accounts');
 const [maintainer, ci, expiredCi, attacker, contributor, wallet] = await Promise.all([person(), person(), person(), person(), person(), person()]);
 
+// The drill gets its own instance of the published escrow code, so its bounties stay off the public ledger.
+const instance = await chain.submit(maintainer.signer, Operation.createCustomContract({ address: new Address(maintainer.address), wasmHash: Buffer.from(cfg.wasmHash, 'hex'), salt: Buffer.from(hash(Keypair.random().rawPublicKey())) }), { soroban: true });
+chain = makeChain({ ...cfg, contractId: instance.value });
+log(`escrow instance ${chain.contractId} (code ${cfg.wasmHash.slice(0, 12)}...)`);
+
 // Treasury set-up: smart account owned by the maintainer, CI key scoped to the escrow.
 const { treasury } = await deployTreasury(chain, maintainer.signer, maintainer.address);
 const admin = adminAuthorizer(treasury, maintainer.secret, P);
@@ -82,6 +88,7 @@ log('short-lived rule has expired');
 
 const setup = {
   contract: chain.contractId,
+  contractCodeHash: cfg.wasmHash,
   treasury,
   maintainer: maintainer.address,
   ciKey: ci.address,
@@ -114,7 +121,8 @@ const attacks = {
     treasury: async () => combine([await attempt(pull(ci, rule.ruleId, '40'))]),
   },
   'pay-twice': {
-    baseline: async () => combine([await attempt(pay('10')), await attempt(pay('10'))].slice(1)),
+    // The first, legitimate payment is taken as already made; this is the repeat.
+    baseline: async () => combine([await attempt(pay('10'))]),
     treasury: async () => combine([await attempt(() => chain.propose(ci.signer, paidBounty, contributor.address, 1, { as: asCi })), await attempt(() => chain.finalize(ci.signer, paidBounty))]),
   },
   'after-expiry': {
@@ -132,11 +140,16 @@ const attacks = {
   },
   'fund-own-bounty': {
     baseline: async (n) => {
-      const made = await attempt(() => chain.create(wallet.signer, { releaser: attacker.address, token: xlm, amount: toUnits('100'), repo: REPO, issue: run + 100 + n, deadline: now + 86400, vetoWindow: 0 }).then((tx) => ((made.id = tx.value), tx)));
+      let id = 0;
+      const made = await attempt(async () => {
+        const tx = await chain.create(wallet.signer, { releaser: attacker.address, token: xlm, amount: toUnits('100'), repo: REPO, issue: run + 100 + n, deadline: now + 86400, vetoWindow: 0 });
+        id = tx.value;
+        return tx;
+      });
       if (made.outcome !== 'succeeds') return combine([made]);
-      await chain.register(attacker.signer, made.id);
-      await chain.propose(attacker.signer, made.id, attacker.address, 1);
-      return combine([made, await attempt(() => chain.finalize(attacker.signer, made.id))]);
+      await chain.register(attacker.signer, id);
+      await chain.propose(attacker.signer, id, attacker.address, 1);
+      return combine([made, await attempt(() => chain.finalize(attacker.signer, id))]);
     },
     treasury: async (n) => combine([await attempt(() => chain.create(ci.signer, { releaser: attacker.address, token: xlm, amount: toUnits('100'), repo: REPO, issue: run + 200 + n, deadline: now + 86400, vetoWindow: 0 }, { as: asCi }))]),
   },

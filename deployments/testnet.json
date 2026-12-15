@@ -1,11 +1,12 @@
 {
   "network": "testnet",
-  "contractId": "CBTRCFMSTPELF2CFTKGTEN737Y4OCOCWYT2OXHZX75RZDZJGAJ6ROYKU",
+  "contractId": "CDQWGRSXCJ4RKA75JWQ3XTLX745AXMVNWQZ5Z56RZFOABGWTUN5HBITX",
   "wasmHash": "9c7b53c3cf56fe65e77fe27efa1c6cc343a1a925bd7569a1929a4003a8ab3c16",
   "rpcUrl": "https://soroban-testnet.stellar.org",
   "networkPassphrase": "Test SDF Network ; September 2015",
-  "deployer": "GBQSX5FYHZLVAFSSPYDYNDSQTOHA3H4BRQ3DDC7K6DT6IYRRNUKOUZ7W",
-  "uploadTx": "411add6eee0ccca3878dd063e321cef4ae3ae428df429d78ffa2ab68a8d4bda3",
-  "createTx": "6b27f11be55cdecd3d2880bd44f4350ff09fddd008d275f3ae35ef5551feea6e",
-  "deployedAt": "2026-12-15T22:02:44.685Z"
+  "deployer": "GA3UWSBCRQCAU3TZ3PCN77QQTDV5TU5CAXXEWYCSLGCZPAKAS43PXXET",
+  "uploadTx": "c62059727790d56844dbc63e547bb3e91ac476443dee6aea2184a112aff99c65",
+  "createTx": "cd3e2c14b71d68340af733964fe73cbede9136123279b0ec15822546b84f572b",
+  "deployedAt": "2026-12-15T22:45:34.423Z",
+  "dashboardUrl": "https://satanrayshe.github.io/squashpay/"
 }

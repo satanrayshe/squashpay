@@ -153,7 +153,7 @@ async function settleAndReport(ctx, repo, pr, bounty, existingComments) {
   };
   if (outcome.tx) {
     const info = await ctx.chain.tokenInfo(bounty.token);
-    await post(msg.receipt({ bounty: outcome.bounty, info, tx: outcome.tx, login: outcome.facts.claim.login, verdict: outcome.verdict, issue: bounty.issue }, env(ctx)));
+    await post(msg.receipt({ bounty: outcome.bounty, info, tx: outcome.tx, login: outcome.facts.claim?.login, verdict: outcome.verdict, issue: bounty.issue }, env(ctx)));
   } else if (outcome.proposeTx && !outcome.error) await post(msg.proposed(outcome, env(ctx)));
   else if (outcome.error) await post(msg.payoutFailed(outcome, env(ctx)));
   else await post(msg.refusal(outcome, env(ctx)));

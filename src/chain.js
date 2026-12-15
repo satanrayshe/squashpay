@@ -147,6 +147,7 @@ export function makeChain(cfg) {
       .build();
     const sim = await server.simulateTransaction(tx);
     if (rpc.Api.isSimulationError(sim)) throw toEscrowError(sim.error);
+    if (!sim.result) throw new EscrowError('the simulation returned no value');
     return scValToNative(sim.result.retval);
   }
 
@@ -181,7 +182,7 @@ export function makeChain(cfg) {
       if (signed.some((entry, i) => entry !== entries[i])) {
         // A contract account checks its signatures on-chain, so simulate again
         // with them attached to size the transaction correctly.
-        tx = await build(Operation.invokeHostFunction({ func: tx.operations[0].func, auth: signed }));
+        tx = await build(Operation.invokeHostFunction({ func: /** @type {any} */ (tx.operations[0]).func, auth: signed }));
         sim = await server.simulateTransaction(tx);
         if (rpc.Api.isSimulationError(sim)) throw toEscrowError(sim.error);
       }
@@ -226,12 +227,16 @@ export function makeChain(cfg) {
 
   /** Symbol, decimals and (for wrapped classic assets) the Asset behind a token contract. */
   async function tokenInfo(tokenId) {
-    if (tokenCache.has(tokenId)) return tokenCache.get(tokenId);
+    const cached = tokenCache.get(tokenId);
+    if (cached) return cached;
     const token = new Contract(tokenId);
     const [symbol, decimals, name] = await Promise.all([read(token, 'symbol'), read(token, 'decimals'), read(token, 'name')]);
     let asset = null;
     if (name === 'native') asset = Asset.native();
-    else if (/^[A-Za-z0-9]{1,12}:G[A-Z2-7]{55}$/.test(name)) asset = new Asset(...name.split(':'));
+    else if (/^[A-Za-z0-9]{1,12}:G[A-Z2-7]{55}$/.test(name)) {
+      const [code, issuer] = name.split(':');
+      asset = new Asset(code, issuer);
+    }
     const info = { symbol: asset?.isNative() ? 'XLM' : String(symbol), decimals: Number(decimals), asset };
     tokenCache.set(tokenId, info);
     return info;
@@ -257,7 +262,7 @@ export function makeChain(cfg) {
       return { ok: true, detail: `the account has a ${symbol} trustline` };
     } catch (err) {
       if (!isMissing(err)) throw err;
-      return { ok: false, code: 'NO_TRUSTLINE', detail: `the account has no trustline for ${symbol} (${asset.getIssuer().slice(0, 4)}...), so a payment would bounce` };
+      return { ok: false, code: 'NO_TRUSTLINE', detail: `the account has no trustline for ${symbol} (${(asset.getIssuer() ?? "").slice(0, 4)}...), so a payment would bounce` };
     }
   }
 
@@ -382,8 +387,8 @@ function isMissing(err) {
 function toEscrowError(text) {
   const message = String(text);
   const m = message.match(/Error\(Contract, #(\d+)\)/);
-  if (m && ERRORS[m[1]]) return new EscrowError(`the escrow refused: ${ERRORS[m[1]]}`, ERRORS[m[1]]);
-  if (/Error\(Auth, /.test(message)) return new EscrowError(`authorization refused: ${message.match(/Error\(Auth, (\w+)\)/)?.[1] ?? 'not allowed'}`, 'AuthRefused');
+  if (m && ERRORS[m[1]]) return new EscrowError(`the escrow refused: ${ERRORS[m[1]]} (contract error #${m[1]})`, ERRORS[m[1]]);
+  if (/Error\(Auth, /.test(message)) return new EscrowError(`authorization refused: Error(Auth, ${message.match(/Error\(Auth, (\w+)\)/)?.[1] ?? "?"})`, 'AuthRefused');
   if (/trustline/i.test(message)) return new EscrowError('the escrow refused: a trustline is missing', 'NoTrustline');
   if (/balance is not sufficient|insufficient/i.test(message)) return new EscrowError('the escrow refused: not enough balance', 'Balance');
   return new EscrowError(message.split('\n')[0].slice(0, 300));

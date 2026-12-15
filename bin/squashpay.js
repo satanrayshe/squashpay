@@ -41,7 +41,9 @@ The treasury address is read from --treasury or SQUASHPAY_TREASURY.`;
 
 loadEnv();
 const [command, ...rest] = process.argv.slice(2);
+/** @type {Record<string, any>} */
 const flags = {};
+/** @type {string[]} */
 const positional = [];
 for (let i = 0; i < rest.length; i += 1) {
   if (rest[i].startsWith('--')) {
@@ -50,14 +52,20 @@ for (let i = 0; i < rest.length; i += 1) {
   } else positional.push(rest[i]);
 }
 
+/** @param {string} name @returns {string} */
 const need = (name) => process.env[name] ?? fail(`${name} is not set (put it in .env or the environment)`);
+/** @param {string} message @returns {never} */
 function fail(message) {
   console.error(`squashpay: ${message}`);
   process.exit(1);
 }
+/** @param {string} name @returns {string} */
 const flag = (name) => flags[name] ?? fail(`--${name} is required`);
 const chainOf = () => makeChain(deployment().contractId ? deployment() : fail('no contract id: set SQUASHPAY_CONTRACT_ID'));
+/** @returns {string} */
 const treasuryOf = () => flags.treasury ?? process.env.SQUASHPAY_TREASURY ?? fail('no treasury: pass --treasury C... or set SQUASHPAY_TREASURY');
+/** @returns {string} */
+const contractOf = (chain) => chain.contractId ?? fail('no contract id');
 const done = (label, tx, chain) => console.log(`${label}\n  ${chain.txUrl(tx.hash)}`);
 const json = (value) => JSON.stringify(value, (_k, v) => (typeof v === 'bigint' ? v.toString() : v), 2);
 
@@ -100,13 +108,14 @@ const commands = {
       return undefined;
     }
     const { signer, as } = admin(chain, { treasury: true });
+    if (!as) return fail('no treasury');
     if (sub === 'fund') {
       const amount = toUnits(positional[1] ?? fail('usage: squashpay treasury fund <xlm>'));
       const args = [new Address(signer.publicKey).toScVal(), new Address(as.address).toScVal(), nativeToScVal(amount, { type: 'i128' })];
       return done(`moved ${positional[1]} XLM into ${as.address}`, await chain.invoke(signer, chain.tokenId(Asset.native()), 'transfer', args), chain);
     }
     if (sub === 'allow-ci') {
-      const rule = await addCiRule(chain, signer, as, { escrow: chain.contractId, ciPublicKey: positional[1] ?? fail('usage: squashpay treasury allow-ci <G...>'), days: Number(flags.days ?? 30) });
+      const rule = await addCiRule(chain, signer, as, { escrow: contractOf(chain), ciPublicKey: positional[1] ?? fail('usage: squashpay treasury allow-ci <G...>'), days: Number(flags.days ?? 30) });
       return done(`rule ${rule.ruleId} "ci-release": ${positional[1]} may call the escrow as the treasury until ledger ${rule.validUntil}`, rule, chain);
     }
     if (sub === 'revoke') return done(`rule ${positional[1]} removed`, await removeRule(chain, signer, as, Number(positional[1] ?? fail('usage: squashpay treasury revoke <ruleId>'))), chain);

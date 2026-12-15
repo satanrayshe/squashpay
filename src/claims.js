@@ -84,6 +84,7 @@ export function resolveClaim(comments, assignees, opts = {}) {
   }
 
   const latest = valid.filter((c) => lower(c.author) === lower(holder)).at(-1);
+  if (!latest) return { claim: null, problem: 'NO_CLAIM' };
   return {
     claim: { login: latest.author, address: latest.address, commentId: latest.id, commentUrl: latest.url },
     problem: null,

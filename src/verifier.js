@@ -27,7 +27,7 @@ export const STATUS_NAMES = Object.freeze(['open', 'release pending', 'released'
  * @property {string|null} stateReason  'completed', 'not_planned', 'duplicate', ...
  * @property {string[]} assignees
  * @property {string|null} closedAt     ISO time of the close that still stands
- * @property {{pr: number}|{commit: string}|null} closedBy  what GitHub records as the closer; null for a manual close
+ * @property {{pr?: number, commit?: string}|null} closedBy  what GitHub records as the closer; null for a manual close
  *
  * @typedef {Object} BountyFacts
  * @property {number} id
@@ -36,6 +36,7 @@ export const STATUS_NAMES = Object.freeze(['open', 'release pending', 'released'
  * @property {number} created           unix seconds
  * @property {string} amount            display units, e.g. "25"
  * @property {string} symbol
+ * @property {number} [vetoWindow]       seconds
  *
  * @typedef {Object} Facts
  * @property {string} repo              "owner/name"
@@ -102,19 +103,24 @@ export function decide(f) {
   );
 
   const by = issue.closedBy;
-  const byMerge = Boolean(by) && (by.pr === pr.number || (Boolean(by.commit) && by.commit === pr.mergeSha));
+  const byMerge = by != null && (by.pr === pr.number || (Boolean(by.commit) && by.commit === pr.mergeSha));
+  // A maintainer who closes the issue by hand after merging a pull request that GitHub
+  // links as closing it has signed the work off; real repositories do this often.
+  const byHandAfter = issue.state === 'closed' && !by && pr.merged && pr.closes.includes(issue.number) && Date.parse(issue.closedAt ?? '') >= Date.parse(pr.mergedAt ?? '');
   add(
     'CLOSED_BY_THIS_MERGE',
-    byMerge,
+    byMerge || byHandAfter,
     byMerge
       ? 'GitHub records this pull request as what closed the issue'
-      : issue.state !== 'closed'
+      : byHandAfter
+        ? 'closed by hand after this merge, with this pull request linked as closing it'
+        : issue.state !== 'closed'
         ? 'the issue is not closed'
         : by?.pr
           ? `the issue was closed by pull request #${by.pr}, not this one`
           : by?.commit
             ? `the issue was closed by commit ${by.commit.slice(0, 7)}, not this merge`
-            : 'the issue was closed by hand, not by this merge',
+            : 'the issue was closed by hand before this merge, or without this pull request linked as closing it',
   );
 
   add('NOT_REVERTED', !pr.revertedBy, pr.revertedBy ? `reverted: ${pr.revertedBy}` : 'no revert found on the default branch');
@@ -126,14 +132,14 @@ export function decide(f) {
     !bounty ? `no bounty is locked for #${n}` : open ? `bounty ${bounty.id} holds ${bounty.amount} ${bounty.symbol}` : `bounty ${bounty.id} is already ${STATUS_NAMES[bounty.status] ?? bounty.status}`,
   );
 
-  const inTime = Boolean(bounty) && f.now <= bounty.deadline;
+  const inTime = bounty != null && f.now <= bounty.deadline;
   add(
     'BEFORE_DEADLINE',
     inTime,
     !bounty ? 'no bounty' : inTime ? `deadline ${iso(bounty.deadline)}` : `the bounty expired ${iso(bounty.deadline)}; it refunds to the funder`,
   );
 
-  const afterFunding = Boolean(bounty) && Boolean(pr.mergedAt) && secs(pr.mergedAt) >= bounty.created;
+  const afterFunding = bounty != null && pr.mergedAt != null && secs(pr.mergedAt) >= bounty.created;
   add(
     'MERGED_AFTER_FUNDING',
     afterFunding,
@@ -150,7 +156,7 @@ export function decide(f) {
         : 'no accepted `/claim` comment with a Stellar address',
   );
 
-  const sameAuthor = Boolean(claim) && claim.login.toLowerCase() === pr.author.toLowerCase();
+  const sameAuthor = claim != null && claim.login.toLowerCase() === pr.author.toLowerCase();
   add(
     'AUTHOR_IS_CLAIMANT',
     sameAuthor,

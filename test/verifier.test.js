@@ -43,7 +43,7 @@ const refusals = [
   ['ISSUE_COMPLETED', { issue: { state: 'open', stateReason: null, closedAt: null } }],
   ['ISSUE_COMPLETED', { issue: { isPullRequest: true } }],
   ['CLOSED_BY_THIS_MERGE', { issue: { closedBy: { pr: 41 } } }],
-  ['CLOSED_BY_THIS_MERGE', { issue: { closedBy: null } }],
+  ['CLOSED_BY_THIS_MERGE', { issue: { closedBy: null, closedAt: at(100) } }],
   ['CLOSED_BY_THIS_MERGE', { issue: { closedBy: { commit: 'def' } } }],
   ['NOT_REVERTED', { pr: { revertedBy: 'pull request #43 reverted it' } }],
   ['BOUNTY_OPEN', { bounty: { status: 1 } }],
@@ -73,6 +73,12 @@ test('a refusal lists every failed check, not only the first', () => {
 
 test('login comparison ignores case', () => {
   assert.equal(decide(good({ pr: { author: 'Alice' } })).pay, true);
+});
+
+test('a close by hand counts only after the merge and with the closing link', () => {
+  assert.equal(decide(good({ issue: { closedBy: null, closedAt: at(5000) } })).pay, true);
+  assert.equal(decide(good({ issue: { closedBy: null, closedAt: at(500) } })).pay, false);
+  assert.deepEqual(decide(good({ pr: { closes: [] }, issue: { closedBy: null, closedAt: at(5000) } })).failed, ['CLOSING_REFERENCE', 'CLOSED_BY_THIS_MERGE']);
 });
 
 test('a close by the merge commit itself also counts', () => {

@@ -6,3 +6,4 @@ target/
 dist/
 *.log
 .demo/
+_site/

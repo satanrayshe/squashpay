@@ -1,0 +1,241 @@
+{
+ "about": "GitHub's GraphQL answers for two real merged pull requests, recorded read-only by scripts/dry-run.js and stored unmodified. scripts/demo.js replays them; the two additions it makes at replay time are described at the top of that file.",
+ "recordedAt": "2026-12-15T22:47:54.209Z",
+ "cases": {
+  "pay": {
+   "repo": "stellar/js-stellar-sdk",
+   "pr": 1953,
+   "issue": 1605,
+   "author": "quietbits",
+   "title": "docs(readme): tell esbuild and Bun users to import XDR from /xdr",
+   "body": "- Added a README note for esbuild and Bun users: any `xdr.X` access through `import { xdr }` from the package root or `/base` keeps all 448 generated XDR types, and importing from `@stellar/stellar-sdk/xdr` keeps only the types the code reaches\n- Named `/base` in the note because the README recommends it for `xdr`, and it has the same problem under esbuild (measured: 448 types, ~525 kB, against 26 types, ~76 kB, for `xdr.ScVal` through `/xdr`)\n- Kept the note docs-only, as agreed in the issue: no SDK export shape we tried fixes esbuild, and Vite, Rollup and webpack 5 already tree-shake the namespace\n- Updated `docs/index.md`, which `pnpm run docs` regenerates from the README\n\nCloses #1605",
+   "mergedAt": "2026-12-11T19:05:31Z",
+   "url": "https://github.com/stellar/js-stellar-sdk/pull/1953"
+  },
+  "refuse": {
+   "repo": "stellar/rs-soroban-sdk",
+   "pr": 2171,
+   "issue": 2166,
+   "author": "leighmcculloch",
+   "title": "Fix OpenZeppelin test workflows for any contract that uses soroban-env-host directly",
+   "body": "### What\n\nRewrite the OpenZeppelin workspace's direct `soroban-env-host` requirement to the one the local soroban-sdk uses, so both share a single env-host.\n\n### Why\n\nOpenZeppelin's new `test-utils` crate calls `InvocationResourceLimits::mainnet()` on its own `soroban-env-host` 28, while the patched SDK implements that trait on 30.0.1, so the workflow has failed with E0599 since 2026-11-18 (see #2166).\n\nThis is just a hold over until the Open Zeppelin libraries start using https://github.com/stellar/rs-soroban-sdk/pull/2167, which brings the types into the sdk meaning they don't need to import the `soroban-env-host` anymore.\n\n### Known limitations\n\nN/A\n\n### SemVer Change\n\n- [ ] Major (`vX._._`) - Breaking change to the public API.\n- [ ] Minor (`v_.Y._`) - Additive change to the public API.\n- [x] Patch (`v_._.Z`) - No change to the public API.\n",
+   "mergedAt": "2026-12-01T05:33:02Z",
+   "url": "https://github.com/stellar/rs-soroban-sdk/pull/2171"
+  }
+ },
+ "store": {
+  "PairFacts {\"owner\":\"stellar\",\"name\":\"js-stellar-sdk\",\"pr\":1953,\"issue\":1605}": {
+   "repository": {
+    "nameWithOwner": "stellar/js-stellar-sdk",
+    "defaultBranchRef": {
+     "name": "main"
+    },
+    "pullRequest": {
+     "number": 1953,
+     "title": "docs(readme): tell esbuild and Bun users to import XDR from /xdr",
+     "body": "- Added a README note for esbuild and Bun users: any `xdr.X` access through `import { xdr }` from the package root or `/base` keeps all 448 generated XDR types, and importing from `@stellar/stellar-sdk/xdr` keeps only the types the code reaches\n- Named `/base` in the note because the README recommends it for `xdr`, and it has the same problem under esbuild (measured: 448 types, ~525 kB, against 26 types, ~76 kB, for `xdr.ScVal` through `/xdr`)\n- Kept the note docs-only, as agreed in the issue: no SDK export shape we tried fixes esbuild, and Vite, Rollup and webpack 5 already tree-shake the namespace\n- Updated `docs/index.md`, which `pnpm run docs` regenerates from the README\n\nCloses #1605",
+     "merged": true,
+     "mergedAt": "2026-12-11T19:05:31Z",
+     "baseRefName": "main",
+     "author": {
+      "login": "quietbits"
+     },
+     "mergeCommit": {
+      "oid": "6608b21b42d2f50839068af999e2c329facc2bff"
+     },
+     "closingIssuesReferences": {
+      "nodes": [
+       {
+        "number": 1605,
+        "repository": {
+         "nameWithOwner": "stellar/js-stellar-sdk"
+        }
+       }
+      ]
+     },
+     "xrefs": {
+      "nodes": []
+     }
+    },
+    "issueOrPullRequest": {
+     "__typename": "Issue",
+     "number": 1605,
+     "state": "CLOSED",
+     "stateReason": "COMPLETED",
+     "assignees": {
+      "nodes": [
+       {
+        "login": "quietbits"
+       }
+      ]
+     },
+     "closes": {
+      "nodes": [
+       {
+        "__typename": "ClosedEvent",
+        "createdAt": "2026-12-11T19:05:33Z",
+        "closer": {
+         "__typename": "PullRequest",
+         "number": 1953,
+         "repository": {
+          "nameWithOwner": "stellar/js-stellar-sdk"
+         }
+        }
+       }
+      ]
+     },
+     "comments": {
+      "pageInfo": {
+       "hasNextPage": false,
+       "endCursor": "Y3Vyc29yOnYyOpHPAAAAAcK5nnk="
+      },
+      "nodes": [
+       {
+        "databaseId": 5384832472,
+        "author": {
+         "login": "roebee",
+         "__typename": "User"
+        },
+        "body": "Question: the CI size gate needs a pass line. The tx-building profile is 123 kB gzipped today, and v16.2.0 was 94 kB. What number gates the release? For example, 'no worse than v16 plus 10%'? The answer decides whether the codegen fix must fully recover the v16 size, or only shrink the v17 size.",
+        "createdAt": "2026-08-23T07:26:16Z",
+        "url": "https://github.com/stellar/js-stellar-sdk/issues/1605#issuecomment-5384832472"
+       },
+       {
+        "databaseId": 5402177397,
+        "author": {
+         "login": "Ryang-21",
+         "__typename": "User"
+        },
+        "body": "The XDR does tree shake properly. The reason you are seeing the increase to package size is due to \n1. The xdr types that `rpc` and `Contract.client` use are quite expansive. This requires the bundler to include a majority of the XDR types.\n2. The entirety of the XDR classes will be bigger than the XDR from v16 and prior. This is because the v4.0.0 js-xdr library deferred object creation to runtime where as now they are static.\n\nWe can perform a spike to see if the memory footprint of the XDR classes can be reduced. If so the issue should be updated to reflect that",
+        "createdAt": "2026-08-24T22:16:39Z",
+        "url": "https://github.com/stellar/js-stellar-sdk/issues/1605#issuecomment-5402177397"
+       },
+       {
+        "databaseId": 6694268397,
+        "author": {
+         "login": "quietbits",
+         "__typename": "User"
+        },
+        "body": "We ran a spike on v17.4.0. XDR tree shaking works as expected, so the only change we need is a short docs note.\n\n**Results**\n\n- **`TransactionBuilder` keeps 149 of 453 XDR types.** 140 are the types that the `TransactionEnvelope` schema reaches. The envelope must encode and decode every operation type, so all 140 are necessary. The other 9 are hashing, signing and trustline-flag types that `base` uses.\n- **`rpc.Server` keeps only the types that its imports reach.** The `ScSpec*` types load only through the dynamic import in `queryContract`. With code splitting, they go into a lazy chunk.\n- **The `xdr` namespace tree-shakes in Vite 8, Rollup and webpack 5.** `xdr.Hash` keeps one type, the same as a direct import.\n- **esbuild and Bun are the exception.** Any `xdr.X` access through `import { xdr } from \"@stellar/stellar-sdk\"` keeps all of the XDR. We tried two export shapes for the namespace, and esbuild kept all of the XDR with both. So we found no change on the SDK side that fixes it. A named import, or `import * as xdr from \"@stellar/stellar-sdk/xdr\"`, keeps only the types that are used.\n\n**Why the v17 bundle is larger than v16**\n\nEach v17 XDR type is a generated class with full TypeScript types. js-xdr v4 built the types at run time and had no proper TypeScript types. The larger size is the cost of that change, and we accept it.\n\n**Decision**\n\n- We will add a docs note for esbuild and Bun users: import XDR from `@stellar/stellar-sdk/xdr`.\n- No codegen change, because every type that a bundle keeps is necessary.\n- No CI size gate. We do not expect the XDR schema to change much, so a per-PR check costs more than it protects.\n\n@oceans404, are you OK with this much narrow scope for this issue? 🙏 ",
+        "createdAt": "2026-11-06T20:04:30Z",
+        "url": "https://github.com/stellar/js-stellar-sdk/issues/1605#issuecomment-6694268397"
+       },
+       {
+        "databaseId": 7561911929,
+        "author": {
+         "login": "oceans404",
+         "__typename": "User"
+        },
+        "body": "yes, I'm cool with narrowing the scope!",
+        "createdAt": "2026-12-09T18:40:42Z",
+        "url": "https://github.com/stellar/js-stellar-sdk/issues/1605#issuecomment-7561911929"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "RevertScan {\"owner\":\"stellar\",\"name\":\"js-stellar-sdk\",\"ref\":\"refs/heads/main\",\"since\":\"2026-12-11T19:05:31Z\"}": {
+   "repository": {
+    "ref": {
+     "target": {
+      "history": {
+       "nodes": []
+      }
+     }
+    }
+   }
+  },
+  "PairFacts {\"owner\":\"stellar\",\"name\":\"rs-soroban-sdk\",\"pr\":2171,\"issue\":2166}": {
+   "repository": {
+    "nameWithOwner": "stellar/rs-soroban-sdk",
+    "defaultBranchRef": {
+     "name": "main"
+    },
+    "pullRequest": {
+     "number": 2171,
+     "title": "Fix OpenZeppelin test workflows for any contract that uses soroban-env-host directly",
+     "body": "### What\n\nRewrite the OpenZeppelin workspace's direct `soroban-env-host` requirement to the one the local soroban-sdk uses, so both share a single env-host.\n\n### Why\n\nOpenZeppelin's new `test-utils` crate calls `InvocationResourceLimits::mainnet()` on its own `soroban-env-host` 28, while the patched SDK implements that trait on 30.0.1, so the workflow has failed with E0599 since 2026-11-18 (see #2166).\n\nThis is just a hold over until the Open Zeppelin libraries start using https://github.com/stellar/rs-soroban-sdk/pull/2167, which brings the types into the sdk meaning they don't need to import the `soroban-env-host` anymore.\n\n### Known limitations\n\nN/A\n\n### SemVer Change\n\n- [ ] Major (`vX._._`) - Breaking change to the public API.\n- [ ] Minor (`v_.Y._`) - Additive change to the public API.\n- [x] Patch (`v_._.Z`) - No change to the public API.\n",
+     "merged": true,
+     "mergedAt": "2026-12-01T05:33:02Z",
+     "baseRefName": "main",
+     "author": {
+      "login": "leighmcculloch"
+     },
+     "mergeCommit": {
+      "oid": "939c3052f07e21963403c20dde5f820e66b57718"
+     },
+     "closingIssuesReferences": {
+      "nodes": []
+     },
+     "xrefs": {
+      "nodes": []
+     }
+    },
+    "issueOrPullRequest": {
+     "__typename": "Issue",
+     "number": 2166,
+     "state": "CLOSED",
+     "stateReason": "COMPLETED",
+     "assignees": {
+      "nodes": [
+       {
+        "login": "leighmcculloch"
+       }
+      ]
+     },
+     "closes": {
+      "nodes": [
+       {
+        "__typename": "ClosedEvent",
+        "createdAt": "2026-11-23T18:07:00Z",
+        "closer": {
+         "__typename": "PullRequest",
+         "number": 2167,
+         "repository": {
+          "nameWithOwner": "stellar/rs-soroban-sdk"
+         }
+        }
+       }
+      ]
+     },
+     "comments": {
+      "pageInfo": {
+       "hasNextPage": false,
+       "endCursor": null
+      },
+      "nodes": []
+     }
+    }
+   }
+  },
+  "RevertScan {\"owner\":\"stellar\",\"name\":\"rs-soroban-sdk\",\"ref\":\"refs/heads/main\",\"since\":\"2026-12-01T05:33:02Z\"}": {
+   "repository": {
+    "ref": {
+     "target": {
+      "history": {
+       "nodes": [
+        {
+         "oid": "360f6dcba418ad33215420c79286c7a064f4d8de",
+         "message": "Move soroban-token-spec to dev-dependencies (#2183)\n\n### What\n\nMake soroban-token-spec a dev-dependency of stellar-asset-spec.\n\n### Why\n\nOnly the crate's tests use the dependency.\n\n### Known limitations\n\nN/A\n\n### SemVer Change\n\n- [ ] Major (`vX._._`) - Breaking change to the public API.\n- [ ] Minor (`v_.Y._`) - Additive change to the public API.\n- [x] Patch (`v_._.Z`) - No change to the public API."
+        },
+        {
+         "oid": "ff6e5359dce1462ddc88f76beab638bef8a3cb7a",
+         "message": "Fix warning about core::i64 usage (#2185)\n\n### What\n\nRemove the `use core::i64` import from the token SDK event tests so\n`i64::MAX` resolves to the associated constant.\n\n### Why\n\nStarted to see warnings about core::i64 being deprecated since updating\nto Rust 1.100:\n\n```\nwarning: use of deprecated module `core::i64`: all constants in this module replaced by associated constants on the type\n --> soroban-token-sdk/src/tests/events.rs:3:11\n  |\n3 | use core::i64;\n  |           ^^^\n  |\n  = note: `#[warn(deprecated)]` on by default\n\nwarning: use of deprecated constant `core::i64::MAX`: replaced by the `MAX` associated constant on this type\n   --> soroban-token-sdk/src/tests/events.rs:226:33\n    |\n226 |                     limit: i64::MAX,\n    |                                 ^^^\n```\n\n### Known limitations\n\nN/A\n\n### SemVer Change\n\n- [ ] Major (`vX._._`) - Breaking change to the public API.\n- [ ] Minor (`v_.Y._`) - Additive change to the public API.\n- [x] Patch (`v_._.Z`) - No change to the public API."
+        },
+        {
+         "oid": "ec8db924bc4374eb8617b62fb0ebf34dde4d4116",
+         "message": "Make external test workflows cache read-only (#2182)\n\n### What\n\nSet `cache-mode: read` on the workflows that build OpenZeppelin\nstellar-contracts and soroban-examples.\n\n### Why\n\nIt's a [new GitHub\nfeature](https://blog.github.com/changelog/2026-09-10-control-github-actions-cache-access-with-cache-mode/)\nto be able to control whether a workflow will write to the cache or not.\nThese workflows build code from outside this repo, so they should only\nread caches, not write them, the same way they already run with no\npermissions.\n\n### Known limitations\n\nN/A\n\n### SemVer Change\n\n- [ ] Major (`vX._._`) - Breaking change to the public API.\n- [ ] Minor (`v_.Y._`) - Additive change to the public API.\n- [x] Patch (`v_._.Z`) - No change to the public API."
+        },
+        {
+         "oid": "e138ccd197bbff8a21b0f76ae5675c4164b82c03",
+         "message": "Remove redundant homepage from crate manifests (#2173)\n\n### What\n\nRemove `package.homepage` from each crate manifest. Set the\nsoroban-sdk's home page to the Stellar Developers website.\n\n### Why\n\nCargo 1.100 introduced the `cargo::redundant_homepage` lint that is\nwarning on every crate in the repo because the `package.homepage` field\nhas the same value as the `package.repository` field.\n\nFor at least the soroban-sdk we should set the developers website.\n\n### Known limitations\n\nN/A\n\n### SemVer Change\n\n- [ ] Major (`vX._._`) - Breaking change to the public API.\n- [ ] Minor (`v_.Y._`) - Additive change to the public API.\n- [x] Patch (`v_._.Z`) - No change to the public API."
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

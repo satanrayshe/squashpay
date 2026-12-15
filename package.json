@@ -6,7 +6,9 @@
     "demo": "node scripts/demo.js",
     "test": "node --test",
     "deploy": "node scripts/deploy.js",
-    "drill": "node scripts/drill.js"
+    "drill": "node scripts/drill.js",
+    "typecheck": "tsc",
+    "site": "node scripts/build-site.js"
   },
   "license": "MIT",
   "type": "module",
@@ -21,5 +23,9 @@
   },
   "bin": {
     "squashpay": "bin/squashpay.js"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
   }
 }

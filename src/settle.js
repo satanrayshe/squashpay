@@ -35,6 +35,7 @@ export async function gatherFacts(ctx, repo, prNumber, issueNumber, bounty) {
   const g = await ctx.gh.pairFacts(repo, prNumber, issueNumber);
   const { claim, problem } = resolveClaim(g.comments, g.issue.assignees, { openClaims: ctx.openClaims });
   const info = bounty ? await ctx.chain.tokenInfo(bounty.token) : null;
+  const bountyFacts = bounty && info ? { id: bounty.id, status: bounty.status, deadline: bounty.deadline, created: bounty.created, vetoWindow: bounty.vetoWindow, amount: fromUnits(bounty.amount, info.decimals), symbol: info.symbol } : null;
   const [recipient, registered] = bounty && claim ? await Promise.all([ctx.chain.recipientReady(claim.address, bounty.token), ctx.chain.isRegistered(bounty.id, claim.address)]) : [null, false];
   return {
     repo: g.repo,
@@ -44,9 +45,7 @@ export async function gatherFacts(ctx, repo, prNumber, issueNumber, bounty) {
     claim,
     claimProblem: problem,
     anyClaim: g.comments.some((c) => !c.bot && parseClaim(c.body).kind === 'claim'),
-    bounty: bounty
-      ? { id: bounty.id, status: bounty.status, deadline: bounty.deadline, created: bounty.created, vetoWindow: bounty.vetoWindow, amount: fromUnits(bounty.amount, info.decimals), symbol: info.symbol }
-      : null,
+    bounty: bountyFacts,
     registered,
     recipient,
     now: await clock(ctx),
@@ -89,13 +88,14 @@ export async function settleBounty(ctx, repo, prNumber, bounty) {
   const outcome = { pr: prNumber, issue: bounty.issue, bounty, facts, verdict };
   if (ctx.dryRun || !ctx.signer || !verdict.pay) return outcome;
 
+  if (!facts.claim) return outcome;
   try {
     outcome.proposeTx = await ctx.chain.propose(ctx.signer, bounty.id, facts.claim.address, prNumber, { as: ctx.as });
     outcome.bounty = await ctx.chain.get(bounty.id);
     if (bounty.vetoWindow <= (ctx.maxWait ?? 90)) outcome.tx = await finalizeWhenDue(ctx, outcome.bounty);
     if (outcome.tx) outcome.bounty = await ctx.chain.get(bounty.id);
   } catch (err) {
-    outcome.error = err?.message ?? String(err);
+    outcome.error = err instanceof Error ? err.message : String(err);
   }
   return outcome;
 }
@@ -116,7 +116,7 @@ function closePending(facts, verdict) {
 }
 
 /** Bounties on `repo#issue` in one of `statuses` that name this bot's releaser. */
-export async function ourBounties(ctx, repo, issue, statuses = [STATUS.OPEN]) {
+export async function ourBounties(ctx, repo, issue, /** @type {number[]} */ statuses = [STATUS.OPEN]) {
   const all = await ctx.chain.forIssue(repo, issue);
   const releaser = releaserAddress(ctx);
   return all.filter((b) => statuses.includes(b.status) && (!releaser || b.releaser === releaser));

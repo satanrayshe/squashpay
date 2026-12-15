@@ -36,12 +36,14 @@ const checksBlock = (verdict) => [`<details><summary>${verdict.checks.length} ch
  */
 export function proposed(o, env) {
   const b = o.facts.bounty;
+  const claim = o.facts.claim;
+  if (!b || !claim) throw new Error('a proposal needs a bounty and a claim');
   return [
-    `### Bounty release proposed: ${b.amount} ${b.symbol} to @${o.facts.claim.login}`,
+    `### Bounty release proposed: ${b.amount} ${b.symbol} to @${claim.login}`,
     '',
     `This merge passed all ${o.verdict.checks.length} checks, so the release of bounty ${b.id} is proposed on-chain (${txLink(env, o.proposeTx)}).`,
     '',
-    `**It pays out after ${when(o.bounty.payableAt)}** unless the funder vetoes it before then. After that time anyone can finalize it, including @${o.facts.claim.login}${env.dashboardUrl ? ` from the [ledger](${env.dashboardUrl}#bounty-${b.id})` : ''}; the next scheduled sweep does it automatically.`,
+    `**It pays out after ${when(o.bounty.payableAt)}** unless the funder vetoes it before then. After that time anyone can finalize it, including @${claim.login}${env.dashboardUrl ? ` from the [ledger](${env.dashboardUrl}#bounty-${b.id})` : ''}; the next scheduled sweep does it automatically.`,
     '',
     ...checksBlock(o.verdict),
     '',
@@ -76,6 +78,7 @@ export function receipt(p, env) {
 /** @param {import('./settle.js').Outcome} o */
 export function refusal(o, env) {
   const b = o.facts.bounty;
+  if (!b) throw new Error('a refusal needs a bounty');
   const failed = o.verdict.checks.filter((c) => !c.ok);
   return [
     `### Bounty not paid for this merge`,

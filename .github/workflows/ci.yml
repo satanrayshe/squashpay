@@ -38,7 +38,7 @@ jobs:
           if-no-files-found: ignore
 
   node:
-    name: Bot and verifier (node --test)
+    name: Bot and verifier (strict type check, node --test)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -47,4 +47,32 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run typecheck
       - run: npm test
+      - run: node scripts/build-site.js
+
+  quickstart:
+    name: Quickstart from a clean clone (timed, live testnet)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: npm ci && npm run demo
+        run: |
+          start=$(date +%s)
+          npm ci --no-audit --no-fund
+          installed=$(date +%s)
+          npm run demo
+          end=$(date +%s)
+          echo "### Quickstart" >> "$GITHUB_STEP_SUMMARY"
+          echo "npm ci: $((installed - start)) s, npm run demo: $((end - installed)) s, total $((end - start)) s" >> "$GITHUB_STEP_SUMMARY"
+          echo "quickstart total $((end - start)) s"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-run
+          path: .demo/demo-run.json
+          include-hidden-files: true
+          if-no-files-found: ignore

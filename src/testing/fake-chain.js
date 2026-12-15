@@ -77,7 +77,7 @@ export function fakeChain(opts = {}) {
       const b = find(id);
       if (b.status !== 1) fail('NotProposed');
       if (now() < b.payableAt) fail('TooEarly');
-      if (noTrustline.has(b.payee)) fail('NoTrustline');
+      if (b.payee && noTrustline.has(b.payee)) fail('NoTrustline');
       Object.assign(b, { status: 2, settled: now() });
       return tx();
     },

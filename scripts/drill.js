@@ -40,13 +40,22 @@ async function person() {
 }
 const balance = async (address) => chain.balance(xlm, address);
 
-/** Run one attempt; a refusal is a result, not a crash. */
+/**
+ * Run one attempt; a refusal is a result, not a crash. Only an answer from the
+ * network counts as a refusal: a connection failure is retried, and if it
+ * persists the attempt is recorded as not run.
+ */
 async function attempt(fn) {
-  try {
-    const tx = await fn();
-    return { outcome: 'succeeds', tx: tx.hash, url: chain.txUrl(tx.hash) };
-  } catch (err) {
-    return { outcome: 'refused', error: err.code ?? 'Error', detail: String(err.message).slice(0, 200), stage: /transaction \w+ ended/.test(err.message) ? 'on-chain' : 'simulation' };
+  for (let i = 0; ; i += 1) {
+    try {
+      const tx = await fn();
+      return { outcome: 'succeeds', tx: tx.hash, url: chain.txUrl(tx.hash) };
+    } catch (err) {
+      const refusal = Boolean(err.code) || /refused|rejected|ended as/.test(String(err.message));
+      if (refusal) return { outcome: 'refused', error: err.code ?? 'Error', detail: String(err.message).slice(0, 200), stage: /transaction \w+ ended/.test(err.message) ? 'on-chain' : 'simulation' };
+      if (i >= 3) return { outcome: 'not-run', error: 'Network', detail: String(err.message).slice(0, 200) };
+      await sleep(5000);
+    }
   }
 }
 /** An attack is refused only if every way the attacker tried was refused. */
@@ -113,7 +122,8 @@ const attacks = {
   },
   'unregistered-payee': {
     baseline: async () => combine([await attempt(pay('10'))]),
-    treasury: async () => combine([await attempt(() => chain.propose(ci.signer, openBounty, attacker.address, 1, { as: asCi }))]),
+    // A fresh address every time: one that has never registered for anything.
+    treasury: async () => combine([await attempt(() => chain.propose(ci.signer, openBounty, Keypair.random().publicKey(), 1, { as: asCi }))]),
   },
   overpay: {
     baseline: async () => combine([await attempt(pay('50'))]),

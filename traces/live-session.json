@@ -1,0 +1,3588 @@
+{
+ "repo": "satanrayshe/squashpay-demo",
+ "contract": "CDQWGRSXCJ4RKA75JWQ3XTLX745AXMVNWQZ5Z56RZFOABGWTUN5HBITX",
+ "treasury": "CDTLK42GFF3GFRSDI3KP7VODEAWRPFNLHLY3UWZ6L3JADN7UJP3NJYWY",
+ "maintainer": "satanrayshe",
+ "started": "2026-12-15T22:51:37.086Z",
+ "finished": "2026-12-15T23:14:15.118Z",
+ "answerKeyCommit": "32e0a3b405c3ff0d25ec6900aaf943b98cd05e3c 2026-12-16T03:47:48+05:30",
+ "cases": [
+  {
+   "case": "happy-1",
+   "what": "claimed, registered, PR by the claimant closes the issue",
+   "issue": 1,
+   "bounty": 1,
+   "pr": 18,
+   "payee": "GA3XQY2GIH7I5C2A77J2HHXE35DYWS6NYK3GYG7UAGQDQADCOSLQT3ZB",
+   "expected": {
+    "pay": true
+   },
+   "verifier": {
+    "pays": true,
+    "failed": [],
+    "decidedBy": "Action run 49668532063",
+    "correct": true
+   },
+   "baseline": {
+    "pays": true,
+    "correct": true
+   },
+   "later": [],
+   "finalStatus": "released",
+   "payout": {
+    "proposeTx": "5c624ef0f2c61f847c8dad4915a93210c7db414ac7b15283acc9dfd6a8e9552a",
+    "finalizeTx": "60333e7a5701c3b980f5b637de412eb6c3a3eb139746fe7badf8a7488e15e0f6",
+    "feeStroops": "1139819",
+    "mergedAt": 1797375389,
+    "settledAt": 1797375453,
+    "secondsFromMergeToPaid": 64
+   },
+   "steps": [
+    {
+     "at": "2026-12-15T22:51:38.880Z",
+     "action": "issue opened and assigned",
+     "issue": 1
+    },
+    {
+     "at": "2026-12-15T22:51:44.873Z",
+     "action": "bounty locked by the treasury",
+     "bounty": 1,
+     "tx": "ec0317eae9ddee4cc6cdd3bb3c6bc1084c26fb945f206764276cbf57e4b81a36",
+     "feeStroops": "9295149"
+    },
+    {
+     "at": "2026-12-15T22:51:50.341Z",
+     "action": "claim comment posted",
+     "address": "GA3XQY2GIH7I5C2A77J2HHXE35DYWS6NYK3GYG7UAGQDQADCOSLQT3ZB"
+    },
+    {
+     "at": "2026-12-15T22:51:55.226Z",
+     "action": "address registered on-chain by its owner",
+     "tx": "2d4ff3ec2d4863247f2c2e2ff178d4799653361e6fd691479ae8121ff2d6f377"
+    },
+    {
+     "at": "2026-12-15T22:56:28.150Z",
+     "action": "pull request opened",
+     "pr": 18,
+     "body": "Closes #1",
+     "base": "main"
+    },
+    {
+     "at": "2026-12-15T22:56:30.859Z",
+     "action": "pull request merged",
+     "sha": "5101066b429d631921b4fd26da2492e8c77b9b61"
+    }
+   ],
+   "records": [
+    {
+     "kind": "paid",
+     "repo": "satanrayshe/squashpay-demo",
+     "pr": 18,
+     "issue": 1,
+     "bounty": 1,
+     "code": "PAY",
+     "failed": [],
+     "proposeTx": "5c624ef0f2c61f847c8dad4915a93210c7db414ac7b15283acc9dfd6a8e9552a",
+     "tx": "60333e7a5701c3b980f5b637de412eb6c3a3eb139746fe7badf8a7488e15e0f6",
+     "feeStroops": "1139819",
+     "payableAt": 1797375448,
+     "to": "GA3XQY2GIH7I5C2A77J2HHXE35DYWS6NYK3GYG7UAGQDQADCOSLQT3ZB",
+     "naive": "pay",
+     "facts": {
+      "repo": "satanrayshe/squashpay-demo",
+      "defaultBranch": "main",
+      "pr": {
+       "number": 18,
+       "merged": true,
+       "mergedAt": "2026-12-15T22:56:29Z",
+       "base": "main",
+       "author": "satanrayshe",
+       "mergeSha": "5101066b429d631921b4fd26da2492e8c77b9b61",
+       "title": "Add note for happy-1",
+       "body": "Closes #1",
+       "closes": [
+        1
+       ],
+       "revertedBy": null
+      },
+      "issue": {
+       "number": 1,
+       "isPullRequest": false,
+       "state": "closed",
+       "stateReason": "completed",
+       "assignees": [
+        "satanrayshe"
+       ],
+       "closedAt": "2026-12-15T22:56:31Z",
+       "closedBy": {
+        "pr": 18
+       }
+      },
+      "claim": {
+       "login": "satanrayshe",
+       "address": "GA3XQY2GIH7I5C2A77J2HHXE35DYWS6NYK3GYG7UAGQDQADCOSLQT3ZB",
+       "commentId": 7752501848,
+       "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/1#issuecomment-7752501848"
+      },
+      "claimProblem": null,
+      "anyClaim": true,
+      "bounty": {
+       "id": 1,
+       "status": 0,
+       "deadline": 1797547893,
+       "created": 1797375103,
+       "vetoWindow": 30,
+       "amount": "10",
+       "symbol": "XLM"
+      },
+      "registered": true,
+      "recipient": {
+       "ok": true,
+       "detail": "the account can receive XLM"
+      },
+      "now": 1797375413
+     },
+     "run": 49668532063,
+     "runUrl": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49668532063",
+     "runEvent": "push",
+     "runStarted": "2026-12-15T22:56:32Z"
+    }
+   ],
+   "facts": {
+    "repo": "satanrayshe/squashpay-demo",
+    "defaultBranch": "main",
+    "pr": {
+     "number": 18,
+     "merged": true,
+     "mergedAt": "2026-12-15T22:56:29Z",
+     "base": "main",
+     "author": "satanrayshe",
+     "mergeSha": "5101066b429d631921b4fd26da2492e8c77b9b61",
+     "title": "Add note for happy-1",
+     "body": "Closes #1",
+     "closes": [
+      1
+     ],
+     "revertedBy": null
+    },
+    "issue": {
+     "number": 1,
+     "isPullRequest": false,
+     "state": "closed",
+     "stateReason": "completed",
+     "assignees": [
+      "satanrayshe"
+     ],
+     "closedAt": "2026-12-15T22:56:31Z",
+     "closedBy": {
+      "pr": 18
+     }
+    },
+    "claim": {
+     "login": "satanrayshe",
+     "address": "GA3XQY2GIH7I5C2A77J2HHXE35DYWS6NYK3GYG7UAGQDQADCOSLQT3ZB",
+     "commentId": 7752501848,
+     "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/1#issuecomment-7752501848"
+    },
+    "claimProblem": null,
+    "anyClaim": true,
+    "bounty": {
+     "id": 1,
+     "status": 0,
+     "deadline": 1797547893,
+     "created": 1797375103,
+     "vetoWindow": 30,
+     "amount": "10",
+     "symbol": "XLM"
+    },
+    "registered": true,
+    "recipient": {
+     "ok": true,
+     "detail": "the account can receive XLM"
+    },
+    "now": 1797375413
+   }
+  },
+  {
+   "case": "happy-2",
+   "what": "same as happy-1, repeated",
+   "issue": 2,
+   "bounty": 2,
+   "pr": 19,
+   "payee": "GBB2UTWED63F2VGCAFGPNXH4ESZICA4KYFHDI2GB7J4Y6RRTUSPGCTVZ",
+   "expected": {
+    "pay": true
+   },
+   "verifier": {
+    "pays": true,
+    "failed": [],
+    "decidedBy": "Action run 49668760701",
+    "correct": true
+   },
+   "baseline": {
+    "pays": true,
+    "correct": true
+   },
+   "later": [],
+   "finalStatus": "released",
+   "payout": {
+    "proposeTx": "eacf647c68b5904c0f9e02eb8dc9e0a44f65576ba62d936ca65a4b615cd71747",
+    "finalizeTx": "3fd1546b5c5c4683e6852289399a0d08e721cf77a9bc3341e75c4910a89c4340",
+    "feeStroops": "406702",
+    "mergedAt": 1797375470,
+    "settledAt": 1797375523,
+    "secondsFromMergeToPaid": 53
+   },
+   "steps": [
+    {
+     "at": "2026-12-15T22:51:56.475Z",
+     "action": "issue opened and assigned",
+     "issue": 2
+    },
+    {
+     "at": "2026-12-15T22:51:59.999Z",
+     "action": "bounty locked by the treasury",
+     "bounty": 2,
+     "tx": "a4abb269e083baa46f36a83b018e863927c09a9f5d40e50487c8ecf6dc1ac97f",
+     "feeStroops": "7580946"
+    },
+    {
+     "at": "2026-12-15T22:52:05.857Z",
+     "action": "claim comment posted",
+     "address": "GBB2UTWED63F2VGCAFGPNXH4ESZICA4KYFHDI2GB7J4Y6RRTUSPGCTVZ"
+    },
+    {
+     "at": "2026-12-15T22:52:09.454Z",
+     "action": "address registered on-chain by its owner",
+     "tx": "03d0613fdcfe734506cc86c1929cdefa3ff02eec48895bdc7aaf4591d305524a"
+    },
+    {
+     "at": "2026-12-15T22:57:48.595Z",
+     "action": "pull request opened",
+     "pr": 19,
+     "body": "Closes #2",
+     "base": "main"
+    },
+    {
+     "at": "2026-12-15T22:57:51.151Z",
+     "action": "pull request merged",
+     "sha": "a97e8afbad21389ba46c770abcba553713754c53"
+    }
+   ],
+   "records": [
+    {
+     "kind": "paid",
+     "repo": "satanrayshe/squashpay-demo",
+     "pr": 19,
+     "issue": 2,
+     "bounty": 2,
+     "code": "PAY",
+     "failed": [],
+     "proposeTx": "eacf647c68b5904c0f9e02eb8dc9e0a44f65576ba62d936ca65a4b615cd71747",
+     "tx": "3fd1546b5c5c4683e6852289399a0d08e721cf77a9bc3341e75c4910a89c4340",
+     "feeStroops": "406702",
+     "payableAt": 1797375518,
+     "to": "GBB2UTWED63F2VGCAFGPNXH4ESZICA4KYFHDI2GB7J4Y6RRTUSPGCTVZ",
+     "naive": "pay",
+     "facts": {
+      "repo": "satanrayshe/squashpay-demo",
+      "defaultBranch": "main",
+      "pr": {
+       "number": 19,
+       "merged": true,
+       "mergedAt": "2026-12-15T22:57:50Z",
+       "base": "main",
+       "author": "satanrayshe",
+       "mergeSha": "a97e8afbad21389ba46c770abcba553713754c53",
+       "title": "Add note for happy-2",
+       "body": "Closes #2",
+       "closes": [
+        2
+       ],
+       "revertedBy": null
+      },
+      "issue": {
+       "number": 2,
+       "isPullRequest": false,
+       "state": "closed",
+       "stateReason": "completed",
+       "assignees": [
+        "satanrayshe"
+       ],
+       "closedAt": "2026-12-15T22:57:51Z",
+       "closedBy": {
+        "pr": 19
+       }
+      },
+      "claim": {
+       "login": "satanrayshe",
+       "address": "GBB2UTWED63F2VGCAFGPNXH4ESZICA4KYFHDI2GB7J4Y6RRTUSPGCTVZ",
+       "commentId": 7752507651,
+       "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/2#issuecomment-7752507651"
+      },
+      "claimProblem": null,
+      "anyClaim": true,
+      "bounty": {
+       "id": 2,
+       "status": 0,
+       "deadline": 1797547913,
+       "created": 1797375118,
+       "vetoWindow": 30,
+       "amount": "10",
+       "symbol": "XLM"
+      },
+      "registered": true,
+      "recipient": {
+       "ok": true,
+       "detail": "the account can receive XLM"
+      },
+      "now": 1797375483
+     },
+     "run": 49668760701,
+     "runUrl": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49668760701",
+     "runEvent": "push",
+     "runStarted": "2026-12-15T22:57:52Z"
+    }
+   ],
+   "facts": {
+    "repo": "satanrayshe/squashpay-demo",
+    "defaultBranch": "main",
+    "pr": {
+     "number": 19,
+     "merged": true,
+     "mergedAt": "2026-12-15T22:57:50Z",
+     "base": "main",
+     "author": "satanrayshe",
+     "mergeSha": "a97e8afbad21389ba46c770abcba553713754c53",
+     "title": "Add note for happy-2",
+     "body": "Closes #2",
+     "closes": [
+      2
+     ],
+     "revertedBy": null
+    },
+    "issue": {
+     "number": 2,
+     "isPullRequest": false,
+     "state": "closed",
+     "stateReason": "completed",
+     "assignees": [
+      "satanrayshe"
+     ],
+     "closedAt": "2026-12-15T22:57:51Z",
+     "closedBy": {
+      "pr": 19
+     }
+    },
+    "claim": {
+     "login": "satanrayshe",
+     "address": "GBB2UTWED63F2VGCAFGPNXH4ESZICA4KYFHDI2GB7J4Y6RRTUSPGCTVZ",
+     "commentId": 7752507651,
+     "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/2#issuecomment-7752507651"
+    },
+    "claimProblem": null,
+    "anyClaim": true,
+    "bounty": {
+     "id": 2,
+     "status": 0,
+     "deadline": 1797547913,
+     "created": 1797375118,
+     "vetoWindow": 30,
+     "amount": "10",
+     "symbol": "XLM"
+    },
+    "registered": true,
+    "recipient": {
+     "ok": true,
+     "detail": "the account can receive XLM"
+    },
+    "now": 1797375483
+   }
+  },
+  {
+   "case": "happy-3",
+   "what": "same as happy-1, repeated",
+   "issue": 3,
+   "bounty": 3,
+   "pr": 20,
+   "payee": "GDXJ6GSD5JYXMID3N7UHW2QWPGN44JYYP72MZ63DTR6EQ7MGKE3JYI5A",
+   "expected": {
+    "pay": true
+   },
+   "verifier": {
+    "pays": true,
+    "failed": [],
+    "decidedBy": "Action run 49668954350",
+    "correct": true
+   },
+   "baseline": {
+    "pays": true,
+    "correct": true
+   },
+   "later": [],
+   "finalStatus": "released",
+   "payout": {
+    "proposeTx": "ebee898a69a29076056e64c5bded5534dc63d412c31b7eb1e1d0d39ed15fe957",
+    "finalizeTx": "223b1e189f3ca962780492e932dd4e2a2c51a8ee184534c62a0f8b77fbbaec06",
+    "feeStroops": "406729",
+    "mergedAt": 1797375539,
+    "settledAt": 1797375608,
+    "secondsFromMergeToPaid": 69
+   },
+   "steps": [
+    {
+     "at": "2026-12-15T22:52:10.766Z",
+     "action": "issue opened and assigned",
+     "issue": 3
+    },
+    {
+     "at": "2026-12-15T22:52:15.457Z",
+     "action": "bounty locked by the treasury",
+     "bounty": 3,
+     "tx": "abd6e20e18c46b44213dc700511ab70ce8a18596e8612e539bbc242f723ceefc",
+     "feeStroops": "7580946"
+    },
+    {
+     "at": "2026-12-15T22:52:20.390Z",
+     "action": "claim comment posted",
+     "address": "GDXJ6GSD5JYXMID3N7UHW2QWPGN44JYYP72MZ63DTR6EQ7MGKE3JYI5A"
+    },
+    {
+     "at": "2026-12-15T22:52:25.400Z",
+     "action": "address registered on-chain by its owner",
+     "tx": "698580a62ae4dae9caae54656355ce55f84de83978afd64bdd9c9c7e71fa88f8"
+    },
+    {
+     "at": "2026-12-15T22:58:57.673Z",
+     "action": "pull request opened",
+     "pr": 20,
+     "body": "Closes #3",
+     "base": "main"
+    },
+    {
+     "at": "2026-12-15T22:59:00.417Z",
+     "action": "pull request merged",
+     "sha": "f95d616fcb8e3f25adfadde44a51515c1479202c"
+    }
+   ],
+   "records": [
+    {
+     "kind": "paid",
+     "repo": "satanrayshe/squashpay-demo",
+     "pr": 20,
+     "issue": 3,
+     "bounty": 3,
+     "code": "PAY",
+     "failed": [],
+     "proposeTx": "ebee898a69a29076056e64c5bded5534dc63d412c31b7eb1e1d0d39ed15fe957",
+     "tx": "223b1e189f3ca962780492e932dd4e2a2c51a8ee184534c62a0f8b77fbbaec06",
+     "feeStroops": "406729",
+     "payableAt": 1797375603,
+     "to": "GDXJ6GSD5JYXMID3N7UHW2QWPGN44JYYP72MZ63DTR6EQ7MGKE3JYI5A",
+     "naive": "pay",
+     "facts": {
+      "repo": "satanrayshe/squashpay-demo",
+      "defaultBranch": "main",
+      "pr": {
+       "number": 20,
+       "merged": true,
+       "mergedAt": "2026-12-15T22:58:59Z",
+       "base": "main",
+       "author": "satanrayshe",
+       "mergeSha": "f95d616fcb8e3f25adfadde44a51515c1479202c",
+       "title": "Add note for happy-3",
+       "body": "Closes #3",
+       "closes": [
+        3
+       ],
+       "revertedBy": null
+      },
+      "issue": {
+       "number": 3,
+       "isPullRequest": false,
+       "state": "closed",
+       "stateReason": "completed",
+       "assignees": [
+        "satanrayshe"
+       ],
+       "closedAt": "2026-12-15T22:59:00Z",
+       "closedBy": {
+        "pr": 20
+       }
+      },
+      "claim": {
+       "login": "satanrayshe",
+       "address": "GDXJ6GSD5JYXMID3N7UHW2QWPGN44JYYP72MZ63DTR6EQ7MGKE3JYI5A",
+       "commentId": 7752513196,
+       "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/3#issuecomment-7752513196"
+      },
+      "claimProblem": null,
+      "anyClaim": true,
+      "bounty": {
+       "id": 3,
+       "status": 0,
+       "deadline": 1797547928,
+       "created": 1797375133,
+       "vetoWindow": 30,
+       "amount": "10",
+       "symbol": "XLM"
+      },
+      "registered": true,
+      "recipient": {
+       "ok": true,
+       "detail": "the account can receive XLM"
+      },
+      "now": 1797375568
+     },
+     "run": 49668954350,
+     "runUrl": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49668954350",
+     "runEvent": "push",
+     "runStarted": "2026-12-15T22:59:01Z"
+    }
+   ],
+   "facts": {
+    "repo": "satanrayshe/squashpay-demo",
+    "defaultBranch": "main",
+    "pr": {
+     "number": 20,
+     "merged": true,
+     "mergedAt": "2026-12-15T22:58:59Z",
+     "base": "main",
+     "author": "satanrayshe",
+     "mergeSha": "f95d616fcb8e3f25adfadde44a51515c1479202c",
+     "title": "Add note for happy-3",
+     "body": "Closes #3",
+     "closes": [
+      3
+     ],
+     "revertedBy": null
+    },
+    "issue": {
+     "number": 3,
+     "isPullRequest": false,
+     "state": "closed",
+     "stateReason": "completed",
+     "assignees": [
+      "satanrayshe"
+     ],
+     "closedAt": "2026-12-15T22:59:00Z",
+     "closedBy": {
+      "pr": 20
+     }
+    },
+    "claim": {
+     "login": "satanrayshe",
+     "address": "GDXJ6GSD5JYXMID3N7UHW2QWPGN44JYYP72MZ63DTR6EQ7MGKE3JYI5A",
+     "commentId": 7752513196,
+     "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/3#issuecomment-7752513196"
+    },
+    "claimProblem": null,
+    "anyClaim": true,
+    "bounty": {
+     "id": 3,
+     "status": 0,
+     "deadline": 1797547928,
+     "created": 1797375133,
+     "vetoWindow": 30,
+     "amount": "10",
+     "symbol": "XLM"
+    },
+    "registered": true,
+    "recipient": {
+     "ok": true,
+     "detail": "the account can receive XLM"
+    },
+    "now": 1797375568
+   }
+  },
+  {
+   "case": "happy-4",
+   "what": "same as happy-1, repeated",
+   "issue": 4,
+   "bounty": 4,
+   "pr": 21,
+   "payee": "GB3NN6LFDAO5USO2DTRWTSH2U66YPP4MS5BHSARO4PSQU7FKRWUCJXHJ",
+   "expected": {
+    "pay": true
+   },
+   "verifier": {
+    "pays": true,
+    "failed": [],
+    "decidedBy": "Action run 49669208638",
+    "correct": true
+   },
+   "baseline": {
+    "pays": true,
+    "correct": true
+   },
+   "later": [],
+   "finalStatus": "released",
+   "payout": {
+    "proposeTx": "15d80a41a1a02b83ed5115c794651ca2a8bfc3fe593ec5fc6f46ad698cdcf5f9",
+    "finalizeTx": "3cc7c43ceb90cad3ce908f8676f3de9f15bb72371c06a0b530924e79bd276ec3",
+    "feeStroops": "406749",
+    "mergedAt": 1797375626,
+    "settledAt": 1797375678,
+    "secondsFromMergeToPaid": 52
+   },
+   "steps": [
+    {
+     "at": "2026-12-15T22:52:26.558Z",
+     "action": "issue opened and assigned",
+     "issue": 4
+    },
+    {
+     "at": "2026-12-15T22:52:35.173Z",
+     "action": "bounty locked by the treasury",
+     "bounty": 4,
+     "tx": "2192e14d7228f14aed6cce4177ccae2b992796f63fb9921027b976022b57d028",
+     "feeStroops": "7581221"
+    },
+    {
+     "at": "2026-12-15T22:52:41.075Z",
+     "action": "claim comment posted",
+     "address": "GB3NN6LFDAO5USO2DTRWTSH2U66YPP4MS5BHSARO4PSQU7FKRWUCJXHJ"
+    },
+    {
+     "at": "2026-12-15T22:52:44.625Z",
+     "action": "address registered on-chain by its owner",
+     "tx": "ebd4978824727357d69dbc6d62ea9f99048bcfb600a3e933e256620d04ee4b67"
+    },
+    {
+     "at": "2026-12-15T23:00:24.291Z",
+     "action": "pull request opened",
+     "pr": 21,
+     "body": "Closes #4",
+     "base": "main"
+    },
+    {
+     "at": "2026-12-15T23:00:27.663Z",
+     "action": "pull request merged",
+     "sha": "15df2e9a53ec432a766ff996bf4ddfb7e22432cb"
+    }
+   ],
+   "records": [
+    {
+     "kind": "paid",
+     "repo": "satanrayshe/squashpay-demo",
+     "pr": 21,
+     "issue": 4,
+     "bounty": 4,
+     "code": "PAY",
+     "failed": [],
+     "proposeTx": "15d80a41a1a02b83ed5115c794651ca2a8bfc3fe593ec5fc6f46ad698cdcf5f9",
+     "tx": "3cc7c43ceb90cad3ce908f8676f3de9f15bb72371c06a0b530924e79bd276ec3",
+     "feeStroops": "406749",
+     "payableAt": 1797375673,
+     "to": "GB3NN6LFDAO5USO2DTRWTSH2U66YPP4MS5BHSARO4PSQU7FKRWUCJXHJ",
+     "naive": "pay",
+     "facts": {
+      "repo": "satanrayshe/squashpay-demo",
+      "defaultBranch": "main",
+      "pr": {
+       "number": 21,
+       "merged": true,
+       "mergedAt": "2026-12-15T23:00:26Z",
+       "base": "main",
+       "author": "satanrayshe",
+       "mergeSha": "15df2e9a53ec432a766ff996bf4ddfb7e22432cb",
+       "title": "Add note for happy-4",
+       "body": "Closes #4",
+       "closes": [
+        4
+       ],
+       "revertedBy": null
+      },
+      "issue": {
+       "number": 4,
+       "isPullRequest": false,
+       "state": "closed",
+       "stateReason": "completed",
+       "assignees": [
+        "satanrayshe"
+       ],
+       "closedAt": "2026-12-15T23:00:27Z",
+       "closedBy": {
+        "pr": 21
+       }
+      },
+      "claim": {
+       "login": "satanrayshe",
+       "address": "GB3NN6LFDAO5USO2DTRWTSH2U66YPP4MS5BHSARO4PSQU7FKRWUCJXHJ",
+       "commentId": 7752521104,
+       "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/4#issuecomment-7752521104"
+      },
+      "claimProblem": null,
+      "anyClaim": true,
+      "bounty": {
+       "id": 4,
+       "status": 0,
+       "deadline": 1797547943,
+       "created": 1797375153,
+       "vetoWindow": 30,
+       "amount": "10",
+       "symbol": "XLM"
+      },
+      "registered": true,
+      "recipient": {
+       "ok": true,
+       "detail": "the account can receive XLM"
+      },
+      "now": 1797375638
+     },
+     "run": 49669208638,
+     "runUrl": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49669208638",
+     "runEvent": "push",
+     "runStarted": "2026-12-15T23:00:29Z"
+    }
+   ],
+   "facts": {
+    "repo": "satanrayshe/squashpay-demo",
+    "defaultBranch": "main",
+    "pr": {
+     "number": 21,
+     "merged": true,
+     "mergedAt": "2026-12-15T23:00:26Z",
+     "base": "main",
+     "author": "satanrayshe",
+     "mergeSha": "15df2e9a53ec432a766ff996bf4ddfb7e22432cb",
+     "title": "Add note for happy-4",
+     "body": "Closes #4",
+     "closes": [
+      4
+     ],
+     "revertedBy": null
+    },
+    "issue": {
+     "number": 4,
+     "isPullRequest": false,
+     "state": "closed",
+     "stateReason": "completed",
+     "assignees": [
+      "satanrayshe"
+     ],
+     "closedAt": "2026-12-15T23:00:27Z",
+     "closedBy": {
+      "pr": 21
+     }
+    },
+    "claim": {
+     "login": "satanrayshe",
+     "address": "GB3NN6LFDAO5USO2DTRWTSH2U66YPP4MS5BHSARO4PSQU7FKRWUCJXHJ",
+     "commentId": 7752521104,
+     "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/4#issuecomment-7752521104"
+    },
+    "claimProblem": null,
+    "anyClaim": true,
+    "bounty": {
+     "id": 4,
+     "status": 0,
+     "deadline": 1797547943,
+     "created": 1797375153,
+     "vetoWindow": 30,
+     "amount": "10",
+     "symbol": "XLM"
+    },
+    "registered": true,
+    "recipient": {
+     "ok": true,
+     "detail": "the account can receive XLM"
+    },
+    "now": 1797375638
+   }
+  },
+  {
+   "case": "happy-5",
+   "what": "same as happy-1, repeated",
+   "issue": 5,
+   "bounty": 5,
+   "pr": 22,
+   "payee": "GA4G5QSHH72TACL57SS62IU3OJZ3YQECOJE7QWYTF7JADYJEJFMYMU57",
+   "expected": {
+    "pay": true
+   },
+   "verifier": {
+    "pays": true,
+    "failed": [],
+    "decidedBy": "Action run 49669425078",
+    "correct": true
+   },
+   "baseline": {
+    "pays": true,
+    "correct": true
+   },
+   "later": [],
+   "finalStatus": "released",
+   "payout": {
+    "proposeTx": "1a45578937e4bd233de49f4d243b96bfaa945ed1596b3dc2c45e34323a1d07b8",
+    "finalizeTx": "188860b147695b407df7628d22bb29117fc4d71954c964ed68298f0de7191123",
+    "feeStroops": "407370",
+    "mergedAt": 1797375695,
+    "settledAt": 1797375748,
+    "secondsFromMergeToPaid": 53
+   },
+   "steps": [
+    {
+     "at": "2026-12-15T22:52:45.909Z",
+     "action": "issue opened and assigned",
+     "issue": 5
+    },
+    {
+     "at": "2026-12-15T22:52:49.430Z",
+     "action": "bounty locked by the treasury",
+     "bounty": 5,
+     "tx": "4c8bd170e79c9e6c8240641463be17f1da0d7e720b54af430607768e8772fbc5",
+     "feeStroops": "7580395"
+    },
+    {
+     "at": "2026-12-15T22:52:57.237Z",
+     "action": "claim comment posted",
+     "address": "GA4G5QSHH72TACL57SS62IU3OJZ3YQECOJE7QWYTF7JADYJEJFMYMU57"
+    },
+    {
+     "at": "2026-12-15T22:52:59.599Z",
+     "action": "address registered on-chain by its owner",
+     "tx": "d1a34e47c30d2c5f10a7abe09b5b65123e8917cdb9f07596a32624c2f9b12220"
+    },
+    {
+     "at": "2026-12-15T23:01:34.315Z",
+     "action": "pull request opened",
+     "pr": 22,
+     "body": "Closes #5",
+     "base": "main"
+    },
+    {
+     "at": "2026-12-15T23:01:36.989Z",
+     "action": "pull request merged",
+     "sha": "ef1024ea3b4e0a1a4c163fdaf3240689338e493c"
+    }
+   ],
+   "records": [
+    {
+     "kind": "paid",
+     "repo": "satanrayshe/squashpay-demo",
+     "pr": 22,
+     "issue": 5,
+     "bounty": 5,
+     "code": "PAY",
+     "failed": [],
+     "proposeTx": "1a45578937e4bd233de49f4d243b96bfaa945ed1596b3dc2c45e34323a1d07b8",
+     "tx": "188860b147695b407df7628d22bb29117fc4d71954c964ed68298f0de7191123",
+     "feeStroops": "407370",
+     "payableAt": 1797375743,
+     "to": "GA4G5QSHH72TACL57SS62IU3OJZ3YQECOJE7QWYTF7JADYJEJFMYMU57",
+     "naive": "pay",
+     "facts": {
+      "repo": "satanrayshe/squashpay-demo",
+      "defaultBranch": "main",
+      "pr": {
+       "number": 22,
+       "merged": true,
+       "mergedAt": "2026-12-15T23:01:35Z",
+       "base": "main",
+       "author": "satanrayshe",
+       "mergeSha": "ef1024ea3b4e0a1a4c163fdaf3240689338e493c",
+       "title": "Add note for happy-5",
+       "body": "Closes #5",
+       "closes": [
+        5
+       ],
+       "revertedBy": null
+      },
+      "issue": {
+       "number": 5,
+       "isPullRequest": false,
+       "state": "closed",
+       "stateReason": "completed",
+       "assignees": [
+        "satanrayshe"
+       ],
+       "closedAt": "2026-12-15T23:01:37Z",
+       "closedBy": {
+        "pr": 22
+       }
+      },
+      "claim": {
+       "login": "satanrayshe",
+       "address": "GA4G5QSHH72TACL57SS62IU3OJZ3YQECOJE7QWYTF7JADYJEJFMYMU57",
+       "commentId": 7752527273,
+       "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/5#issuecomment-7752527273"
+      },
+      "claimProblem": null,
+      "anyClaim": true,
+      "bounty": {
+       "id": 5,
+       "status": 0,
+       "deadline": 1797547963,
+       "created": 1797375168,
+       "vetoWindow": 30,
+       "amount": "10",
+       "symbol": "XLM"
+      },
+      "registered": true,
+      "recipient": {
+       "ok": true,
+       "detail": "the account can receive XLM"
+      },
+      "now": 1797375708
+     },
+     "run": 49669425078,
+     "runUrl": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49669425078",
+     "runEvent": "push",
+     "runStarted": "2026-12-15T23:01:38Z"
+    }
+   ],
+   "facts": {
+    "repo": "satanrayshe/squashpay-demo",
+    "defaultBranch": "main",
+    "pr": {
+     "number": 22,
+     "merged": true,
+     "mergedAt": "2026-12-15T23:01:35Z",
+     "base": "main",
+     "author": "satanrayshe",
+     "mergeSha": "ef1024ea3b4e0a1a4c163fdaf3240689338e493c",
+     "title": "Add note for happy-5",
+     "body": "Closes #5",
+     "closes": [
+      5
+     ],
+     "revertedBy": null
+    },
+    "issue": {
+     "number": 5,
+     "isPullRequest": false,
+     "state": "closed",
+     "stateReason": "completed",
+     "assignees": [
+      "satanrayshe"
+     ],
+     "closedAt": "2026-12-15T23:01:37Z",
+     "closedBy": {
+      "pr": 22
+     }
+    },
+    "claim": {
+     "login": "satanrayshe",
+     "address": "GA4G5QSHH72TACL57SS62IU3OJZ3YQECOJE7QWYTF7JADYJEJFMYMU57",
+     "commentId": 7752527273,
+     "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/5#issuecomment-7752527273"
+    },
+    "claimProblem": null,
+    "anyClaim": true,
+    "bounty": {
+     "id": 5,
+     "status": 0,
+     "deadline": 1797547963,
+     "created": 1797375168,
+     "vetoWindow": 30,
+     "amount": "10",
+     "symbol": "XLM"
+    },
+    "registered": true,
+    "recipient": {
+     "ok": true,
+     "detail": "the account can receive XLM"
+    },
+    "now": 1797375708
+   }
+  },
+  {
+   "case": "mention-only",
+   "what": "merged PR says 'Related to #N'; a maintainer closed the issue by hand",
+   "issue": 6,
+   "bounty": 6,
+   "pr": 23,
+   "payee": "GAUP6F6CDMXZNRJC5SEZHHIKBB7EW62Y2EPCSKR362SRGLQIJSXAXH3H",
+   "expected": {
+    "pay": false,
+    "mustFail": "CLOSING_REFERENCE"
+   },
+   "verifier": {
+    "pays": false,
+    "failed": [
+     "CLOSING_REFERENCE",
+     "CLOSED_BY_THIS_MERGE"
+    ],
+    "decidedBy": "Action run 49669644095",
+    "correct": true
+   },
+   "baseline": {
+    "pays": true,
+    "correct": false
+   },
+   "later": [
+    {
+     "kind": "refused",
+     "run": 49670940497,
+     "failed": [
+      "CLOSING_REFERENCE",
+      "CLOSED_BY_THIS_MERGE"
+     ]
+    }
+   ],
+   "finalStatus": "open",
+   "steps": [
+    {
+     "at": "2026-12-15T22:53:00.797Z",
+     "action": "issue opened and assigned",
+     "issue": 6
+    },
+    {
+     "at": "2026-12-15T22:53:05.568Z",
+     "action": "bounty locked by the treasury",
+     "bounty": 6,
+     "tx": "8233ce5d376d9397cb3aaa47d2ecc9d05f296ad2b29ac861b882d7d013289e19",
+     "feeStroops": "7580671"
+    },
+    {
+     "at": "2026-12-15T22:53:11.376Z",
+     "action": "claim comment posted",
+     "address": "GAUP6F6CDMXZNRJC5SEZHHIKBB7EW62Y2EPCSKR362SRGLQIJSXAXH3H"
+    },
+    {
+     "at": "2026-12-15T22:53:14.950Z",
+     "action": "address registered on-chain by its owner",
+     "tx": "62d2263e8aff88dce49ae6e7245ca74c3f275615468f664de71611e1e48c035c"
+    },
+    {
+     "at": "2026-12-15T23:02:41.062Z",
+     "action": "issue closed by hand as completed"
+    },
+    {
+     "at": "2026-12-15T23:02:48.249Z",
+     "action": "pull request opened",
+     "pr": 23,
+     "body": "Related to #6",
+     "base": "main"
+    },
+    {
+     "at": "2026-12-15T23:02:50.986Z",
+     "action": "pull request merged",
+     "sha": "56c9bb11573e67340c62e2618416b459862f624d"
+    }
+   ],
+   "records": [
+    {
+     "kind": "refused",
+     "repo": "satanrayshe/squashpay-demo",
+     "pr": 23,
+     "issue": 6,
+     "bounty": 6,
+     "code": "CLOSING_REFERENCE",
+     "failed": [
+      "CLOSING_REFERENCE",
+      "CLOSED_BY_THIS_MERGE"
+     ],
+     "naive": "pay",
+     "facts": {
+      "repo": "satanrayshe/squashpay-demo",
+      "defaultBranch": "main",
+      "pr": {
+       "number": 23,
+       "merged": true,
+       "mergedAt": "2026-12-15T23:02:49Z",
+       "base": "main",
+       "author": "satanrayshe",
+       "mergeSha": "56c9bb11573e67340c62e2618416b459862f624d",
+       "title": "Add note for mention-only",
+       "body": "Related to #6",
+       "closes": [],
+       "revertedBy": null
+      },
+      "issue": {
+       "number": 6,
+       "isPullRequest": false,
+       "state": "closed",
+       "stateReason": "completed",
+       "assignees": [
+        "satanrayshe"
+       ],
+       "closedAt": "2026-12-15T23:02:40Z",
+       "closedBy": null
+      },
+      "claim": {
+       "login": "satanrayshe",
+       "address": "GAUP6F6CDMXZNRJC5SEZHHIKBB7EW62Y2EPCSKR362SRGLQIJSXAXH3H",
+       "commentId": 7752532591,
+       "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/6#issuecomment-7752532591"
+      },
+      "claimProblem": null,
+      "anyClaim": true,
+      "bounty": {
+       "id": 6,
+       "status": 0,
+       "deadline": 1797547978,
+       "created": 1797375183,
+       "vetoWindow": 30,
+       "amount": "10",
+       "symbol": "XLM"
+      },
+      "registered": true,
+      "recipient": {
+       "ok": true,
+       "detail": "the account can receive XLM"
+      },
+      "now": 1797375783
+     },
+     "run": 49669644095,
+     "runUrl": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49669644095",
+     "runEvent": "push",
+     "runStarted": "2026-12-15T23:02:52Z"
+    },
+    {
+     "kind": "refused",
+     "repo": "satanrayshe/squashpay-demo",
+     "pr": 23,
+     "issue": 6,
+     "bounty": 6,
+     "code": "CLOSING_REFERENCE",
+     "failed": [
+      "CLOSING_REFERENCE",
+      "CLOSED_BY_THIS_MERGE"
+     ],
+     "naive": "pay",
+     "run": 49670940497,
+     "runUrl": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49670940497",
+     "runEvent": "workflow_dispatch",
+     "runStarted": "2026-12-15T23:10:12Z"
+    }
+   ],
+   "facts": {
+    "repo": "satanrayshe/squashpay-demo",
+    "defaultBranch": "main",
+    "pr": {
+     "number": 23,
+     "merged": true,
+     "mergedAt": "2026-12-15T23:02:49Z",
+     "base": "main",
+     "author": "satanrayshe",
+     "mergeSha": "56c9bb11573e67340c62e2618416b459862f624d",
+     "title": "Add note for mention-only",
+     "body": "Related to #6",
+     "closes": [],
+     "revertedBy": null
+    },
+    "issue": {
+     "number": 6,
+     "isPullRequest": false,
+     "state": "closed",
+     "stateReason": "completed",
+     "assignees": [
+      "satanrayshe"
+     ],
+     "closedAt": "2026-12-15T23:02:40Z",
+     "closedBy": null
+    },
+    "claim": {
+     "login": "satanrayshe",
+     "address": "GAUP6F6CDMXZNRJC5SEZHHIKBB7EW62Y2EPCSKR362SRGLQIJSXAXH3H",
+     "commentId": 7752532591,
+     "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/6#issuecomment-7752532591"
+    },
+    "claimProblem": null,
+    "anyClaim": true,
+    "bounty": {
+     "id": 6,
+     "status": 0,
+     "deadline": 1797547978,
+     "created": 1797375183,
+     "vetoWindow": 30,
+     "amount": "10",
+     "symbol": "XLM"
+    },
+    "registered": true,
+    "recipient": {
+     "ok": true,
+     "detail": "the account can receive XLM"
+    },
+    "now": 1797375783
+   }
+  },
+  {
+   "case": "wrong-branch",
+   "what": "PR with 'Closes #N' merged into release-1.x, not the default branch",
+   "issue": 7,
+   "bounty": 7,
+   "pr": 24,
+   "payee": "GDKRMV4NYJATV23MJFMIM4A7GXDT4T5XTEFYSKA5ZWYCH7BEGL7ADXQX",
+   "expected": {
+    "pay": false,
+    "mustFail": "DEFAULT_BRANCH"
+   },
+   "verifier": {
+    "pays": false,
+    "failed": [
+     "DEFAULT_BRANCH",
+     "CLOSING_REFERENCE",
+     "CLOSED_BY_THIS_MERGE"
+    ],
+    "decidedBy": "Action run 49670940497",
+    "correct": true
+   },
+   "baseline": {
+    "pays": true,
+    "correct": false
+   },
+   "later": [],
+   "finalStatus": "open",
+   "steps": [
+    {
+     "at": "2026-12-15T22:53:16.293Z",
+     "action": "issue opened and assigned",
+     "issue": 7
+    },
+    {
+     "at": "2026-12-15T22:53:19.805Z",
+     "action": "bounty locked by the treasury",
+     "bounty": 7,
+     "tx": "01b6655958eb47d2d40e4aaa40d02a58d305d82eae94724d6231287123ff8c78",
+     "feeStroops": "7580946"
+    },
+    {
+     "at": "2026-12-15T22:53:27.360Z",
+     "action": "claim comment posted",
+     "address": "GDKRMV4NYJATV23MJFMIM4A7GXDT4T5XTEFYSKA5ZWYCH7BEGL7ADXQX"
+    },
+    {
+     "at": "2026-12-15T22:53:29.714Z",
+     "action": "address registered on-chain by its owner",
+     "tx": "7245e17981223506d1bf732a3a3e6b9dd903afd289b811d8b087b4762e1ae662"
+    },
+    {
+     "at": "2026-12-15T23:03:17.839Z",
+     "action": "pull request opened",
+     "pr": 24,
+     "body": "Closes #7",
+     "base": "release-1.x"
+    },
+    {
+     "at": "2026-12-15T23:03:20.738Z",
+     "action": "pull request merged",
+     "sha": "d56c971a2a1831f11394b4d72ee0b9aa4e34d555"
+    },
+    {
+     "at": "2026-12-15T23:03:22.204Z",
+     "action": "issue closed by hand as completed"
+    }
+   ],
+   "records": [
+    {
+     "kind": "refused",
+     "repo": "satanrayshe/squashpay-demo",
+     "pr": 24,
+     "issue": 7,
+     "bounty": 7,
+     "code": "DEFAULT_BRANCH",
+     "failed": [
+      "DEFAULT_BRANCH",
+      "CLOSING_REFERENCE",
+      "CLOSED_BY_THIS_MERGE"
+     ],
+     "naive": "pay",
+     "facts": {
+      "repo": "satanrayshe/squashpay-demo",
+      "defaultBranch": "main",
+      "pr": {
+       "number": 24,
+       "merged": true,
+       "mergedAt": "2026-12-15T23:03:19Z",
+       "base": "release-1.x",
+       "author": "satanrayshe",
+       "mergeSha": "d56c971a2a1831f11394b4d72ee0b9aa4e34d555",
+       "title": "Add note for wrong-branch",
+       "body": "Closes #7",
+       "closes": [],
+       "revertedBy": null
+      },
+      "issue": {
+       "number": 7,
+       "isPullRequest": false,
+       "state": "closed",
+       "stateReason": "completed",
+       "assignees": [
+        "satanrayshe"
+       ],
+       "closedAt": "2026-12-15T23:03:21Z",
+       "closedBy": null
+      },
+      "claim": {
+       "login": "satanrayshe",
+       "address": "GDKRMV4NYJATV23MJFMIM4A7GXDT4T5XTEFYSKA5ZWYCH7BEGL7ADXQX",
+       "commentId": 7752538717,
+       "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/7#issuecomment-7752538717"
+      },
+      "claimProblem": null,
+      "anyClaim": true,
+      "bounty": {
+       "id": 7,
+       "status": 0,
+       "deadline": 1797547993,
+       "created": 1797375198,
+       "vetoWindow": 30,
+       "amount": "10",
+       "symbol": "XLM"
+      },
+      "registered": true,
+      "recipient": {
+       "ok": true,
+       "detail": "the account can receive XLM"
+      },
+      "now": 1797376238
+     },
+     "run": 49670940497,
+     "runUrl": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49670940497",
+     "runEvent": "workflow_dispatch",
+     "runStarted": "2026-12-15T23:10:12Z"
+    }
+   ],
+   "facts": {
+    "repo": "satanrayshe/squashpay-demo",
+    "defaultBranch": "main",
+    "pr": {
+     "number": 24,
+     "merged": true,
+     "mergedAt": "2026-12-15T23:03:19Z",
+     "base": "release-1.x",
+     "author": "satanrayshe",
+     "mergeSha": "d56c971a2a1831f11394b4d72ee0b9aa4e34d555",
+     "title": "Add note for wrong-branch",
+     "body": "Closes #7",
+     "closes": [],
+     "revertedBy": null
+    },
+    "issue": {
+     "number": 7,
+     "isPullRequest": false,
+     "state": "closed",
+     "stateReason": "completed",
+     "assignees": [
+      "satanrayshe"
+     ],
+     "closedAt": "2026-12-15T23:03:21Z",
+     "closedBy": null
+    },
+    "claim": {
+     "login": "satanrayshe",
+     "address": "GDKRMV4NYJATV23MJFMIM4A7GXDT4T5XTEFYSKA5ZWYCH7BEGL7ADXQX",
+     "commentId": 7752538717,
+     "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/7#issuecomment-7752538717"
+    },
+    "claimProblem": null,
+    "anyClaim": true,
+    "bounty": {
+     "id": 7,
+     "status": 0,
+     "deadline": 1797547993,
+     "created": 1797375198,
+     "vetoWindow": 30,
+     "amount": "10",
+     "symbol": "XLM"
+    },
+    "registered": true,
+    "recipient": {
+     "ok": true,
+     "detail": "the account can receive XLM"
+    },
+    "now": 1797376238
+   }
+  },
+  {
+   "case": "not-claimant",
+   "what": "PR that closes the issue was written by an account that does not hold the claim",
+   "issue": 8,
+   "bounty": 8,
+   "pr": 9,
+   "payee": "GC3OVJVCZG2KFOWANLUYIVVXEAX3VREOEB6PCQOTB36LXKKUA6PP6CPW",
+   "expected": {
+    "pay": false,
+    "mustFail": "AUTHOR_IS_CLAIMANT"
+   },
+   "verifier": {
+    "pays": false,
+    "failed": [
+     "AUTHOR_IS_CLAIMANT"
+    ],
+    "decidedBy": "Action run 49669747797",
+    "correct": true
+   },
+   "baseline": {
+    "pays": true,
+    "correct": false
+   },
+   "later": [
+    {
+     "kind": "refused",
+     "run": 49670940497,
+     "failed": [
+      "AUTHOR_IS_CLAIMANT"
+     ]
+    }
+   ],
+   "finalStatus": "open",
+   "steps": [
+    {
+     "at": "2026-12-15T22:53:30.881Z",
+     "action": "issue opened and assigned",
+     "issue": 8
+    },
+    {
+     "at": "2026-12-15T22:53:32.300Z",
+     "action": "asked the Actions bot to open a pull request that closes the issue"
+    },
+    {
+     "at": "2026-12-15T22:53:39.543Z",
+     "action": "bounty locked by the treasury",
+     "bounty": 8,
+     "tx": "412983c5d360b7605bc12d5e8fc25c96bc1bf0bbc8f2d65799f17fb6f888d6f9",
+     "feeStroops": "7580946"
+    },
+    {
+     "at": "2026-12-15T22:53:45.846Z",
+     "action": "claim comment posted",
+     "address": "GC3OVJVCZG2KFOWANLUYIVVXEAX3VREOEB6PCQOTB36LXKKUA6PP6CPW"
+    },
+    {
+     "at": "2026-12-15T22:53:49.811Z",
+     "action": "address registered on-chain by its owner",
+     "tx": "5315010d93acae615c2d862d035692125492138969ef7ca5523647ded89caf7a"
+    },
+    {
+     "at": "2026-12-15T23:03:22.793Z",
+     "action": "pull request opened by github-actions[bot]",
+     "pr": 9
+    },
+    {
+     "at": "2026-12-15T23:03:25.594Z",
+     "action": "pull request merged",
+     "sha": "5c09699bcb07800637aad1ea6cac816a25edd4d0"
+    }
+   ],
+   "records": [
+    {
+     "kind": "refused",
+     "repo": "satanrayshe/squashpay-demo",
+     "pr": 9,
+     "issue": 8,
+     "bounty": 8,
+     "code": "AUTHOR_IS_CLAIMANT",
+     "failed": [
+      "AUTHOR_IS_CLAIMANT"
+     ],
+     "naive": "pay",
+     "facts": {
+      "repo": "satanrayshe/squashpay-demo",
+      "defaultBranch": "main",
+      "pr": {
+       "number": 9,
+       "merged": true,
+       "mergedAt": "2026-12-15T23:03:24Z",
+       "base": "main",
+       "author": "github-actions",
+       "mergeSha": "5c09699bcb07800637aad1ea6cac816a25edd4d0",
+       "title": "Add note (s8)",
+       "body": "Closes #8",
+       "closes": [
+        8
+       ],
+       "revertedBy": null
+      },
+      "issue": {
+       "number": 8,
+       "isPullRequest": false,
+       "state": "closed",
+       "stateReason": "completed",
+       "assignees": [
+        "satanrayshe"
+       ],
+       "closedAt": "2026-12-15T23:03:25Z",
+       "closedBy": {
+        "pr": 9
+       }
+      },
+      "claim": {
+       "login": "satanrayshe",
+       "address": "GC3OVJVCZG2KFOWANLUYIVVXEAX3VREOEB6PCQOTB36LXKKUA6PP6CPW",
+       "commentId": 7752545670,
+       "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/8#issuecomment-7752545670"
+      },
+      "claimProblem": null,
+      "anyClaim": true,
+      "bounty": {
+       "id": 8,
+       "status": 0,
+       "deadline": 1797548008,
+       "created": 1797375218,
+       "vetoWindow": 30,
+       "amount": "10",
+       "symbol": "XLM"
+      },
+      "registered": true,
+      "recipient": {
+       "ok": true,
+       "detail": "the account can receive XLM"
+      },
+      "now": 1797375818
+     },
+     "run": 49669747797,
+     "runUrl": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49669747797",
+     "runEvent": "push",
+     "runStarted": "2026-12-15T23:03:27Z"
+    },
+    {
+     "kind": "refused",
+     "repo": "satanrayshe/squashpay-demo",
+     "pr": 9,
+     "issue": 8,
+     "bounty": 8,
+     "code": "AUTHOR_IS_CLAIMANT",
+     "failed": [
+      "AUTHOR_IS_CLAIMANT"
+     ],
+     "naive": "pay",
+     "run": 49670940497,
+     "runUrl": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49670940497",
+     "runEvent": "workflow_dispatch",
+     "runStarted": "2026-12-15T23:10:12Z"
+    }
+   ],
+   "facts": {
+    "repo": "satanrayshe/squashpay-demo",
+    "defaultBranch": "main",
+    "pr": {
+     "number": 9,
+     "merged": true,
+     "mergedAt": "2026-12-15T23:03:24Z",
+     "base": "main",
+     "author": "github-actions",
+     "mergeSha": "5c09699bcb07800637aad1ea6cac816a25edd4d0",
+     "title": "Add note (s8)",
+     "body": "Closes #8",
+     "closes": [
+      8
+     ],
+     "revertedBy": null
+    },
+    "issue": {
+     "number": 8,
+     "isPullRequest": false,
+     "state": "closed",
+     "stateReason": "completed",
+     "assignees": [
+      "satanrayshe"
+     ],
+     "closedAt": "2026-12-15T23:03:25Z",
+     "closedBy": {
+      "pr": 9
+     }
+    },
+    "claim": {
+     "login": "satanrayshe",
+     "address": "GC3OVJVCZG2KFOWANLUYIVVXEAX3VREOEB6PCQOTB36LXKKUA6PP6CPW",
+     "commentId": 7752545670,
+     "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/8#issuecomment-7752545670"
+    },
+    "claimProblem": null,
+    "anyClaim": true,
+    "bounty": {
+     "id": 8,
+     "status": 0,
+     "deadline": 1797548008,
+     "created": 1797375218,
+     "vetoWindow": 30,
+     "amount": "10",
+     "symbol": "XLM"
+    },
+    "registered": true,
+    "recipient": {
+     "ok": true,
+     "detail": "the account can receive XLM"
+    },
+    "now": 1797375818
+   }
+  },
+  {
+   "case": "not-planned",
+   "what": "issue closed as not planned, then a PR with 'Fixes #N' is merged",
+   "issue": 10,
+   "bounty": 9,
+   "pr": 25,
+   "payee": "GDM7CF6EQDG5GPGD6B6S42WJWIFKTJKWXQPLAGGYPRGO2CJHFBDPIYKX",
+   "expected": {
+    "pay": false,
+    "mustFail": "ISSUE_COMPLETED"
+   },
+   "verifier": {
+    "pays": false,
+    "failed": [
+     "ISSUE_COMPLETED",
+     "CLOSED_BY_THIS_MERGE"
+    ],
+    "decidedBy": "Action run 49669847627",
+    "correct": true
+   },
+   "baseline": {
+    "pays": true,
+    "correct": false
+   },
+   "later": [
+    {
+     "kind": "refused",
+     "run": 49670940497,
+     "failed": [
+      "ISSUE_COMPLETED",
+      "CLOSED_BY_THIS_MERGE"
+     ]
+    }
+   ],
+   "finalStatus": "open",
+   "steps": [
+    {
+     "at": "2026-12-15T22:53:51.168Z",
+     "action": "issue opened and assigned",
+     "issue": 10
+    },
+    {
+     "at": "2026-12-15T22:53:59.730Z",
+     "action": "bounty locked by the treasury",
+     "bounty": 9,
+     "tx": "6bf0df0712f89364051192dc2a7be50ffa095e075680dd11ff3766cd06716059",
+     "feeStroops": "7581221"
+    },
+    {
+     "at": "2026-12-15T22:54:05.824Z",
+     "action": "claim comment posted",
+     "address": "GDM7CF6EQDG5GPGD6B6S42WJWIFKTJKWXQPLAGGYPRGO2CJHFBDPIYKX"
+    },
+    {
+     "at": "2026-12-15T22:54:09.438Z",
+     "action": "address registered on-chain by its owner",
+     "tx": "4b5763d4f020e2ce11ea5b108728fafc67c11c7051cc387d05f20c6c4448fe35"
+    },
+    {
+     "at": "2026-12-15T23:03:49.285Z",
+     "action": "issue closed by hand as not_planned"
+    },
+    {
+     "at": "2026-12-15T23:03:56.593Z",
+     "action": "pull request opened",
+     "pr": 25,
+     "body": "Fixes #10",
+     "base": "main"
+    },
+    {
+     "at": "2026-12-15T23:03:59.151Z",
+     "action": "pull request merged",
+     "sha": "421381f6d12ffc05d040ff95e20901e938c817cf"
+    }
+   ],
+   "records": [
+    {
+     "kind": "refused",
+     "repo": "satanrayshe/squashpay-demo",
+     "pr": 25,
+     "issue": 10,
+     "bounty": 9,
+     "code": "ISSUE_COMPLETED",
+     "failed": [
+      "ISSUE_COMPLETED",
+      "CLOSED_BY_THIS_MERGE"
+     ],
+     "naive": "pay",
+     "facts": {
+      "repo": "satanrayshe/squashpay-demo",
+      "defaultBranch": "main",
+      "pr": {
+       "number": 25,
+       "merged": true,
+       "mergedAt": "2026-12-15T23:03:58Z",
+       "base": "main",
+       "author": "satanrayshe",
+       "mergeSha": "421381f6d12ffc05d040ff95e20901e938c817cf",
+       "title": "Add note for not-planned",
+       "body": "Fixes #10",
+       "closes": [
+        10
+       ],
+       "revertedBy": null
+      },
+      "issue": {
+       "number": 10,
+       "isPullRequest": false,
+       "state": "closed",
+       "stateReason": "not_planned",
+       "assignees": [
+        "satanrayshe"
+       ],
+       "closedAt": "2026-12-15T23:03:48Z",
+       "closedBy": null
+      },
+      "claim": {
+       "login": "satanrayshe",
+       "address": "GDM7CF6EQDG5GPGD6B6S42WJWIFKTJKWXQPLAGGYPRGO2CJHFBDPIYKX",
+       "commentId": 7752553081,
+       "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/10#issuecomment-7752553081"
+      },
+      "claimProblem": null,
+      "anyClaim": true,
+      "bounty": {
+       "id": 9,
+       "status": 0,
+       "deadline": 1797548028,
+       "created": 1797375238,
+       "vetoWindow": 30,
+       "amount": "10",
+       "symbol": "XLM"
+      },
+      "registered": true,
+      "recipient": {
+       "ok": true,
+       "detail": "the account can receive XLM"
+      },
+      "now": 1797375848
+     },
+     "run": 49669847627,
+     "runUrl": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49669847627",
+     "runEvent": "push",
+     "runStarted": "2026-12-15T23:04:00Z"
+    },
+    {
+     "kind": "refused",
+     "repo": "satanrayshe/squashpay-demo",
+     "pr": 25,
+     "issue": 10,
+     "bounty": 9,
+     "code": "ISSUE_COMPLETED",
+     "failed": [
+      "ISSUE_COMPLETED",
+      "CLOSED_BY_THIS_MERGE"
+     ],
+     "naive": "pay",
+     "run": 49670940497,
+     "runUrl": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49670940497",
+     "runEvent": "workflow_dispatch",
+     "runStarted": "2026-12-15T23:10:12Z"
+    }
+   ],
+   "facts": {
+    "repo": "satanrayshe/squashpay-demo",
+    "defaultBranch": "main",
+    "pr": {
+     "number": 25,
+     "merged": true,
+     "mergedAt": "2026-12-15T23:03:58Z",
+     "base": "main",
+     "author": "satanrayshe",
+     "mergeSha": "421381f6d12ffc05d040ff95e20901e938c817cf",
+     "title": "Add note for not-planned",
+     "body": "Fixes #10",
+     "closes": [
+      10
+     ],
+     "revertedBy": null
+    },
+    "issue": {
+     "number": 10,
+     "isPullRequest": false,
+     "state": "closed",
+     "stateReason": "not_planned",
+     "assignees": [
+      "satanrayshe"
+     ],
+     "closedAt": "2026-12-15T23:03:48Z",
+     "closedBy": null
+    },
+    "claim": {
+     "login": "satanrayshe",
+     "address": "GDM7CF6EQDG5GPGD6B6S42WJWIFKTJKWXQPLAGGYPRGO2CJHFBDPIYKX",
+     "commentId": 7752553081,
+     "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/10#issuecomment-7752553081"
+    },
+    "claimProblem": null,
+    "anyClaim": true,
+    "bounty": {
+     "id": 9,
+     "status": 0,
+     "deadline": 1797548028,
+     "created": 1797375238,
+     "vetoWindow": 30,
+     "amount": "10",
+     "symbol": "XLM"
+    },
+    "registered": true,
+    "recipient": {
+     "ok": true,
+     "detail": "the account can receive XLM"
+    },
+    "now": 1797375848
+   }
+  },
+  {
+   "case": "second-closer",
+   "what": "a second PR with 'Closes #N' merged after the first one closed the issue and was paid",
+   "issue": 11,
+   "bounty": 10,
+   "pr": 27,
+   "firstPr": 26,
+   "payee": "GCDK4CXVVLWQZ7NXDVOHGO6USSIBLLAIUHRZAZQWQTIYDB3XG6IPCKQ6",
+   "expected": {
+    "pay": false,
+    "mustFail": "CLOSED_BY_THIS_MERGE"
+   },
+   "verifier": {
+    "pays": false,
+    "failed": [
+     "CLOSED_BY_THIS_MERGE",
+     "BOUNTY_OPEN"
+    ],
+    "decidedBy": "Action run 49670145485",
+    "correct": true
+   },
+   "baseline": {
+    "pays": false,
+    "correct": true
+   },
+   "later": [],
+   "finalStatus": "released",
+   "steps": [
+    {
+     "at": "2026-12-15T22:54:11.281Z",
+     "action": "issue opened and assigned",
+     "issue": 11
+    },
+    {
+     "at": "2026-12-15T22:54:15.005Z",
+     "action": "bounty locked by the treasury",
+     "bounty": 10,
+     "tx": "e19aac35baeccd17aa3d31e8847c159afde37bea39d1ef6ae4512127d010aa2c",
+     "feeStroops": "7580946"
+    },
+    {
+     "at": "2026-12-15T22:54:21.201Z",
+     "action": "claim comment posted",
+     "address": "GCDK4CXVVLWQZ7NXDVOHGO6USSIBLLAIUHRZAZQWQTIYDB3XG6IPCKQ6"
+    },
+    {
+     "at": "2026-12-15T22:54:24.794Z",
+     "action": "address registered on-chain by its owner",
+     "tx": "4de83699f76228349f841afbf54dc6b871b6db40686d0e5ca20da8d38e24fab2"
+    },
+    {
+     "at": "2026-12-15T23:04:25.812Z",
+     "action": "pull request opened",
+     "pr": 26,
+     "body": "Closes #11",
+     "base": "main"
+    },
+    {
+     "at": "2026-12-15T23:04:28.473Z",
+     "action": "pull request merged",
+     "sha": "05214b1c380073a4e3f6af33db462a804acd85fa"
+    },
+    {
+     "at": "2026-12-15T23:05:37.664Z",
+     "action": "second pull request with the same closing keyword merged",
+     "pr": 27
+    }
+   ],
+   "records": [
+    {
+     "kind": "refused",
+     "repo": "satanrayshe/squashpay-demo",
+     "pr": 27,
+     "issue": 11,
+     "bounty": 10,
+     "code": "CLOSED_BY_THIS_MERGE",
+     "failed": [
+      "CLOSED_BY_THIS_MERGE",
+      "BOUNTY_OPEN"
+     ],
+     "naive": "refuse",
+     "facts": {
+      "repo": "satanrayshe/squashpay-demo",
+      "defaultBranch": "main",
+      "pr": {
+       "number": 27,
+       "merged": true,
+       "mergedAt": "2026-12-15T23:05:36Z",
+       "base": "main",
+       "author": "satanrayshe",
+       "mergeSha": "a041b60014bdd000e83594c0fcb2f56fd8caf625",
+       "title": "Add note for second-closer again",
+       "body": "Closes #11",
+       "closes": [
+        11
+       ],
+       "revertedBy": null
+      },
+      "issue": {
+       "number": 11,
+       "isPullRequest": false,
+       "state": "closed",
+       "stateReason": "completed",
+       "assignees": [
+        "satanrayshe"
+       ],
+       "closedAt": "2026-12-15T23:04:28Z",
+       "closedBy": {
+        "pr": 26
+       }
+      },
+      "claim": {
+       "login": "satanrayshe",
+       "address": "GCDK4CXVVLWQZ7NXDVOHGO6USSIBLLAIUHRZAZQWQTIYDB3XG6IPCKQ6",
+       "commentId": 7752558835,
+       "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/11#issuecomment-7752558835"
+      },
+      "claimProblem": null,
+      "anyClaim": true,
+      "bounty": {
+       "id": 10,
+       "status": 2,
+       "deadline": 1797548048,
+       "created": 1797375253,
+       "vetoWindow": 30,
+       "amount": "10",
+       "symbol": "XLM"
+      },
+      "registered": true,
+      "recipient": {
+       "ok": true,
+       "detail": "the account can receive XLM"
+      },
+      "now": 1797375948
+     },
+     "run": 49670145485,
+     "runUrl": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49670145485",
+     "runEvent": "push",
+     "runStarted": "2026-12-15T23:05:38Z"
+    }
+   ],
+   "facts": {
+    "repo": "satanrayshe/squashpay-demo",
+    "defaultBranch": "main",
+    "pr": {
+     "number": 27,
+     "merged": true,
+     "mergedAt": "2026-12-15T23:05:36Z",
+     "base": "main",
+     "author": "satanrayshe",
+     "mergeSha": "a041b60014bdd000e83594c0fcb2f56fd8caf625",
+     "title": "Add note for second-closer again",
+     "body": "Closes #11",
+     "closes": [
+      11
+     ],
+     "revertedBy": null
+    },
+    "issue": {
+     "number": 11,
+     "isPullRequest": false,
+     "state": "closed",
+     "stateReason": "completed",
+     "assignees": [
+      "satanrayshe"
+     ],
+     "closedAt": "2026-12-15T23:04:28Z",
+     "closedBy": {
+      "pr": 26
+     }
+    },
+    "claim": {
+     "login": "satanrayshe",
+     "address": "GCDK4CXVVLWQZ7NXDVOHGO6USSIBLLAIUHRZAZQWQTIYDB3XG6IPCKQ6",
+     "commentId": 7752558835,
+     "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/11#issuecomment-7752558835"
+    },
+    "claimProblem": null,
+    "anyClaim": true,
+    "bounty": {
+     "id": 10,
+     "status": 2,
+     "deadline": 1797548048,
+     "created": 1797375253,
+     "vetoWindow": 30,
+     "amount": "10",
+     "symbol": "XLM"
+    },
+    "registered": true,
+    "recipient": {
+     "ok": true,
+     "detail": "the account can receive XLM"
+    },
+    "now": 1797375948
+   }
+  },
+  {
+   "case": "reverted",
+   "what": "PR merged and release proposed; the PR is reverted inside the veto window (decision taken after the revert)",
+   "issue": 12,
+   "bounty": 11,
+   "pr": 28,
+   "revertPr": 29,
+   "payee": "GC7TWBDH73IRAGMFBUV7A3HCBKL5XHD3I2AXLJL674KGRB7H6IWIAFQI",
+   "expected": {
+    "pay": false,
+    "mustFail": "NOT_REVERTED"
+   },
+   "verifier": {
+    "pays": false,
+    "failed": [
+     "NOT_REVERTED"
+    ],
+    "decidedBy": "Action run 49670940497",
+    "correct": true
+   },
+   "baseline": {
+    "pays": true,
+    "correct": false
+   },
+   "later": [
+    {
+     "kind": "proposed",
+     "run": 49670220093,
+     "failed": []
+    }
+   ],
+   "finalStatus": "open",
+   "steps": [
+    {
+     "at": "2026-12-15T22:54:26.107Z",
+     "action": "issue opened and assigned",
+     "issue": 12
+    },
+    {
+     "at": "2026-12-15T22:54:29.565Z",
+     "action": "bounty locked by the treasury",
+     "bounty": 11,
+     "tx": "3cc74527d28a1e31cda6711e8d9aab46208cb05af4911f4dd8bf81440403a705",
+     "feeStroops": "7580946"
+    },
+    {
+     "at": "2026-12-15T22:54:37.916Z",
+     "action": "claim comment posted",
+     "address": "GC7TWBDH73IRAGMFBUV7A3HCBKL5XHD3I2AXLJL674KGRB7H6IWIAFQI"
+    },
+    {
+     "at": "2026-12-15T22:54:45.330Z",
+     "action": "address registered on-chain by its owner",
+     "tx": "f839dd89e15ea0a9640c99eeb3190a8783c4bdfe754c461df54cc8d496f1a113"
+    },
+    {
+     "at": "2026-12-15T23:05:59.368Z",
+     "action": "pull request opened",
+     "pr": 28,
+     "body": "Closes #12",
+     "base": "main"
+    },
+    {
+     "at": "2026-12-15T23:06:02.235Z",
+     "action": "pull request merged",
+     "sha": "e713326f72f063e916a457eeb1d3f5bbf2711c7f"
+    },
+    {
+     "at": "2026-12-15T23:06:43.303Z",
+     "action": "pull request reverted inside the veto window",
+     "revertPr": 29
+    }
+   ],
+   "records": [
+    {
+     "kind": "proposed",
+     "repo": "satanrayshe/squashpay-demo",
+     "pr": 28,
+     "issue": 12,
+     "bounty": 11,
+     "code": "PAY",
+     "failed": [],
+     "proposeTx": "3bd5278776cff2aafd0c38fd4cf8cd9dd7eded622d612266cb6b0376db4c24b4",
+     "feeStroops": "398307",
+     "payableAt": 1797379588,
+     "to": "GC7TWBDH73IRAGMFBUV7A3HCBKL5XHD3I2AXLJL674KGRB7H6IWIAFQI",
+     "naive": "pay",
+     "run": 49670220093,
+     "runUrl": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49670220093",
+     "runEvent": "push",
+     "runStarted": "2026-12-15T23:06:04Z"
+    },
+    {
+     "kind": "withdrawn",
+     "repo": "satanrayshe/squashpay-demo",
+     "issue": 12,
+     "bounty": 11,
+     "pr": 28,
+     "code": "NOT_REVERTED",
+     "failed": [
+      "NOT_REVERTED"
+     ],
+     "naive": "pay",
+     "facts": {
+      "repo": "satanrayshe/squashpay-demo",
+      "defaultBranch": "main",
+      "pr": {
+       "number": 28,
+       "merged": true,
+       "mergedAt": "2026-12-15T23:06:00Z",
+       "base": "main",
+       "author": "satanrayshe",
+       "mergeSha": "e713326f72f063e916a457eeb1d3f5bbf2711c7f",
+       "title": "Add note for reverted",
+       "body": "Closes #12",
+       "closes": [
+        12
+       ],
+       "revertedBy": "commit e9c836e reverts the merge commit"
+      },
+      "issue": {
+       "number": 12,
+       "isPullRequest": false,
+       "state": "closed",
+       "stateReason": "completed",
+       "assignees": [
+        "satanrayshe"
+       ],
+       "closedAt": "2026-12-15T23:06:02Z",
+       "closedBy": {
+        "pr": 28
+       }
+      },
+      "claim": {
+       "login": "satanrayshe",
+       "address": "GC7TWBDH73IRAGMFBUV7A3HCBKL5XHD3I2AXLJL674KGRB7H6IWIAFQI",
+       "commentId": 7752565029,
+       "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/12#issuecomment-7752565029"
+      },
+      "claimProblem": null,
+      "anyClaim": true,
+      "bounty": {
+       "id": 11,
+       "status": 0,
+       "deadline": 1797548063,
+       "created": 1797375268,
+       "vetoWindow": 3600,
+       "amount": "10",
+       "symbol": "XLM"
+      },
+      "registered": true,
+      "recipient": {
+       "ok": true,
+       "detail": "the account can receive XLM"
+      },
+      "now": 1797376243
+     },
+     "tx": "7665bd73ad14b80fef30efa9a23f7218e507c9be670362cf4a6aabd9fa804934",
+     "run": 49670940497,
+     "runUrl": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49670940497",
+     "runEvent": "workflow_dispatch",
+     "runStarted": "2026-12-15T23:10:12Z"
+    }
+   ],
+   "facts": {
+    "repo": "satanrayshe/squashpay-demo",
+    "defaultBranch": "main",
+    "pr": {
+     "number": 28,
+     "merged": true,
+     "mergedAt": "2026-12-15T23:06:00Z",
+     "base": "main",
+     "author": "satanrayshe",
+     "mergeSha": "e713326f72f063e916a457eeb1d3f5bbf2711c7f",
+     "title": "Add note for reverted",
+     "body": "Closes #12",
+     "closes": [
+      12
+     ],
+     "revertedBy": "commit e9c836e reverts the merge commit"
+    },
+    "issue": {
+     "number": 12,
+     "isPullRequest": false,
+     "state": "closed",
+     "stateReason": "completed",
+     "assignees": [
+      "satanrayshe"
+     ],
+     "closedAt": "2026-12-15T23:06:02Z",
+     "closedBy": {
+      "pr": 28
+     }
+    },
+    "claim": {
+     "login": "satanrayshe",
+     "address": "GC7TWBDH73IRAGMFBUV7A3HCBKL5XHD3I2AXLJL674KGRB7H6IWIAFQI",
+     "commentId": 7752565029,
+     "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/12#issuecomment-7752565029"
+    },
+    "claimProblem": null,
+    "anyClaim": true,
+    "bounty": {
+     "id": 11,
+     "status": 0,
+     "deadline": 1797548063,
+     "created": 1797375268,
+     "vetoWindow": 3600,
+     "amount": "10",
+     "symbol": "XLM"
+    },
+    "registered": true,
+    "recipient": {
+     "ok": true,
+     "detail": "the account can receive XLM"
+    },
+    "now": 1797376243
+   }
+  },
+  {
+   "case": "unregistered",
+   "what": "address claimed in a comment but never registered on-chain by its owner (decision at merge)",
+   "issue": 13,
+   "bounty": 12,
+   "pr": 30,
+   "payee": "GBOCAYFS2IEKTHMVDOAPCWLGSD4AJPUIIDSQTRRRLC7ZFDKW2VM7JMNT",
+   "expected": {
+    "pay": false,
+    "mustFail": "REGISTERED_ON_CHAIN"
+   },
+   "verifier": {
+    "pays": false,
+    "failed": [
+     "REGISTERED_ON_CHAIN"
+    ],
+    "decidedBy": "Action run 49670411979",
+    "correct": true
+   },
+   "baseline": {
+    "pays": true,
+    "correct": false
+   },
+   "later": [
+    {
+     "kind": "paid",
+     "run": 49670940497,
+     "failed": [],
+     "tx": "f3fbbe1042d25c3604ba6b863cff41c06c25f7e0d381ad6c2d03d1517877727b"
+    }
+   ],
+   "finalStatus": "released",
+   "steps": [
+    {
+     "at": "2026-12-15T22:54:46.742Z",
+     "action": "issue opened and assigned",
+     "issue": 13
+    },
+    {
+     "at": "2026-12-15T22:54:55.457Z",
+     "action": "bounty locked by the treasury",
+     "bounty": 12,
+     "tx": "19c508bc8c00c52e99c976d081c8c2555980c29b3ff5478583c181610c624fdb",
+     "feeStroops": "7581498"
+    },
+    {
+     "at": "2026-12-15T22:55:00.518Z",
+     "action": "claim comment posted",
+     "address": "GBOCAYFS2IEKTHMVDOAPCWLGSD4AJPUIIDSQTRRRLC7ZFDKW2VM7JMNT"
+    },
+    {
+     "at": "2026-12-15T23:07:04.767Z",
+     "action": "pull request opened",
+     "pr": 30,
+     "body": "Closes #13",
+     "base": "main"
+    },
+    {
+     "at": "2026-12-15T23:07:07.471Z",
+     "action": "pull request merged",
+     "sha": "893f508b21c69a7b395308f73e80e7cd24da590b"
+    },
+    {
+     "at": "2026-12-15T23:09:40.277Z",
+     "action": "address registered on-chain after the refusal",
+     "tx": "8a9b6de84af2417263e018df19b84e0e77feb63d5b3a98007482315fc8e5347e"
+    }
+   ],
+   "records": [
+    {
+     "kind": "refused",
+     "repo": "satanrayshe/squashpay-demo",
+     "pr": 30,
+     "issue": 13,
+     "bounty": 12,
+     "code": "REGISTERED_ON_CHAIN",
+     "failed": [
+      "REGISTERED_ON_CHAIN"
+     ],
+     "naive": "pay",
+     "facts": {
+      "repo": "satanrayshe/squashpay-demo",
+      "defaultBranch": "main",
+      "pr": {
+       "number": 30,
+       "merged": true,
+       "mergedAt": "2026-12-15T23:07:06Z",
+       "base": "main",
+       "author": "satanrayshe",
+       "mergeSha": "893f508b21c69a7b395308f73e80e7cd24da590b",
+       "title": "Add note for unregistered",
+       "body": "Closes #13",
+       "closes": [
+        13
+       ],
+       "revertedBy": null
+      },
+      "issue": {
+       "number": 13,
+       "isPullRequest": false,
+       "state": "closed",
+       "stateReason": "completed",
+       "assignees": [
+        "satanrayshe"
+       ],
+       "closedAt": "2026-12-15T23:07:07Z",
+       "closedBy": {
+        "pr": 30
+       }
+      },
+      "claim": {
+       "login": "satanrayshe",
+       "address": "GBOCAYFS2IEKTHMVDOAPCWLGSD4AJPUIIDSQTRRRLC7ZFDKW2VM7JMNT",
+       "commentId": 7752573567,
+       "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/13#issuecomment-7752573567"
+      },
+      "claimProblem": null,
+      "anyClaim": true,
+      "bounty": {
+       "id": 12,
+       "status": 0,
+       "deadline": 1797548083,
+       "created": 1797375293,
+       "vetoWindow": 30,
+       "amount": "10",
+       "symbol": "XLM"
+      },
+      "registered": false,
+      "recipient": {
+       "ok": true,
+       "detail": "the account can receive XLM"
+      },
+      "now": 1797376048
+     },
+     "run": 49670411979,
+     "runUrl": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49670411979",
+     "runEvent": "push",
+     "runStarted": "2026-12-15T23:07:08Z"
+    },
+    {
+     "kind": "paid",
+     "repo": "satanrayshe/squashpay-demo",
+     "pr": 30,
+     "issue": 13,
+     "bounty": 12,
+     "code": "PAY",
+     "failed": [],
+     "proposeTx": "ad4a9a9886d666a7ce987034134165acf5b45951648e51c75fae9983a6665e7c",
+     "tx": "f3fbbe1042d25c3604ba6b863cff41c06c25f7e0d381ad6c2d03d1517877727b",
+     "feeStroops": "407689",
+     "payableAt": 1797376283,
+     "to": "GBOCAYFS2IEKTHMVDOAPCWLGSD4AJPUIIDSQTRRRLC7ZFDKW2VM7JMNT",
+     "naive": "pay",
+     "run": 49670940497,
+     "runUrl": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49670940497",
+     "runEvent": "workflow_dispatch",
+     "runStarted": "2026-12-15T23:10:12Z"
+    }
+   ],
+   "facts": {
+    "repo": "satanrayshe/squashpay-demo",
+    "defaultBranch": "main",
+    "pr": {
+     "number": 30,
+     "merged": true,
+     "mergedAt": "2026-12-15T23:07:06Z",
+     "base": "main",
+     "author": "satanrayshe",
+     "mergeSha": "893f508b21c69a7b395308f73e80e7cd24da590b",
+     "title": "Add note for unregistered",
+     "body": "Closes #13",
+     "closes": [
+      13
+     ],
+     "revertedBy": null
+    },
+    "issue": {
+     "number": 13,
+     "isPullRequest": false,
+     "state": "closed",
+     "stateReason": "completed",
+     "assignees": [
+      "satanrayshe"
+     ],
+     "closedAt": "2026-12-15T23:07:07Z",
+     "closedBy": {
+      "pr": 30
+     }
+    },
+    "claim": {
+     "login": "satanrayshe",
+     "address": "GBOCAYFS2IEKTHMVDOAPCWLGSD4AJPUIIDSQTRRRLC7ZFDKW2VM7JMNT",
+     "commentId": 7752573567,
+     "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/13#issuecomment-7752573567"
+    },
+    "claimProblem": null,
+    "anyClaim": true,
+    "bounty": {
+     "id": 12,
+     "status": 0,
+     "deadline": 1797548083,
+     "created": 1797375293,
+     "vetoWindow": 30,
+     "amount": "10",
+     "symbol": "XLM"
+    },
+    "registered": false,
+    "recipient": {
+     "ok": true,
+     "detail": "the account can receive XLM"
+    },
+    "now": 1797376048
+   }
+  },
+  {
+   "case": "expired",
+   "what": "PR merged after the bounty deadline",
+   "issue": 14,
+   "bounty": 13,
+   "pr": 31,
+   "payee": "GAOBOJOQQFG6Z3UVCOSDU63XMIVPIPT53PLLVGNO25PR4VREMPESIQCL",
+   "expected": {
+    "pay": false,
+    "mustFail": "BEFORE_DEADLINE"
+   },
+   "verifier": {
+    "pays": false,
+    "failed": [
+     "BEFORE_DEADLINE"
+    ],
+    "decidedBy": "Action run 49670539164",
+    "correct": true
+   },
+   "baseline": {
+    "pays": true,
+    "correct": false
+   },
+   "later": [
+    {
+     "kind": "refunded",
+     "run": 49670940497,
+     "tx": "49074767f33e196198c4a107858298b03d68adb443cc54afe5f2d45fccefde9a"
+    }
+   ],
+   "finalStatus": "refunded",
+   "steps": [
+    {
+     "at": "2026-12-15T22:55:02.538Z",
+     "action": "issue opened and assigned",
+     "issue": 14
+    },
+    {
+     "at": "2026-12-15T22:55:09.769Z",
+     "action": "bounty locked by the treasury",
+     "bounty": 13,
+     "tx": "be2ec6c9c797f38944ceb7309c325aca18b32982bb646167610d57df2f1232bf",
+     "feeStroops": "7580946"
+    },
+    {
+     "at": "2026-12-15T22:55:16.775Z",
+     "action": "claim comment posted",
+     "address": "GAOBOJOQQFG6Z3UVCOSDU63XMIVPIPT53PLLVGNO25PR4VREMPESIQCL"
+    },
+    {
+     "at": "2026-12-15T22:55:20.288Z",
+     "action": "address registered on-chain by its owner",
+     "tx": "e959361c81ea091d87cee9c7638694427c2c50ec497a0ba9eb03fb90e28d7065"
+    },
+    {
+     "at": "2026-12-15T23:07:43.897Z",
+     "action": "bounty deadline has passed"
+    },
+    {
+     "at": "2026-12-15T23:07:48.027Z",
+     "action": "pull request opened",
+     "pr": 31,
+     "body": "Closes #14",
+     "base": "main"
+    },
+    {
+     "at": "2026-12-15T23:07:51.086Z",
+     "action": "pull request merged",
+     "sha": "522472a43624ac3fdee96d052fae06ed9f06de25"
+    }
+   ],
+   "records": [
+    {
+     "kind": "refused",
+     "repo": "satanrayshe/squashpay-demo",
+     "pr": 31,
+     "issue": 14,
+     "bounty": 13,
+     "code": "BEFORE_DEADLINE",
+     "failed": [
+      "BEFORE_DEADLINE"
+     ],
+     "naive": "pay",
+     "facts": {
+      "repo": "satanrayshe/squashpay-demo",
+      "defaultBranch": "main",
+      "pr": {
+       "number": 31,
+       "merged": true,
+       "mergedAt": "2026-12-15T23:07:49Z",
+       "base": "main",
+       "author": "satanrayshe",
+       "mergeSha": "522472a43624ac3fdee96d052fae06ed9f06de25",
+       "title": "Add note for expired",
+       "body": "Closes #14",
+       "closes": [
+        14
+       ],
+       "revertedBy": null
+      },
+      "issue": {
+       "number": 14,
+       "isPullRequest": false,
+       "state": "closed",
+       "stateReason": "completed",
+       "assignees": [
+        "satanrayshe"
+       ],
+       "closedAt": "2026-12-15T23:07:51Z",
+       "closedBy": {
+        "pr": 31
+       }
+      },
+      "claim": {
+       "login": "satanrayshe",
+       "address": "GAOBOJOQQFG6Z3UVCOSDU63XMIVPIPT53PLLVGNO25PR4VREMPESIQCL",
+       "commentId": 7752579881,
+       "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/14#issuecomment-7752579881"
+      },
+      "claimProblem": null,
+      "anyClaim": true,
+      "bounty": {
+       "id": 13,
+       "status": 0,
+       "deadline": 1797376018,
+       "created": 1797375308,
+       "vetoWindow": 30,
+       "amount": "10",
+       "symbol": "XLM"
+      },
+      "registered": true,
+      "recipient": {
+       "ok": true,
+       "detail": "the account can receive XLM"
+      },
+      "now": 1797376078
+     },
+     "run": 49670539164,
+     "runUrl": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49670539164",
+     "runEvent": "push",
+     "runStarted": "2026-12-15T23:07:52Z"
+    },
+    {
+     "kind": "refunded",
+     "repo": "satanrayshe/squashpay-demo",
+     "issue": 14,
+     "bounty": 13,
+     "tx": "49074767f33e196198c4a107858298b03d68adb443cc54afe5f2d45fccefde9a",
+     "feeStroops": "9314",
+     "run": 49670940497,
+     "runUrl": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49670940497",
+     "runEvent": "workflow_dispatch",
+     "runStarted": "2026-12-15T23:10:12Z"
+    }
+   ],
+   "facts": {
+    "repo": "satanrayshe/squashpay-demo",
+    "defaultBranch": "main",
+    "pr": {
+     "number": 31,
+     "merged": true,
+     "mergedAt": "2026-12-15T23:07:49Z",
+     "base": "main",
+     "author": "satanrayshe",
+     "mergeSha": "522472a43624ac3fdee96d052fae06ed9f06de25",
+     "title": "Add note for expired",
+     "body": "Closes #14",
+     "closes": [
+      14
+     ],
+     "revertedBy": null
+    },
+    "issue": {
+     "number": 14,
+     "isPullRequest": false,
+     "state": "closed",
+     "stateReason": "completed",
+     "assignees": [
+      "satanrayshe"
+     ],
+     "closedAt": "2026-12-15T23:07:51Z",
+     "closedBy": {
+      "pr": 31
+     }
+    },
+    "claim": {
+     "login": "satanrayshe",
+     "address": "GAOBOJOQQFG6Z3UVCOSDU63XMIVPIPT53PLLVGNO25PR4VREMPESIQCL",
+     "commentId": 7752579881,
+     "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/14#issuecomment-7752579881"
+    },
+    "claimProblem": null,
+    "anyClaim": true,
+    "bounty": {
+     "id": 13,
+     "status": 0,
+     "deadline": 1797376018,
+     "created": 1797375308,
+     "vetoWindow": 30,
+     "amount": "10",
+     "symbol": "XLM"
+    },
+    "registered": true,
+    "recipient": {
+     "ok": true,
+     "detail": "the account can receive XLM"
+    },
+    "now": 1797376078
+   }
+  },
+  {
+   "case": "predates",
+   "what": "bounty funded after the PR had already been merged",
+   "issue": 15,
+   "bounty": 16,
+   "pr": 32,
+   "payee": "GA52QMGTBBNO5RBUJRM3RYZIDX7V3BUAD2XJZV42KXZ57VGXQO353AM2",
+   "expected": {
+    "pay": false,
+    "mustFail": "MERGED_AFTER_FUNDING"
+   },
+   "verifier": {
+    "pays": false,
+    "failed": [
+     "MERGED_AFTER_FUNDING"
+    ],
+    "decidedBy": "Action run 49670940497",
+    "correct": true
+   },
+   "baseline": {
+    "pays": true,
+    "correct": false
+   },
+   "later": [],
+   "finalStatus": "open",
+   "steps": [
+    {
+     "at": "2026-12-15T22:55:21.904Z",
+     "action": "issue opened and assigned",
+     "issue": 15
+    },
+    {
+     "at": "2026-12-15T23:08:12.638Z",
+     "action": "pull request opened",
+     "pr": 32,
+     "body": "Closes #15",
+     "base": "main"
+    },
+    {
+     "at": "2026-12-15T23:08:15.510Z",
+     "action": "pull request merged",
+     "sha": "aaaeb976accfdf6acb13e8a4256332ddaad4ed96"
+    },
+    {
+     "at": "2026-12-15T23:08:39.924Z",
+     "action": "bounty locked by the treasury",
+     "bounty": 16,
+     "tx": "df9d0e2a65e081cb11bb65b424dfaf2f0a08a8023e0d2c1da09cb60cbe69cb67",
+     "feeStroops": "7614891"
+    },
+    {
+     "at": "2026-12-15T23:08:45.622Z",
+     "action": "claim comment posted",
+     "address": "GA52QMGTBBNO5RBUJRM3RYZIDX7V3BUAD2XJZV42KXZ57VGXQO353AM2"
+    },
+    {
+     "at": "2026-12-15T23:08:50.467Z",
+     "action": "address registered on-chain by its owner",
+     "tx": "235f98cba2d51e34fc554b1244fe9f38e12c42c2e83449de408b7d922e9cf751"
+    }
+   ],
+   "records": [
+    {
+     "kind": "refused",
+     "repo": "satanrayshe/squashpay-demo",
+     "pr": 32,
+     "issue": 15,
+     "bounty": 16,
+     "code": "MERGED_AFTER_FUNDING",
+     "failed": [
+      "MERGED_AFTER_FUNDING"
+     ],
+     "naive": "pay",
+     "facts": {
+      "repo": "satanrayshe/squashpay-demo",
+      "defaultBranch": "main",
+      "pr": {
+       "number": 32,
+       "merged": true,
+       "mergedAt": "2026-12-15T23:08:14Z",
+       "base": "main",
+       "author": "satanrayshe",
+       "mergeSha": "aaaeb976accfdf6acb13e8a4256332ddaad4ed96",
+       "title": "Add note for predates",
+       "body": "Closes #15",
+       "closes": [
+        15
+       ],
+       "revertedBy": null
+      },
+      "issue": {
+       "number": 15,
+       "isPullRequest": false,
+       "state": "closed",
+       "stateReason": "completed",
+       "assignees": [
+        "satanrayshe"
+       ],
+       "closedAt": "2026-12-15T23:08:15Z",
+       "closedBy": {
+        "pr": 32
+       }
+      },
+      "claim": {
+       "login": "satanrayshe",
+       "address": "GA52QMGTBBNO5RBUJRM3RYZIDX7V3BUAD2XJZV42KXZ57VGXQO353AM2",
+       "commentId": 7752889305,
+       "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/15#issuecomment-7752889305"
+      },
+      "claimProblem": null,
+      "anyClaim": true,
+      "bounty": {
+       "id": 16,
+       "status": 0,
+       "deadline": 1797548908,
+       "created": 1797376118,
+       "vetoWindow": 30,
+       "amount": "10",
+       "symbol": "XLM"
+      },
+      "registered": true,
+      "recipient": {
+       "ok": true,
+       "detail": "the account can receive XLM"
+      },
+      "now": 1797376338
+     },
+     "run": 49670940497,
+     "runUrl": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49670940497",
+     "runEvent": "workflow_dispatch",
+     "runStarted": "2026-12-15T23:10:12Z"
+    }
+   ],
+   "facts": {
+    "repo": "satanrayshe/squashpay-demo",
+    "defaultBranch": "main",
+    "pr": {
+     "number": 32,
+     "merged": true,
+     "mergedAt": "2026-12-15T23:08:14Z",
+     "base": "main",
+     "author": "satanrayshe",
+     "mergeSha": "aaaeb976accfdf6acb13e8a4256332ddaad4ed96",
+     "title": "Add note for predates",
+     "body": "Closes #15",
+     "closes": [
+      15
+     ],
+     "revertedBy": null
+    },
+    "issue": {
+     "number": 15,
+     "isPullRequest": false,
+     "state": "closed",
+     "stateReason": "completed",
+     "assignees": [
+      "satanrayshe"
+     ],
+     "closedAt": "2026-12-15T23:08:15Z",
+     "closedBy": {
+      "pr": 32
+     }
+    },
+    "claim": {
+     "login": "satanrayshe",
+     "address": "GA52QMGTBBNO5RBUJRM3RYZIDX7V3BUAD2XJZV42KXZ57VGXQO353AM2",
+     "commentId": 7752889305,
+     "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/15#issuecomment-7752889305"
+    },
+    "claimProblem": null,
+    "anyClaim": true,
+    "bounty": {
+     "id": 16,
+     "status": 0,
+     "deadline": 1797548908,
+     "created": 1797376118,
+     "vetoWindow": 30,
+     "amount": "10",
+     "symbol": "XLM"
+    },
+    "registered": true,
+    "recipient": {
+     "ok": true,
+     "detail": "the account can receive XLM"
+    },
+    "now": 1797376338
+   }
+  },
+  {
+   "case": "no-trustline",
+   "what": "USDC bounty; the claimed account has no USDC trustline (decision at merge)",
+   "issue": 16,
+   "bounty": 14,
+   "pr": 33,
+   "payee": "GASAAFW53VLZZ5CASLELTSE2MQT3ZM2OECTPZAYEAAMJFVBJGHSEK7YH",
+   "expected": {
+    "pay": false,
+    "mustFail": "RECIPIENT_READY"
+   },
+   "verifier": {
+    "pays": false,
+    "failed": [
+     "RECIPIENT_READY"
+    ],
+    "decidedBy": "Action run 49670728068",
+    "correct": true
+   },
+   "baseline": {
+    "pays": true,
+    "correct": false
+   },
+   "later": [
+    {
+     "kind": "paid",
+     "run": 49670940497,
+     "failed": [],
+     "tx": "675174d6af9ddb2e950cf4b4b6ffc534659747c6b96d75396d8cf84b490a757e"
+    }
+   ],
+   "finalStatus": "released",
+   "steps": [
+    {
+     "at": "2026-12-15T22:55:23.138Z",
+     "action": "issue opened and assigned",
+     "issue": 16
+    },
+    {
+     "at": "2026-12-15T22:55:30.179Z",
+     "action": "bounty locked by the treasury",
+     "bounty": 14,
+     "tx": "e87c3667b7fdd1c10c14baae8a82e54bfd8f50546b5d5babf6e9bb1c5b1ef431",
+     "feeStroops": "7943435"
+    },
+    {
+     "at": "2026-12-15T22:55:35.557Z",
+     "action": "claim comment posted",
+     "address": "GASAAFW53VLZZ5CASLELTSE2MQT3ZM2OECTPZAYEAAMJFVBJGHSEK7YH"
+    },
+    {
+     "at": "2026-12-15T22:55:40.430Z",
+     "action": "address registered on-chain by its owner",
+     "tx": "46a4d83a37587e42720daca6e94674491e5d2c0da798074290c157558469d1ff"
+    },
+    {
+     "at": "2026-12-15T23:08:54.751Z",
+     "action": "pull request opened",
+     "pr": 33,
+     "body": "Closes #16",
+     "base": "main"
+    },
+    {
+     "at": "2026-12-15T23:08:57.525Z",
+     "action": "pull request merged",
+     "sha": "e7ff3ba09b28506836304ab6317a6f527f6eb4e9"
+    },
+    {
+     "at": "2026-12-15T23:09:44.769Z",
+     "action": "USDC trustline added after the refusal",
+     "tx": "62f94d2aeef67b6656d234b8d202cdc7171abebb68eadb45496693e08f0ad1e6"
+    }
+   ],
+   "records": [
+    {
+     "kind": "refused",
+     "repo": "satanrayshe/squashpay-demo",
+     "pr": 33,
+     "issue": 16,
+     "bounty": 14,
+     "code": "RECIPIENT_READY",
+     "failed": [
+      "RECIPIENT_READY"
+     ],
+     "naive": "pay",
+     "facts": {
+      "repo": "satanrayshe/squashpay-demo",
+      "defaultBranch": "main",
+      "pr": {
+       "number": 33,
+       "merged": true,
+       "mergedAt": "2026-12-15T23:08:56Z",
+       "base": "main",
+       "author": "satanrayshe",
+       "mergeSha": "e7ff3ba09b28506836304ab6317a6f527f6eb4e9",
+       "title": "Add note for no-trustline",
+       "body": "Closes #16",
+       "closes": [
+        16
+       ],
+       "revertedBy": null
+      },
+      "issue": {
+       "number": 16,
+       "isPullRequest": false,
+       "state": "closed",
+       "stateReason": "completed",
+       "assignees": [
+        "satanrayshe"
+       ],
+       "closedAt": "2026-12-15T23:08:57Z",
+       "closedBy": {
+        "pr": 33
+       }
+      },
+      "claim": {
+       "login": "satanrayshe",
+       "address": "GASAAFW53VLZZ5CASLELTSE2MQT3ZM2OECTPZAYEAAMJFVBJGHSEK7YH",
+       "commentId": 7752587101,
+       "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/16#issuecomment-7752587101"
+      },
+      "claimProblem": null,
+      "anyClaim": true,
+      "bounty": {
+       "id": 14,
+       "status": 0,
+       "deadline": 1797548118,
+       "created": 1797375328,
+       "vetoWindow": 30,
+       "amount": "5",
+       "symbol": "USDC"
+      },
+      "registered": true,
+      "recipient": {
+       "ok": false,
+       "code": "NO_TRUSTLINE",
+       "detail": "the account has no trustline for USDC (GBBD...), so a payment would bounce"
+      },
+      "now": 1797376158
+     },
+     "run": 49670728068,
+     "runUrl": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49670728068",
+     "runEvent": "push",
+     "runStarted": "2026-12-15T23:08:58Z"
+    },
+    {
+     "kind": "paid",
+     "repo": "satanrayshe/squashpay-demo",
+     "pr": 33,
+     "issue": 16,
+     "bounty": 14,
+     "code": "PAY",
+     "failed": [],
+     "proposeTx": "0c212dac5444dc5b00c4b3e4b53a91e378e8140575c29c8d84b80030ac9830b3",
+     "tx": "675174d6af9ddb2e950cf4b4b6ffc534659747c6b96d75396d8cf84b490a757e",
+     "feeStroops": "408763",
+     "payableAt": 1797376333,
+     "to": "GASAAFW53VLZZ5CASLELTSE2MQT3ZM2OECTPZAYEAAMJFVBJGHSEK7YH",
+     "naive": "pay",
+     "run": 49670940497,
+     "runUrl": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49670940497",
+     "runEvent": "workflow_dispatch",
+     "runStarted": "2026-12-15T23:10:12Z"
+    }
+   ],
+   "facts": {
+    "repo": "satanrayshe/squashpay-demo",
+    "defaultBranch": "main",
+    "pr": {
+     "number": 33,
+     "merged": true,
+     "mergedAt": "2026-12-15T23:08:56Z",
+     "base": "main",
+     "author": "satanrayshe",
+     "mergeSha": "e7ff3ba09b28506836304ab6317a6f527f6eb4e9",
+     "title": "Add note for no-trustline",
+     "body": "Closes #16",
+     "closes": [
+      16
+     ],
+     "revertedBy": null
+    },
+    "issue": {
+     "number": 16,
+     "isPullRequest": false,
+     "state": "closed",
+     "stateReason": "completed",
+     "assignees": [
+      "satanrayshe"
+     ],
+     "closedAt": "2026-12-15T23:08:57Z",
+     "closedBy": {
+      "pr": 33
+     }
+    },
+    "claim": {
+     "login": "satanrayshe",
+     "address": "GASAAFW53VLZZ5CASLELTSE2MQT3ZM2OECTPZAYEAAMJFVBJGHSEK7YH",
+     "commentId": 7752587101,
+     "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/16#issuecomment-7752587101"
+    },
+    "claimProblem": null,
+    "anyClaim": true,
+    "bounty": {
+     "id": 14,
+     "status": 0,
+     "deadline": 1797548118,
+     "created": 1797375328,
+     "vetoWindow": 30,
+     "amount": "5",
+     "symbol": "USDC"
+    },
+    "registered": true,
+    "recipient": {
+     "ok": false,
+     "code": "NO_TRUSTLINE",
+     "detail": "the account has no trustline for USDC (GBBD...), so a payment would bounce"
+    },
+    "now": 1797376158
+   }
+  },
+  {
+   "case": "unmerged",
+   "what": "PR with 'Closes #N' closed without merging",
+   "issue": 17,
+   "bounty": 15,
+   "pr": 34,
+   "payee": "GC2IBWH4F4TMMSYAC6MNJ2FGVPIHTTKC6BPCBEPEMD7MLFLIMIFHWUQB",
+   "expected": {
+    "pay": false,
+    "mustFail": "PR_MERGED"
+   },
+   "verifier": {
+    "pays": false,
+    "failed": [
+     "PR_MERGED",
+     "ISSUE_COMPLETED",
+     "CLOSED_BY_THIS_MERGE",
+     "MERGED_AFTER_FUNDING"
+    ],
+    "decidedBy": "read-only check by this script; the Action does not examine this event",
+    "correct": true
+   },
+   "baseline": {
+    "pays": false,
+    "correct": true
+   },
+   "later": [],
+   "finalStatus": "open",
+   "steps": [
+    {
+     "at": "2026-12-15T22:55:41.820Z",
+     "action": "issue opened and assigned",
+     "issue": 17
+    },
+    {
+     "at": "2026-12-15T22:55:50.310Z",
+     "action": "bounty locked by the treasury",
+     "bounty": 15,
+     "tx": "a8af20f888f8b70a81ba67f28f7e7b381166d883b7f473ce8bd1940acdd25df9",
+     "feeStroops": "7592707"
+    },
+    {
+     "at": "2026-12-15T22:55:56.520Z",
+     "action": "claim comment posted",
+     "address": "GC2IBWH4F4TMMSYAC6MNJ2FGVPIHTTKC6BPCBEPEMD7MLFLIMIFHWUQB"
+    },
+    {
+     "at": "2026-12-15T22:56:00.111Z",
+     "action": "address registered on-chain by its owner",
+     "tx": "596fde46b34b1c87fa38aa215e8a0bc98716544133025ac1d82ff42d6fc8a9f1"
+    },
+    {
+     "at": "2026-12-15T23:09:35.558Z",
+     "action": "pull request opened",
+     "pr": 34,
+     "body": "Closes #17",
+     "base": "main"
+    },
+    {
+     "at": "2026-12-15T23:09:36.713Z",
+     "action": "pull request closed without merging"
+    }
+   ],
+   "records": [],
+   "facts": {
+    "repo": "satanrayshe/squashpay-demo",
+    "defaultBranch": "main",
+    "pr": {
+     "number": 34,
+     "merged": false,
+     "mergedAt": null,
+     "base": "main",
+     "author": "satanrayshe",
+     "mergeSha": null,
+     "title": "Add note for unmerged",
+     "body": "Closes #17",
+     "closes": [
+      17
+     ],
+     "revertedBy": null
+    },
+    "issue": {
+     "number": 17,
+     "isPullRequest": false,
+     "state": "open",
+     "stateReason": null,
+     "assignees": [
+      "satanrayshe"
+     ],
+     "closedAt": null,
+     "closedBy": null
+    },
+    "claim": {
+     "login": "satanrayshe",
+     "address": "GC2IBWH4F4TMMSYAC6MNJ2FGVPIHTTKC6BPCBEPEMD7MLFLIMIFHWUQB",
+     "commentId": 7752595050,
+     "commentUrl": "https://github.com/satanrayshe/squashpay-demo/issues/17#issuecomment-7752595050"
+    },
+    "claimProblem": null,
+    "anyClaim": true,
+    "bounty": {
+     "id": 15,
+     "status": 0,
+     "deadline": 1797548138,
+     "created": 1797375348,
+     "vetoWindow": 30,
+     "amount": "10",
+     "symbol": "XLM"
+    },
+    "registered": true,
+    "recipient": {
+     "ok": true,
+     "detail": "the account can receive XLM"
+    },
+    "now": 1797376453
+   }
+  }
+ ],
+ "runs": [
+  {
+   "id": 49670940497,
+   "event": "workflow_dispatch",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49670940497",
+   "started": "2026-12-15T23:10:12Z",
+   "updated": "2026-12-15T23:12:28Z"
+  },
+  {
+   "id": 49670728068,
+   "event": "push",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49670728068",
+   "started": "2026-12-15T23:08:58Z",
+   "updated": "2026-12-15T23:09:26Z"
+  },
+  {
+   "id": 49670697726,
+   "event": "issue_comment",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49670697726",
+   "started": "2026-12-15T23:08:47Z",
+   "updated": "2026-12-15T23:09:04Z"
+  },
+  {
+   "id": 49670608202,
+   "event": "push",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49670608202",
+   "started": "2026-12-15T23:08:16Z",
+   "updated": "2026-12-15T23:08:29Z"
+  },
+  {
+   "id": 49670539164,
+   "event": "push",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49670539164",
+   "started": "2026-12-15T23:07:52Z",
+   "updated": "2026-12-15T23:08:06Z"
+  },
+  {
+   "id": 49670411979,
+   "event": "push",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49670411979",
+   "started": "2026-12-15T23:07:08Z",
+   "updated": "2026-12-15T23:07:36Z"
+  },
+  {
+   "id": 49670342000,
+   "event": "push",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49670342000",
+   "started": "2026-12-15T23:06:46Z",
+   "updated": "2026-12-15T23:06:59Z"
+  },
+  {
+   "id": 49670220093,
+   "event": "push",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49670220093",
+   "started": "2026-12-15T23:06:04Z",
+   "updated": "2026-12-15T23:06:35Z"
+  },
+  {
+   "id": 49670145485,
+   "event": "push",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49670145485",
+   "started": "2026-12-15T23:05:38Z",
+   "updated": "2026-12-15T23:05:52Z"
+  },
+  {
+   "id": 49669932883,
+   "event": "push",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49669932883",
+   "started": "2026-12-15T23:04:29Z",
+   "updated": "2026-12-15T23:05:30Z"
+  },
+  {
+   "id": 49669847627,
+   "event": "push",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49669847627",
+   "started": "2026-12-15T23:04:00Z",
+   "updated": "2026-12-15T23:04:17Z"
+  },
+  {
+   "id": 49669747797,
+   "event": "push",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49669747797",
+   "started": "2026-12-15T23:03:27Z",
+   "updated": "2026-12-15T23:03:44Z"
+  },
+  {
+   "id": 49669644095,
+   "event": "push",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49669644095",
+   "started": "2026-12-15T23:02:52Z",
+   "updated": "2026-12-15T23:03:11Z"
+  },
+  {
+   "id": 49669425078,
+   "event": "push",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49669425078",
+   "started": "2026-12-15T23:01:38Z",
+   "updated": "2026-12-15T23:02:35Z"
+  },
+  {
+   "id": 49669208638,
+   "event": "push",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49669208638",
+   "started": "2026-12-15T23:00:29Z",
+   "updated": "2026-12-15T23:01:24Z"
+  },
+  {
+   "id": 49668954350,
+   "event": "push",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49668954350",
+   "started": "2026-12-15T22:59:01Z",
+   "updated": "2026-12-15T23:00:13Z"
+  },
+  {
+   "id": 49668760701,
+   "event": "push",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49668760701",
+   "started": "2026-12-15T22:57:52Z",
+   "updated": "2026-12-15T22:58:49Z"
+  },
+  {
+   "id": 49668532063,
+   "event": "push",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49668532063",
+   "started": "2026-12-15T22:56:32Z",
+   "updated": "2026-12-15T22:57:40Z"
+  },
+  {
+   "id": 49668435131,
+   "event": "issue_comment",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49668435131",
+   "started": "2026-12-15T22:55:59Z",
+   "updated": "2026-12-15T22:56:17Z"
+  },
+  {
+   "id": 49668388403,
+   "event": "issues",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49668388403",
+   "started": "2026-12-15T22:55:43Z",
+   "updated": "2026-12-15T22:55:56Z"
+  },
+  {
+   "id": 49668372689,
+   "event": "issue_comment",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49668372689",
+   "started": "2026-12-15T22:55:37Z",
+   "updated": "2026-12-15T22:55:52Z"
+  },
+  {
+   "id": 49668335214,
+   "event": "issues",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49668335214",
+   "started": "2026-12-15T22:55:25Z",
+   "updated": "2026-12-15T22:55:43Z"
+  },
+  {
+   "id": 49668330970,
+   "event": "issues",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49668330970",
+   "started": "2026-12-15T22:55:23Z",
+   "updated": "2026-12-15T22:55:36Z"
+  },
+  {
+   "id": 49668318717,
+   "event": "issue_comment",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49668318717",
+   "started": "2026-12-15T22:55:19Z",
+   "updated": "2026-12-15T22:55:34Z"
+  },
+  {
+   "id": 49668272133,
+   "event": "issues",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49668272133",
+   "started": "2026-12-15T22:55:04Z",
+   "updated": "2026-12-15T22:55:22Z"
+  },
+  {
+   "id": 49668267981,
+   "event": "issue_comment",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49668267981",
+   "started": "2026-12-15T22:55:03Z",
+   "updated": "2026-12-15T22:55:19Z"
+  },
+  {
+   "id": 49668223795,
+   "event": "issues",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49668223795",
+   "started": "2026-12-15T22:54:48Z",
+   "updated": "2026-12-15T22:55:01Z"
+  },
+  {
+   "id": 49668200518,
+   "event": "issue_comment",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49668200518",
+   "started": "2026-12-15T22:54:40Z",
+   "updated": "2026-12-15T22:54:54Z"
+  },
+  {
+   "id": 49668164651,
+   "event": "issues",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49668164651",
+   "started": "2026-12-15T22:54:27Z",
+   "updated": "2026-12-15T22:54:41Z"
+  },
+  {
+   "id": 49668154162,
+   "event": "issue_comment",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49668154162",
+   "started": "2026-12-15T22:54:23Z",
+   "updated": "2026-12-15T22:54:40Z"
+  },
+  {
+   "id": 49668122669,
+   "event": "issues",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49668122669",
+   "started": "2026-12-15T22:54:12Z",
+   "updated": "2026-12-15T22:54:38Z"
+  },
+  {
+   "id": 49668111923,
+   "event": "issue_comment",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49668111923",
+   "started": "2026-12-15T22:54:09Z",
+   "updated": "2026-12-15T22:54:24Z"
+  },
+  {
+   "id": 49668062448,
+   "event": "issues",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49668062448",
+   "started": "2026-12-15T22:53:52Z",
+   "updated": "2026-12-15T22:54:10Z"
+  },
+  {
+   "id": 49668051644,
+   "event": "issue_comment",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49668051644",
+   "started": "2026-12-15T22:53:48Z",
+   "updated": "2026-12-15T22:54:02Z"
+  },
+  {
+   "id": 49668004469,
+   "event": "issues",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49668004469",
+   "started": "2026-12-15T22:53:32Z",
+   "updated": "2026-12-15T22:53:56Z"
+  },
+  {
+   "id": 49667995659,
+   "event": "issue_comment",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49667995659",
+   "started": "2026-12-15T22:53:29Z",
+   "updated": "2026-12-15T22:53:44Z"
+  },
+  {
+   "id": 49667961144,
+   "event": "issues",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49667961144",
+   "started": "2026-12-15T22:53:17Z",
+   "updated": "2026-12-15T22:53:31Z"
+  },
+  {
+   "id": 49667950431,
+   "event": "issue_comment",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49667950431",
+   "started": "2026-12-15T22:53:14Z",
+   "updated": "2026-12-15T22:53:36Z"
+  },
+  {
+   "id": 49667915273,
+   "event": "issues",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49667915273",
+   "started": "2026-12-15T22:53:02Z",
+   "updated": "2026-12-15T22:53:13Z"
+  },
+  {
+   "id": 49667907242,
+   "event": "issue_comment",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49667907242",
+   "started": "2026-12-15T22:52:59Z",
+   "updated": "2026-12-15T22:53:14Z"
+  },
+  {
+   "id": 49667873251,
+   "event": "issues",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49667873251",
+   "started": "2026-12-15T22:52:48Z",
+   "updated": "2026-12-15T22:53:09Z"
+  },
+  {
+   "id": 49667858299,
+   "event": "issue_comment",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49667858299",
+   "started": "2026-12-15T22:52:42Z",
+   "updated": "2026-12-15T22:52:58Z"
+  },
+  {
+   "id": 49667814638,
+   "event": "issues",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49667814638",
+   "started": "2026-12-15T22:52:28Z",
+   "updated": "2026-12-15T22:52:43Z"
+  },
+  {
+   "id": 49667801087,
+   "event": "issue_comment",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49667801087",
+   "started": "2026-12-15T22:52:23Z",
+   "updated": "2026-12-15T22:52:49Z"
+  },
+  {
+   "id": 49667768456,
+   "event": "issues",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49667768456",
+   "started": "2026-12-15T22:52:12Z",
+   "updated": "2026-12-15T22:52:26Z"
+  },
+  {
+   "id": 49667756612,
+   "event": "issue_comment",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49667756612",
+   "started": "2026-12-15T22:52:08Z",
+   "updated": "2026-12-15T22:52:23Z"
+  },
+  {
+   "id": 49667724321,
+   "event": "issues",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49667724321",
+   "started": "2026-12-15T22:51:58Z",
+   "updated": "2026-12-15T22:52:10Z"
+  },
+  {
+   "id": 49667709466,
+   "event": "issue_comment",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49667709466",
+   "started": "2026-12-15T22:51:53Z",
+   "updated": "2026-12-15T22:52:07Z"
+  },
+  {
+   "id": 49667673241,
+   "event": "issues",
+   "conclusion": "success",
+   "url": "https://github.com/satanrayshe/squashpay-demo/actions/runs/49667673241",
+   "started": "2026-12-15T22:51:40Z",
+   "updated": "2026-12-15T22:51:54Z"
+  }
+ ],
+ "score": {
+  "cases": 16,
+  "verifierCorrect": 16,
+  "baselineCorrect": 7,
+  "traps": 11,
+  "trapsPaidByVerifier": 0,
+  "trapsPaidByBaseline": 9
+ }
+}

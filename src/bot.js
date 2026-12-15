@@ -84,7 +84,7 @@ export async function syncClaim(ctx, repo, issue, opts = {}) {
       if (registered) {
         notes.push(`Bounty ${b.id}: \`${short(claim.address)}\` is registered on-chain. The funder can no longer withdraw this bounty before its deadline.`);
       } else {
-        const link = ctx.dashboardUrl ? ` Do it from the [ledger](${ctx.dashboardUrl}#bounty-${b.id}) with your wallet, or run \`npx squashpay register ${b.id}\`.` : ` Run \`npx squashpay register ${b.id}\`.`;
+        const link = ctx.dashboardUrl ? ` Do it from the [ledger](${ctx.dashboardUrl}#bounty-${b.id}) with your wallet, or run \`npx github:satanrayshe/squashpay register ${b.id}\`.` : ` Run \`npx github:satanrayshe/squashpay register ${b.id}\`.`;
         notes.push(`Bounty ${b.id}: one step left for @${claim.login}. Register \`${short(claim.address)}\` with the escrow from that address, which proves you control it.${link}`);
       }
       records.push({ kind: registered ? 'claim-registered' : 'claim-unregistered', repo, issue, bounty: b.id, login: claim.login, address: claim.address });

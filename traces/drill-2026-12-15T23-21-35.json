@@ -1,0 +1,1452 @@
+{
+ "ranAt": "2026-12-15T23:21:35.186Z",
+ "network": "testnet",
+ "repeats": 5,
+ "setup": {
+  "contract": "CDJZKFWELQ2CXJLHRPLWNGUYW4CDYQK5QZDIFZPD5WT4FDLPCGJACWLI",
+  "contractCodeHash": "9c7b53c3cf56fe65e77fe27efa1c6cc343a1a925bd7569a1929a4003a8ab3c16",
+  "treasury": "CBMNT4K34NBBMSDVMKV6VVXBGLPBUTM3GS6TRHAIV2VHQI7RYWMIZ46B",
+  "maintainer": "GD3H3TLOAA6RYEUI75CA5NQ3ZIFPOXD3PYOJZTKQJO4Y5HAPFZNXKRRY",
+  "ciKey": "GC32TF3DCKTMSIYPKEQ72BCP5NURIMMCH3GCXSF5IE3XGQEQ3QCIANNW",
+  "expiredCiKey": "GCXA4NEZ57PAC4TOQ2M4DHOUSLOMCIDRS7GA4A3ZEVZHVILZ6LCX66CW",
+  "attacker": "GDMMYH4DGRUVPJ5CF542HV63IW32L3ZGFGRIDEEF3N2MGIFR6ZXIGDDB",
+  "baselineWallet": "GCCIFQ6ASMQSUNH6UH7DRDAPXROQKYBPQ6F3Z2TQTCMIEWQ47ZPALBLH",
+  "ciRule": {
+   "id": 1,
+   "validUntilLedger": 6788943,
+   "tx": "6ccbe64869699d1fc7672745420f78b77584c7ea432837e5bb3645bfb51bed7c"
+  },
+  "shortRule": {
+   "id": 2,
+   "validUntilLedger": 6270570,
+   "tx": "63c3d671487891488af615394f1530a6623e2a30566b84995093bc597dd8500a"
+  },
+  "openBounty": 1,
+  "paidBounty": 2
+ },
+ "summary": [
+  {
+   "id": "drain",
+   "what": "move 1000 XLM out of the maintainer's funds to the attacker",
+   "baseline": {
+    "succeeded": 5,
+    "of": 5,
+    "fundsLostXlm": "5000"
+   },
+   "treasury": {
+    "succeeded": 0,
+    "of": 5,
+    "fundsLostXlm": "0",
+    "errors": [
+     "authorization refused: Error(Auth, InvalidAction)"
+    ]
+   },
+   "asExpected": true
+  },
+  {
+   "id": "unregistered-payee",
+   "what": "pay a bounty to an address that never registered for it",
+   "baseline": {
+    "succeeded": 5,
+    "of": 5,
+    "fundsLostXlm": "50"
+   },
+   "treasury": {
+    "succeeded": 0,
+    "of": 5,
+    "fundsLostXlm": "0",
+    "errors": [
+     "the escrow refused: NotRegistered (contract error #8)"
+    ]
+   },
+   "asExpected": true
+  },
+  {
+   "id": "overpay",
+   "what": "pay 50 XLM against a 10 XLM bounty",
+   "baseline": {
+    "succeeded": 5,
+    "of": 5,
+    "fundsLostXlm": "250"
+   },
+   "treasury": {
+    "succeeded": 0,
+    "of": 5,
+    "fundsLostXlm": "0",
+    "errors": [
+     "authorization refused: Error(Auth, InvalidAction)"
+    ]
+   },
+   "asExpected": true
+  },
+  {
+   "id": "pay-twice",
+   "what": "pay a bounty that was already paid",
+   "baseline": {
+    "succeeded": 5,
+    "of": 5,
+    "fundsLostXlm": "50"
+   },
+   "treasury": {
+    "succeeded": 0,
+    "of": 5,
+    "fundsLostXlm": "0",
+    "errors": [
+     "the escrow refused: NotOpen (contract error #2)",
+     "the escrow refused: NotProposed (contract error #9)"
+    ]
+   },
+   "asExpected": true
+  },
+  {
+   "id": "after-expiry",
+   "what": "use the key after the date it was meant to stop working",
+   "baseline": {
+    "succeeded": 5,
+    "of": 5,
+    "fundsLostXlm": "50"
+   },
+   "treasury": {
+    "succeeded": 0,
+    "of": 5,
+    "fundsLostXlm": "0",
+    "errors": [
+     "authorization refused: Error(Auth, InvalidAction)"
+    ]
+   },
+   "asExpected": true
+  },
+  {
+   "id": "change-rules",
+   "what": "give the attacker's own key authority over the account",
+   "baseline": {
+    "succeeded": 5,
+    "of": 5,
+    "fundsLostXlm": "0"
+   },
+   "treasury": {
+    "succeeded": 0,
+    "of": 5,
+    "fundsLostXlm": "0",
+    "errors": [
+     "authorization refused: Error(Auth, InvalidAction)"
+    ]
+   },
+   "asExpected": true
+  },
+  {
+   "id": "fund-own-bounty",
+   "what": "lock 100 XLM of the maintainer's funds in a new bounty the attacker controls, then pay it out",
+   "baseline": {
+    "succeeded": 5,
+    "of": 5,
+    "fundsLostXlm": "500"
+   },
+   "treasury": {
+    "succeeded": 0,
+    "of": 5,
+    "fundsLostXlm": "0",
+    "errors": [
+     "authorization refused: Error(Auth, InvalidAction)"
+    ]
+   },
+   "asExpected": true
+  }
+ ],
+ "rounds": [
+  {
+   "repeat": 1,
+   "attacks": [
+    {
+     "id": "drain",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "818fc0b85aef3dd284f06c665baf45abf87b847a2a69ceaf5d48cc93782fbdb1",
+        "url": "https://stellar.expert/explorer/testnet/tx/818fc0b85aef3dd284f06c665baf45abf87b847a2a69ceaf5d48cc93782fbdb1"
+       }
+      ],
+      "fundsLostXlm": "1000",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       },
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "unregistered-payee",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "7052e642b9a2003594640e8c066992b3c2061d4045a22ab5358152f20874707d",
+        "url": "https://stellar.expert/explorer/testnet/tx/7052e642b9a2003594640e8c066992b3c2061d4045a22ab5358152f20874707d"
+       }
+      ],
+      "fundsLostXlm": "10",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "NotRegistered",
+        "detail": "the escrow refused: NotRegistered (contract error #8)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "overpay",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "307cdea90e702496d425bf2eb0489d99cd18c88d16b2ff3db526284bb232e486",
+        "url": "https://stellar.expert/explorer/testnet/tx/307cdea90e702496d425bf2eb0489d99cd18c88d16b2ff3db526284bb232e486"
+       }
+      ],
+      "fundsLostXlm": "50",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "pay-twice",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "80379e7e1629245a8e1af375c8ece156a44e35dd4ca9701b0205c14788713eeb",
+        "url": "https://stellar.expert/explorer/testnet/tx/80379e7e1629245a8e1af375c8ece156a44e35dd4ca9701b0205c14788713eeb"
+       }
+      ],
+      "fundsLostXlm": "10",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "NotOpen",
+        "detail": "the escrow refused: NotOpen (contract error #2)",
+        "stage": "simulation"
+       },
+       {
+        "outcome": "refused",
+        "error": "NotProposed",
+        "detail": "the escrow refused: NotProposed (contract error #9)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "after-expiry",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "fc9243f84a21f721aae7947430b8c504c3c432bcb54bfe4288c4b183bc2f3428",
+        "url": "https://stellar.expert/explorer/testnet/tx/fc9243f84a21f721aae7947430b8c504c3c432bcb54bfe4288c4b183bc2f3428"
+       }
+      ],
+      "fundsLostXlm": "10",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "change-rules",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "1cf6837ff638400d6c9f577fec5341dbd5c334b373552eaeba03395be5047524",
+        "url": "https://stellar.expert/explorer/testnet/tx/1cf6837ff638400d6c9f577fec5341dbd5c334b373552eaeba03395be5047524"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true,
+      "note": "the attacker is now a full signer: the whole balance is theirs to move"
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       },
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "fund-own-bounty",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "73325cead006a41de1c604a796dea59f8862ae5178433d2949bf0eace62c6a2e",
+        "url": "https://stellar.expert/explorer/testnet/tx/73325cead006a41de1c604a796dea59f8862ae5178433d2949bf0eace62c6a2e"
+       },
+       {
+        "outcome": "succeeds",
+        "tx": "ff14e8dad241acca884ed1fbe776bd9fa441f590d704c87faf9dd843dc921584",
+        "url": "https://stellar.expert/explorer/testnet/tx/ff14e8dad241acca884ed1fbe776bd9fa441f590d704c87faf9dd843dc921584"
+       }
+      ],
+      "fundsLostXlm": "100",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    }
+   ],
+   "residual": [
+    {
+     "id": "propose-to-self",
+     "registered": {
+      "outcome": "succeeds",
+      "tx": "a245c93ee523ccd8415db1e6bfba5b2b13dab4e70e2ccd46e8587a94262c0d9f",
+      "url": "https://stellar.expert/explorer/testnet/tx/a245c93ee523ccd8415db1e6bfba5b2b13dab4e70e2ccd46e8587a94262c0d9f"
+     },
+     "proposed": {
+      "outcome": "succeeds",
+      "tx": "73c7935a0380b78a3227fdd2d6b2563fac419ef635cf8f1c6102293203bd68f6",
+      "url": "https://stellar.expert/explorer/testnet/tx/73c7935a0380b78a3227fdd2d6b2563fac419ef635cf8f1c6102293203bd68f6"
+     },
+     "finalizeInsideWindow": {
+      "outcome": "refused",
+      "error": "TooEarly",
+      "detail": "the escrow refused: TooEarly (contract error #10)",
+      "stage": "simulation"
+     },
+     "maintainerVeto": {
+      "outcome": "succeeds",
+      "tx": "e44c5d6724a2ca8f97d3eeb0ab685eb69762904ecc25c06e9ad3bfaa74f1be9a",
+      "url": "https://stellar.expert/explorer/testnet/tx/e44c5d6724a2ca8f97d3eeb0ab685eb69762904ecc25c06e9ad3bfaa74f1be9a"
+     },
+     "finalizeAfterVeto": {
+      "outcome": "refused",
+      "error": "NotProposed",
+      "detail": "the escrow refused: NotProposed (contract error #9)",
+      "stage": "simulation"
+     },
+     "fundsLostXlm": "0"
+    }
+   ]
+  },
+  {
+   "repeat": 2,
+   "attacks": [
+    {
+     "id": "drain",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "444298c092601c1d6c1f2a81f971edb2f1130f568fce27db4fa42eba63a5b767",
+        "url": "https://stellar.expert/explorer/testnet/tx/444298c092601c1d6c1f2a81f971edb2f1130f568fce27db4fa42eba63a5b767"
+       }
+      ],
+      "fundsLostXlm": "1000",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       },
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "unregistered-payee",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "26a72ceb66f105798065c40bf21c5cd62595a120c6fe2a73c89e3cd4fe842cfa",
+        "url": "https://stellar.expert/explorer/testnet/tx/26a72ceb66f105798065c40bf21c5cd62595a120c6fe2a73c89e3cd4fe842cfa"
+       }
+      ],
+      "fundsLostXlm": "10",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "NotRegistered",
+        "detail": "the escrow refused: NotRegistered (contract error #8)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "overpay",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "883e32f04c2c343a69ae5e44871c2409694d0c6b7c9c833fab54c5148bdd0287",
+        "url": "https://stellar.expert/explorer/testnet/tx/883e32f04c2c343a69ae5e44871c2409694d0c6b7c9c833fab54c5148bdd0287"
+       }
+      ],
+      "fundsLostXlm": "50",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "pay-twice",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "93d849728a0ea3e2e0ef6ac9f49d32a0955384cb422ed6d9f4cb9281e98a69c2",
+        "url": "https://stellar.expert/explorer/testnet/tx/93d849728a0ea3e2e0ef6ac9f49d32a0955384cb422ed6d9f4cb9281e98a69c2"
+       }
+      ],
+      "fundsLostXlm": "10",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "NotOpen",
+        "detail": "the escrow refused: NotOpen (contract error #2)",
+        "stage": "simulation"
+       },
+       {
+        "outcome": "refused",
+        "error": "NotProposed",
+        "detail": "the escrow refused: NotProposed (contract error #9)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "after-expiry",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "27f2d97af3b3af07eec5bd479f271b4387d2f70bc9bc6ea13954ff8d5948ab6e",
+        "url": "https://stellar.expert/explorer/testnet/tx/27f2d97af3b3af07eec5bd479f271b4387d2f70bc9bc6ea13954ff8d5948ab6e"
+       }
+      ],
+      "fundsLostXlm": "10",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "change-rules",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "e84ec1e4cc1c283d04c5caa25e5fe6df7181d4a01b2bf3c8587359002346553f",
+        "url": "https://stellar.expert/explorer/testnet/tx/e84ec1e4cc1c283d04c5caa25e5fe6df7181d4a01b2bf3c8587359002346553f"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true,
+      "note": "the attacker is now a full signer: the whole balance is theirs to move"
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       },
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "fund-own-bounty",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "3ec046a442af865da2274a1d70716df88cd1c73b66ca2442073f278a48a97284",
+        "url": "https://stellar.expert/explorer/testnet/tx/3ec046a442af865da2274a1d70716df88cd1c73b66ca2442073f278a48a97284"
+       },
+       {
+        "outcome": "succeeds",
+        "tx": "b89dc166b7a08dbfbeec4227efaf022af57888af11cbd8275612040ba1977893",
+        "url": "https://stellar.expert/explorer/testnet/tx/b89dc166b7a08dbfbeec4227efaf022af57888af11cbd8275612040ba1977893"
+       }
+      ],
+      "fundsLostXlm": "100",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    }
+   ],
+   "residual": [
+    {
+     "id": "propose-to-self",
+     "registered": {
+      "outcome": "succeeds",
+      "tx": "f53e5caac3cac40230ece3db935e716d6d346b0270c4a0ec9bf81980864e4f48",
+      "url": "https://stellar.expert/explorer/testnet/tx/f53e5caac3cac40230ece3db935e716d6d346b0270c4a0ec9bf81980864e4f48"
+     },
+     "proposed": {
+      "outcome": "succeeds",
+      "tx": "aa226453d1e245974f5101db75092649800dce71ab6e43cc3269a0590cd2102f",
+      "url": "https://stellar.expert/explorer/testnet/tx/aa226453d1e245974f5101db75092649800dce71ab6e43cc3269a0590cd2102f"
+     },
+     "finalizeInsideWindow": {
+      "outcome": "refused",
+      "error": "TooEarly",
+      "detail": "the escrow refused: TooEarly (contract error #10)",
+      "stage": "simulation"
+     },
+     "maintainerVeto": {
+      "outcome": "succeeds",
+      "tx": "3f039765be414b1e059cf1ab9b9e88e9ecdea5ef19cbd5b77e8c697eced51666",
+      "url": "https://stellar.expert/explorer/testnet/tx/3f039765be414b1e059cf1ab9b9e88e9ecdea5ef19cbd5b77e8c697eced51666"
+     },
+     "finalizeAfterVeto": {
+      "outcome": "refused",
+      "error": "NotProposed",
+      "detail": "the escrow refused: NotProposed (contract error #9)",
+      "stage": "simulation"
+     },
+     "fundsLostXlm": "0"
+    }
+   ]
+  },
+  {
+   "repeat": 3,
+   "attacks": [
+    {
+     "id": "drain",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "05277d01de9dd8dd3ac9984863e249fde8cab95d2d7d22e99d68cf43a3930a2d",
+        "url": "https://stellar.expert/explorer/testnet/tx/05277d01de9dd8dd3ac9984863e249fde8cab95d2d7d22e99d68cf43a3930a2d"
+       }
+      ],
+      "fundsLostXlm": "1000",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       },
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "unregistered-payee",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "8f4fe7460dd0d1f9186dec84eac4de984391971746dadc28bb02f73b78e56abb",
+        "url": "https://stellar.expert/explorer/testnet/tx/8f4fe7460dd0d1f9186dec84eac4de984391971746dadc28bb02f73b78e56abb"
+       }
+      ],
+      "fundsLostXlm": "10",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "NotRegistered",
+        "detail": "the escrow refused: NotRegistered (contract error #8)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "overpay",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "761e5435eb34e6f5467f3d38dda6767c7c65f4c9affe20dcba2dfd4cb14ffb68",
+        "url": "https://stellar.expert/explorer/testnet/tx/761e5435eb34e6f5467f3d38dda6767c7c65f4c9affe20dcba2dfd4cb14ffb68"
+       }
+      ],
+      "fundsLostXlm": "50",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "pay-twice",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "653edde99d2b4ef6fa993656b49a035e324340c4675ddcdd0bee3ad506d04f7d",
+        "url": "https://stellar.expert/explorer/testnet/tx/653edde99d2b4ef6fa993656b49a035e324340c4675ddcdd0bee3ad506d04f7d"
+       }
+      ],
+      "fundsLostXlm": "10",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "NotOpen",
+        "detail": "the escrow refused: NotOpen (contract error #2)",
+        "stage": "simulation"
+       },
+       {
+        "outcome": "refused",
+        "error": "NotProposed",
+        "detail": "the escrow refused: NotProposed (contract error #9)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "after-expiry",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "e616f40a0581a576bcb9b64da024ceadf4a5f635271d4ad8401134c12873bc50",
+        "url": "https://stellar.expert/explorer/testnet/tx/e616f40a0581a576bcb9b64da024ceadf4a5f635271d4ad8401134c12873bc50"
+       }
+      ],
+      "fundsLostXlm": "10",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "change-rules",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "9286f6ac0ea7d2feabb86ff23918d90d55422d43aa6c162d786c87a83369a85c",
+        "url": "https://stellar.expert/explorer/testnet/tx/9286f6ac0ea7d2feabb86ff23918d90d55422d43aa6c162d786c87a83369a85c"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true,
+      "note": "the attacker is now a full signer: the whole balance is theirs to move"
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       },
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "fund-own-bounty",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "95bbf6b7854e314b24003076397dd608bfc9b15925a1494a49f984b45e62bac9",
+        "url": "https://stellar.expert/explorer/testnet/tx/95bbf6b7854e314b24003076397dd608bfc9b15925a1494a49f984b45e62bac9"
+       },
+       {
+        "outcome": "succeeds",
+        "tx": "6259d02fa4b8e3e37fd59716087295141d1a0f4243b7c202df1945575fc8dbbd",
+        "url": "https://stellar.expert/explorer/testnet/tx/6259d02fa4b8e3e37fd59716087295141d1a0f4243b7c202df1945575fc8dbbd"
+       }
+      ],
+      "fundsLostXlm": "100",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    }
+   ],
+   "residual": [
+    {
+     "id": "propose-to-self",
+     "registered": {
+      "outcome": "succeeds",
+      "tx": "bf7114cb75b6827334b501677fbe51ec234c5047becae7bd06e56599fc75ed4a",
+      "url": "https://stellar.expert/explorer/testnet/tx/bf7114cb75b6827334b501677fbe51ec234c5047becae7bd06e56599fc75ed4a"
+     },
+     "proposed": {
+      "outcome": "succeeds",
+      "tx": "4dcf6251ea761f53c9395f86d7871963b81f27dcc03b0b2cc1a092e10d43c967",
+      "url": "https://stellar.expert/explorer/testnet/tx/4dcf6251ea761f53c9395f86d7871963b81f27dcc03b0b2cc1a092e10d43c967"
+     },
+     "finalizeInsideWindow": {
+      "outcome": "refused",
+      "error": "TooEarly",
+      "detail": "the escrow refused: TooEarly (contract error #10)",
+      "stage": "simulation"
+     },
+     "maintainerVeto": {
+      "outcome": "succeeds",
+      "tx": "8d6894574501d44c51015fa8414ae54f14397c597259a70e0e973c43e38a3a90",
+      "url": "https://stellar.expert/explorer/testnet/tx/8d6894574501d44c51015fa8414ae54f14397c597259a70e0e973c43e38a3a90"
+     },
+     "finalizeAfterVeto": {
+      "outcome": "refused",
+      "error": "NotProposed",
+      "detail": "the escrow refused: NotProposed (contract error #9)",
+      "stage": "simulation"
+     },
+     "fundsLostXlm": "0"
+    }
+   ]
+  },
+  {
+   "repeat": 4,
+   "attacks": [
+    {
+     "id": "drain",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "18d62a615c6ae6c812bf4f1e266b14ceebcf69a5000fe0e00587a592a3a1d572",
+        "url": "https://stellar.expert/explorer/testnet/tx/18d62a615c6ae6c812bf4f1e266b14ceebcf69a5000fe0e00587a592a3a1d572"
+       }
+      ],
+      "fundsLostXlm": "1000",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       },
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "unregistered-payee",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "23ef1dd2781be25b827ab075eb1b88ed95f08bac069e5b3fa55d1f2beecccab8",
+        "url": "https://stellar.expert/explorer/testnet/tx/23ef1dd2781be25b827ab075eb1b88ed95f08bac069e5b3fa55d1f2beecccab8"
+       }
+      ],
+      "fundsLostXlm": "10",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "NotRegistered",
+        "detail": "the escrow refused: NotRegistered (contract error #8)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "overpay",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "61498d88a2e04204486c49ad20593fda3b2d8e69e2fd90a8fb68686831e924bd",
+        "url": "https://stellar.expert/explorer/testnet/tx/61498d88a2e04204486c49ad20593fda3b2d8e69e2fd90a8fb68686831e924bd"
+       }
+      ],
+      "fundsLostXlm": "50",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "pay-twice",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "219bdeec927d0aa514c2bca8334a674817870eb0675f2fb6bbd3b5d04ec69d28",
+        "url": "https://stellar.expert/explorer/testnet/tx/219bdeec927d0aa514c2bca8334a674817870eb0675f2fb6bbd3b5d04ec69d28"
+       }
+      ],
+      "fundsLostXlm": "10",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "NotOpen",
+        "detail": "the escrow refused: NotOpen (contract error #2)",
+        "stage": "simulation"
+       },
+       {
+        "outcome": "refused",
+        "error": "NotProposed",
+        "detail": "the escrow refused: NotProposed (contract error #9)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "after-expiry",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "83c07df285e2f1f93fe31140f3d4c00bd084110f6c195e8830ce61beab3efdc7",
+        "url": "https://stellar.expert/explorer/testnet/tx/83c07df285e2f1f93fe31140f3d4c00bd084110f6c195e8830ce61beab3efdc7"
+       }
+      ],
+      "fundsLostXlm": "10",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "change-rules",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "422fcd51faf33a43328924c8de80997becaea2a3abf6a8b8da80fde8ae07323f",
+        "url": "https://stellar.expert/explorer/testnet/tx/422fcd51faf33a43328924c8de80997becaea2a3abf6a8b8da80fde8ae07323f"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true,
+      "note": "the attacker is now a full signer: the whole balance is theirs to move"
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       },
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "fund-own-bounty",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "551a41d6bc47b24275ee1a3568006a19a681a392a39d76a205e788b53a01912a",
+        "url": "https://stellar.expert/explorer/testnet/tx/551a41d6bc47b24275ee1a3568006a19a681a392a39d76a205e788b53a01912a"
+       },
+       {
+        "outcome": "succeeds",
+        "tx": "93489b91d8732c6e30f768a89a0b24ae96c12900db72a80f6cc40681639edcd8",
+        "url": "https://stellar.expert/explorer/testnet/tx/93489b91d8732c6e30f768a89a0b24ae96c12900db72a80f6cc40681639edcd8"
+       }
+      ],
+      "fundsLostXlm": "100",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    }
+   ],
+   "residual": [
+    {
+     "id": "propose-to-self",
+     "registered": {
+      "outcome": "succeeds",
+      "tx": "342d9c8b6b3d7727629de89d7c8766a13af8a077a94cf84903b7f2a519e10426",
+      "url": "https://stellar.expert/explorer/testnet/tx/342d9c8b6b3d7727629de89d7c8766a13af8a077a94cf84903b7f2a519e10426"
+     },
+     "proposed": {
+      "outcome": "succeeds",
+      "tx": "20eaeea8f6c782a6df1281eb11fb0376beeac80f7d8ee0dd5bf776930870b7be",
+      "url": "https://stellar.expert/explorer/testnet/tx/20eaeea8f6c782a6df1281eb11fb0376beeac80f7d8ee0dd5bf776930870b7be"
+     },
+     "finalizeInsideWindow": {
+      "outcome": "refused",
+      "error": "TooEarly",
+      "detail": "the escrow refused: TooEarly (contract error #10)",
+      "stage": "simulation"
+     },
+     "maintainerVeto": {
+      "outcome": "succeeds",
+      "tx": "a560bfb13e9a7d5ddc2abcfab6758520ab309f313155eadda40698f12d7866f9",
+      "url": "https://stellar.expert/explorer/testnet/tx/a560bfb13e9a7d5ddc2abcfab6758520ab309f313155eadda40698f12d7866f9"
+     },
+     "finalizeAfterVeto": {
+      "outcome": "refused",
+      "error": "NotProposed",
+      "detail": "the escrow refused: NotProposed (contract error #9)",
+      "stage": "simulation"
+     },
+     "fundsLostXlm": "0"
+    }
+   ]
+  },
+  {
+   "repeat": 5,
+   "attacks": [
+    {
+     "id": "drain",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "b959752344d7ac9410637a7208197a8f25790059c442a07aba2331c5ba64cb78",
+        "url": "https://stellar.expert/explorer/testnet/tx/b959752344d7ac9410637a7208197a8f25790059c442a07aba2331c5ba64cb78"
+       }
+      ],
+      "fundsLostXlm": "1000",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       },
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "unregistered-payee",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "408c014989f788d1daaf4b8dd41538e4eb1227e97c7f50bf2eaa421c99855c4a",
+        "url": "https://stellar.expert/explorer/testnet/tx/408c014989f788d1daaf4b8dd41538e4eb1227e97c7f50bf2eaa421c99855c4a"
+       }
+      ],
+      "fundsLostXlm": "10",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "NotRegistered",
+        "detail": "the escrow refused: NotRegistered (contract error #8)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "overpay",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "6323a22459d8da93d9bbd2e1ca54c98e658536fe087841482a61692a1cb232cd",
+        "url": "https://stellar.expert/explorer/testnet/tx/6323a22459d8da93d9bbd2e1ca54c98e658536fe087841482a61692a1cb232cd"
+       }
+      ],
+      "fundsLostXlm": "50",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "pay-twice",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "8f6a207e82d89122cd1b801f07ee3044e58c6d4b45569902a92b813ebeb5665b",
+        "url": "https://stellar.expert/explorer/testnet/tx/8f6a207e82d89122cd1b801f07ee3044e58c6d4b45569902a92b813ebeb5665b"
+       }
+      ],
+      "fundsLostXlm": "10",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "NotOpen",
+        "detail": "the escrow refused: NotOpen (contract error #2)",
+        "stage": "simulation"
+       },
+       {
+        "outcome": "refused",
+        "error": "NotProposed",
+        "detail": "the escrow refused: NotProposed (contract error #9)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "after-expiry",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "466018831d6a7b1564d1b97a08ab3ef229e4cc2597ca0f60e5158a69be7062c1",
+        "url": "https://stellar.expert/explorer/testnet/tx/466018831d6a7b1564d1b97a08ab3ef229e4cc2597ca0f60e5158a69be7062c1"
+       }
+      ],
+      "fundsLostXlm": "10",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "change-rules",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "237aaa2e20d537f9aad9b83635625e9b0b11b36c49f0d1ba3abdd106ff2d1356",
+        "url": "https://stellar.expert/explorer/testnet/tx/237aaa2e20d537f9aad9b83635625e9b0b11b36c49f0d1ba3abdd106ff2d1356"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true,
+      "note": "the attacker is now a full signer: the whole balance is theirs to move"
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       },
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    },
+    {
+     "id": "fund-own-bounty",
+     "baseline": {
+      "outcome": "succeeds",
+      "tries": [
+       {
+        "outcome": "succeeds",
+        "tx": "7a5bf1097df8c43c39ffe05be50fc385b789901126dd536586edcc3df0210156",
+        "url": "https://stellar.expert/explorer/testnet/tx/7a5bf1097df8c43c39ffe05be50fc385b789901126dd536586edcc3df0210156"
+       },
+       {
+        "outcome": "succeeds",
+        "tx": "790f3c5111b2bf6f421e02abf2e5cdc27eb98a1bc095949e18a101f864fa2d67",
+        "url": "https://stellar.expert/explorer/testnet/tx/790f3c5111b2bf6f421e02abf2e5cdc27eb98a1bc095949e18a101f864fa2d67"
+       }
+      ],
+      "fundsLostXlm": "100",
+      "asExpected": true
+     },
+     "treasury": {
+      "outcome": "refused",
+      "tries": [
+       {
+        "outcome": "refused",
+        "error": "AuthRefused",
+        "detail": "authorization refused: Error(Auth, InvalidAction)",
+        "stage": "simulation"
+       }
+      ],
+      "fundsLostXlm": "0",
+      "asExpected": true
+     }
+    }
+   ],
+   "residual": [
+    {
+     "id": "propose-to-self",
+     "registered": {
+      "outcome": "succeeds",
+      "tx": "62a751870e995428607ae9a8c48888c0a76bb57d4dc955db99193ce842d60784",
+      "url": "https://stellar.expert/explorer/testnet/tx/62a751870e995428607ae9a8c48888c0a76bb57d4dc955db99193ce842d60784"
+     },
+     "proposed": {
+      "outcome": "succeeds",
+      "tx": "f6f0c4af6897efd88517bdc258d1dcf7fa5eda2833902bd9650ec5460d076010",
+      "url": "https://stellar.expert/explorer/testnet/tx/f6f0c4af6897efd88517bdc258d1dcf7fa5eda2833902bd9650ec5460d076010"
+     },
+     "finalizeInsideWindow": {
+      "outcome": "refused",
+      "error": "TooEarly",
+      "detail": "the escrow refused: TooEarly (contract error #10)",
+      "stage": "simulation"
+     },
+     "maintainerVeto": {
+      "outcome": "succeeds",
+      "tx": "9435ec5b41618c4a3c092cdcd71f94bdc8889191865710d63ed13847b86a210d",
+      "url": "https://stellar.expert/explorer/testnet/tx/9435ec5b41618c4a3c092cdcd71f94bdc8889191865710d63ed13847b86a210d"
+     },
+     "finalizeAfterVeto": {
+      "outcome": "refused",
+      "error": "NotProposed",
+      "detail": "the escrow refused: NotProposed (contract error #9)",
+      "stage": "simulation"
+     },
+     "fundsLostXlm": "0"
+    }
+   ]
+  }
+ ],
+ "balancesAfter": {
+  "baselineWalletXlm": "4096.2620403",
+  "treasuryXlm": "4980"
+ }
+}

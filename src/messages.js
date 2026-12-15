@@ -106,7 +106,7 @@ export function withdrawn(p, env) {
     '',
     ...failed.map((c) => `- \`${c.id}\` ${c.detail}. ${ADVICE[c.id] ?? ''}`),
     '',
-    p.tx ? `The proposal was vetoed before its window ended (${txLink(env, p.tx)}). The bounty is open again for #${p.issue}.` : `The funder can veto it until ${when(p.bounty.payableAt)}: \`npx squashpay veto ${p.bounty.id}\`.`,
+    p.tx ? `The proposal was vetoed before its window ended (${txLink(env, p.tx)}). The bounty is open again for #${p.issue}.` : `The funder can veto it until ${when(p.bounty.payableAt)}: \`npx github:satanrayshe/squashpay veto ${p.bounty.id}\`.`,
     '',
     footer(env),
     marker('withdrawn', p.bounty.id, p.bounty.pr),

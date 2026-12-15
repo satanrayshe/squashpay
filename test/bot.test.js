@@ -412,3 +412,16 @@ test('a bounty that names the treasury as releaser but was funded by someone els
   assert.deepEqual(await sweep(w.ctx, REPO), []);
   assert.equal(await status(w, id), OPEN);
 });
+
+test('without any scheduled run, the next event in the repository finalizes a release that is due', async () => {
+  const w = world();
+  const id = await w.ready(7, { window: HOUR });
+  w.hub.pull(42, { author: 'alice', body: 'Closes #7' });
+  const [rec] = await onMerge(w.ctx, REPO, w.merged(42));
+  assert.equal(rec.kind, 'proposed');
+  w.hub.tick(2 * HOUR);
+  w.hub.issue(8, {});
+  const recs = await handleEvent(w.ctx, 'issue_comment', { action: 'created', repository: { full_name: REPO }, issue: { number: 8 }, comment: { body: 'thanks!', user: { login: 'bob', type: 'User' } } });
+  assert.deepEqual(recs.map((r) => r.kind), ['paid']);
+  assert.equal(await status(w, id), RELEASED);
+});

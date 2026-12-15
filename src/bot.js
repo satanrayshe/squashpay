@@ -21,7 +21,16 @@ const short = (a) => `${a.slice(0, 6)}...${a.slice(-6)}`;
  * @param {any} payload
  */
 export async function handleEvent(ctx, eventName, payload) {
-  const repo = payload?.repository?.full_name;
+  const repo = payload?.repository?.full_name ?? process.env.GITHUB_REPOSITORY;
+  if (eventName === 'schedule' || eventName === 'workflow_dispatch') return sweep(ctx, repo);
+  const records = await route(ctx, eventName, payload, repo);
+  // Scheduled workflows can run late or not at all, so every other event also settles what is due:
+  // releases whose veto window has passed and bounties past their deadline.
+  if (repo && ctx.signer && !ctx.dryRun) records.push(...(await sweep(ctx, repo, { dueOnly: true })));
+  return records;
+}
+
+async function route(ctx, eventName, payload, repo) {
   if (eventName === 'issue_comment' && payload.action === 'created') {
     if (payload.issue.pull_request || payload.comment.user?.type === 'Bot') return [];
     const body = payload.comment.body ?? '';
@@ -34,7 +43,6 @@ export async function handleEvent(ctx, eventName, payload) {
     return payload.pull_request.merged ? onMerge(ctx, repo, payload.pull_request) : [];
   }
   if (eventName === 'push') return onPush(ctx, repo, payload);
-  if (eventName === 'schedule' || eventName === 'workflow_dispatch') return sweep(ctx, repo ?? process.env.GITHUB_REPOSITORY);
   return [];
 }
 
@@ -169,8 +177,9 @@ async function settleAndReport(ctx, repo, pr, bounty, existingComments) {
  * Go through every bounty this bot's releaser controls in `repo`: finalize
  * releases whose veto window has passed, refund the expired, and settle merges
  * that an event missed or that were refused for something since fixed.
+ * `dueOnly` does the first two and skips the search for missed merges.
  */
-export async function sweep(ctx, repo) {
+export async function sweep(ctx, repo, opts = {}) {
   const now = await clock(ctx);
   const releaser = releaserAddress(ctx);
   const mine = (await ctx.chain.all()).filter((b) => (b.status === STATUS.OPEN || b.status === STATUS.PROPOSED) && b.repo.toLowerCase() === repo.toLowerCase() && isOurs(ctx, b));
@@ -199,7 +208,7 @@ export async function sweep(ctx, repo) {
           records.push({ kind: canVeto ? 'withdrawn' : 'veto-advised', ...record, tx: tx?.hash });
         }
       } else if (now < bounty.payableAt) {
-        records.push({ kind: 'veto-window', ...record, payableAt: bounty.payableAt });
+        if (!opts.dueOnly) records.push({ kind: 'veto-window', ...record, payableAt: bounty.payableAt });
       } else if (ctx.dryRun) {
         records.push({ kind: 'would-finalize', ...record });
       } else {
@@ -222,6 +231,7 @@ export async function sweep(ctx, repo) {
       records.push({ kind: 'refunded', ...base, tx: tx.hash, feeStroops: tx.feeStroops });
       continue;
     }
+    if (opts.dueOnly) continue;
     const thread = await ctx.gh.issueThread(repo, bounty.issue);
     if (thread.state !== 'closed' || thread.mergedReferrers.length === 0) {
       records.push({ kind: 'waiting', ...base });

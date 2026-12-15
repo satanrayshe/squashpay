@@ -18,7 +18,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test
-      - uses: stellar/stellar-cli@v30.1.0
+      - uses: stellar/stellar-cli@v30.0.1
       - run: stellar contract build --package bounty-escrow
       - run: |
           ls -l target/wasm32v1-none/release/bounty_escrow.wasm

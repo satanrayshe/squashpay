@@ -44,7 +44,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: actions/setup-node@v4
+    - uses: actions/setup-node@v7
       with:
         node-version: 22
     - name: Install
@@ -65,7 +65,7 @@ runs:
       run: node "${{ github.action_path }}/bin/squashpay.js" run-event
     - name: Upload trace
       if: ${{ always() && inputs.trace == 'true' }}
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: squashpay-trace-${{ github.run_id }}-${{ github.run_attempt }}
         path: ${{ runner.temp }}/squashpay-trace.json

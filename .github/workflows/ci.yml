@@ -13,7 +13,7 @@ jobs:
     name: Contract (fmt, clippy, test, wasm)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: rustup show
       - uses: Swatinem/rust-cache@v2
       - run: cargo clippy --all-targets -- -D warnings
@@ -23,7 +23,7 @@ jobs:
       - run: |
           ls -l target/wasm32v1-none/release/bounty_escrow.wasm
           sha256sum target/wasm32v1-none/release/bounty_escrow.wasm
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: bounty_escrow.wasm
           path: target/wasm32v1-none/release/bounty_escrow.wasm
@@ -31,7 +31,7 @@ jobs:
         if: always()
         run: cargo fmt --all -- --check || (cargo fmt --all && git diff > /tmp/fmt.diff && cat /tmp/fmt.diff && exit 1)
       - if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: fmt-diff
           path: /tmp/fmt.diff
@@ -41,8 +41,8 @@ jobs:
     name: Bot and verifier (strict type check, node --test)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -55,8 +55,8 @@ jobs:
     name: Quickstart from a clean clone (timed, live testnet)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: npm ci && npm run demo
@@ -70,7 +70,7 @@ jobs:
           echo "npm ci: $((installed - start)) s, npm run demo: $((end - installed)) s, total $((end - start)) s" >> "$GITHUB_STEP_SUMMARY"
           echo "quickstart total $((end - start)) s"
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: demo-run
           path: .demo/demo-run.json

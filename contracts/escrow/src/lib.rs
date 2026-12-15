@@ -1,17 +1,18 @@
 //! Bounty escrow for GitHub issues.
 //!
-//! A funder locks a fixed amount of any Stellar token for one issue. The money
-//! can then leave the contract in exactly three ways:
+//! A funder locks a fixed amount of a token for one issue. The money can leave
+//! the contract in three ways only:
 //!
-//! 1. `release`: to the contributor who was assigned on-chain, signed by the
-//!    bounty's releaser (the key a CI job holds). The releaser cannot choose
-//!    the destination or the amount.
-//! 2. `refund`: back to the funder once the deadline has passed. Anyone may
-//!    call it.
-//! 3. `cancel`: back to the funder, only while nobody is assigned.
+//! 1. `propose` then `finalize`: the releaser proposes a payee, a veto window
+//!    passes, and anyone finalizes. The payee must have registered with their
+//!    own signature, the amount is the locked amount, and the funder can
+//!    `veto` until the window ends.
+//! 2. `refund`: back to the funder after the deadline. Anyone may call it.
+//! 3. `cancel`: back to the funder, only while no contributor has registered.
 //!
-//! Roles are per bounty, so one deployed contract serves any number of
-//! repositories and funders.
+//! The releaser is meant to be a key a CI job can use. It never names an
+//! amount, it cannot pay an address that did not register itself, and what it
+//! proposes can be stopped.
 #![no_std]
 
 use soroban_sdk::{
@@ -21,6 +22,8 @@ use soroban_sdk::{
 
 /// Longest lock a bounty may have, so funds can never be stranded for good.
 pub const MAX_LOCK_SECONDS: u64 = 366 * 24 * 60 * 60;
+/// Longest veto window a bounty may ask for.
+pub const MAX_VETO_SECONDS: u64 = 7 * 24 * 60 * 60;
 /// Largest page `list` returns.
 pub const MAX_PAGE: u32 = 50;
 /// Longest accepted `owner/name` repository string.
@@ -32,7 +35,7 @@ pub const MAX_REPO_LEN: u32 = 140;
 pub enum Error {
     /// No bounty has this id.
     NotFound = 1,
-    /// The bounty was already released, refunded or cancelled.
+    /// The bounty is not open (a release is pending, or it is settled).
     NotOpen = 2,
     /// Amount must be greater than zero.
     BadAmount = 3,
@@ -42,14 +45,18 @@ pub enum Error {
     Expired = 5,
     /// The deadline has not passed yet.
     NotExpired = 6,
-    /// A contributor is already assigned.
-    Assigned = 7,
-    /// Nobody is assigned, so there is nobody to pay.
-    NotAssigned = 8,
-    /// The caller does not hold the role this action needs.
-    NotAllowed = 9,
+    /// A contributor has registered, so the funder can no longer cancel.
+    Claimed = 7,
+    /// The payee has not registered for this bounty with their own signature.
+    NotRegistered = 8,
+    /// No release is pending.
+    NotProposed = 9,
+    /// The veto window is still running.
+    TooEarly = 10,
     /// Repository string is empty or too long.
-    BadRepo = 10,
+    BadRepo = 11,
+    /// Veto window longer than `MAX_VETO_SECONDS`.
+    BadWindow = 12,
 }
 
 #[contracttype]
@@ -57,35 +64,41 @@ pub enum Error {
 #[repr(u32)]
 pub enum Status {
     Open = 0,
-    Released = 1,
-    Refunded = 2,
-    Cancelled = 3,
+    /// A release is pending: it can be vetoed, or finalized once `payable_at` passes.
+    Proposed = 1,
+    Released = 2,
+    Refunded = 3,
+    Cancelled = 4,
 }
 
 #[contracttype]
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct Bounty {
     pub id: u32,
-    /// Paid the money in; gets it back on refund or cancel.
+    /// Paid the money in; gets it back on refund or cancel; may veto.
     pub funder: Address,
-    /// May call `release`. Usually a key held by a CI job.
+    /// May call `propose`. Usually an account a CI key can sign for.
     pub releaser: Address,
     pub token: Address,
     pub amount: i128,
     /// `owner/name` of the GitHub repository.
     pub repo: String,
     pub issue: u32,
-    /// Ledger timestamp (seconds) after which the bounty can only be refunded.
+    /// Ledger timestamp (seconds) after which an open bounty can only be refunded.
     pub deadline: u64,
     pub created: u64,
     pub status: Status,
-    /// When true the releaser may also assign; when false only the funder may.
-    pub auto_assign: bool,
-    /// The only address `release` can pay.
-    pub assignee: Option<Address>,
-    /// Pull request recorded at release (0 until then).
+    /// Seconds between `propose` and the earliest `finalize`.
+    pub veto_window: u64,
+    /// How many contributors have registered.
+    pub claims: u32,
+    /// Payee of the pending or completed release.
+    pub payee: Option<Address>,
+    /// Pull request recorded by `propose` (0 until then).
     pub pr: u32,
-    /// Ledger timestamp of release, refund or cancel (0 while open).
+    /// Earliest ledger timestamp for `finalize` (0 unless a release is pending or done).
+    pub payable_at: u64,
+    /// Ledger timestamp of release, refund or cancel (0 before that).
     pub settled: u64,
 }
 
@@ -95,6 +108,7 @@ pub enum DataKey {
     Count,
     Bounty(u32),
     Issue(String, u32),
+    Claim(u32, Address),
 }
 
 #[contractevent(topics = ["bounty", "created"])]
@@ -108,17 +122,27 @@ pub struct Created {
     pub issue: u32,
 }
 
-#[contractevent(topics = ["bounty", "assigned"])]
-pub struct AssignedEvent {
+#[contractevent(topics = ["bounty", "registered"])]
+pub struct Registered {
     #[topic]
     pub id: u32,
-    pub assignee: Address,
+    pub contributor: Address,
 }
 
-#[contractevent(topics = ["bounty", "unassigned"])]
-pub struct Unassigned {
+#[contractevent(topics = ["bounty", "proposed"])]
+pub struct Proposed {
     #[topic]
     pub id: u32,
+    pub payee: Address,
+    pub pr: u32,
+    pub payable_at: u64,
+}
+
+#[contractevent(topics = ["bounty", "vetoed"])]
+pub struct Vetoed {
+    #[topic]
+    pub id: u32,
+    pub payee: Address,
 }
 
 #[contractevent(topics = ["bounty", "released"])]
@@ -146,13 +170,6 @@ pub struct Cancelled {
     pub amount: i128,
 }
 
-#[contractevent(topics = ["bounty", "releaser"])]
-pub struct ReleaserChanged {
-    #[topic]
-    pub id: u32,
-    pub releaser: Address,
-}
-
 #[contract]
 pub struct BountyEscrow;
 
@@ -170,7 +187,7 @@ impl BountyEscrow {
         repo: String,
         issue: u32,
         deadline: u64,
-        auto_assign: bool,
+        veto_window: u64,
     ) -> Result<u32, Error> {
         funder.require_auth();
         if amount <= 0 {
@@ -182,6 +199,9 @@ impl BountyEscrow {
         }
         if repo.is_empty() || repo.len() > MAX_REPO_LEN {
             return Err(Error::BadRepo);
+        }
+        if veto_window > MAX_VETO_SECONDS {
+            return Err(Error::BadWindow);
         }
 
         token::Client::new(&env, &token).transfer(&funder, env.current_contract_address(), &amount);
@@ -198,161 +218,125 @@ impl BountyEscrow {
             deadline,
             created: now,
             status: Status::Open,
-            auto_assign,
-            assignee: None,
+            veto_window,
+            claims: 0,
+            payee: None,
             pr: 0,
+            payable_at: 0,
             settled: 0,
         };
         save(&env, &bounty);
         env.storage().instance().set(&DataKey::Count, &id);
-        keep_instance_alive(&env);
+        let max = env.storage().max_ttl();
+        env.storage().instance().extend_ttl(max - 1, max);
 
         let key = DataKey::Issue(repo.clone(), issue);
-        let mut ids: Vec<u32> = env
-            .storage()
-            .persistent()
-            .get(&key)
-            .unwrap_or(Vec::new(&env));
+        let mut ids: Vec<u32> = env.storage().persistent().get(&key).unwrap_or(Vec::new(&env));
         ids.push_back(id);
         env.storage().persistent().set(&key, &ids);
         keep_alive(&env, &key);
 
-        Created {
-            id,
-            funder,
-            token,
-            amount,
-            repo,
-            issue,
-        }
-        .publish(&env);
+        Created { id, funder, token, amount, repo, issue }.publish(&env);
         Ok(id)
     }
 
-    /// Bind the bounty to the one address `release` may pay.
+    /// A contributor puts their own address forward as a possible payee.
     ///
-    /// `by` must be the funder, or the releaser when the bounty was created
-    /// with `auto_assign`. Once set, the funder can no longer cancel, and the
-    /// assignment can only be cleared by the assignee (`unassign`) or by the
-    /// deadline passing.
-    pub fn assign(env: Env, id: u32, by: Address, contributor: Address) -> Result<(), Error> {
-        by.require_auth();
+    /// Only the address itself can do this, so a release can never be pointed
+    /// at an address whose owner did not ask for it. Once anyone has
+    /// registered, the funder can no longer cancel before the deadline.
+    pub fn register(env: Env, id: u32, contributor: Address) -> Result<(), Error> {
+        contributor.require_auth();
         let mut b = load_open(&env, id)?;
-        if !(by == b.funder || (b.auto_assign && by == b.releaser)) {
-            return Err(Error::NotAllowed);
-        }
         if env.ledger().timestamp() > b.deadline {
             return Err(Error::Expired);
         }
-        if b.assignee.is_some() {
-            return Err(Error::Assigned);
+        let key = DataKey::Claim(id, contributor.clone());
+        if !env.storage().persistent().has(&key) {
+            env.storage().persistent().set(&key, &true);
+            b.claims += 1;
+            save(&env, &b);
         }
-        b.assignee = Some(contributor.clone());
-        save(&env, &b);
-        AssignedEvent {
-            id,
-            assignee: contributor,
-        }
-        .publish(&env);
+        keep_alive(&env, &key);
+        Registered { id, contributor }.publish(&env);
         Ok(())
     }
 
-    /// The assignee gives the bounty up (wrong address, or dropping the work).
-    pub fn unassign(env: Env, id: u32) -> Result<(), Error> {
-        let mut b = load_open(&env, id)?;
-        let assignee = b.assignee.clone().ok_or(Error::NotAssigned)?;
-        assignee.require_auth();
-        b.assignee = None;
-        save(&env, &b);
-        Unassigned { id }.publish(&env);
-        Ok(())
-    }
-
-    /// Pay the full amount to the assignee and record the pull request.
-    ///
-    /// Signed by the releaser. It takes no destination and no amount, so a
-    /// leaked releaser key can do nothing except pay the assigned contributor
-    /// what was already promised.
-    pub fn release(env: Env, id: u32, pr: u32) -> Result<(), Error> {
+    /// The releaser names the registered contributor who earned the bounty.
+    /// Nothing moves yet: the veto window starts.
+    pub fn propose(env: Env, id: u32, payee: Address, pr: u32) -> Result<(), Error> {
         let mut b = load_open(&env, id)?;
         b.releaser.require_auth();
-        if env.ledger().timestamp() > b.deadline {
+        let now = env.ledger().timestamp();
+        if now > b.deadline {
             return Err(Error::Expired);
         }
-        let to = b.assignee.clone().ok_or(Error::NotAssigned)?;
-        token::Client::new(&env, &b.token).transfer(
-            &env.current_contract_address(),
-            &to,
-            &b.amount,
-        );
-        b.status = Status::Released;
-        b.pr = pr;
-        b.settled = env.ledger().timestamp();
-        save(&env, &b);
-        Released {
-            id,
-            to,
-            amount: b.amount,
-            pr,
+        if !Self::is_registered(env.clone(), id, payee.clone()) {
+            return Err(Error::NotRegistered);
         }
-        .publish(&env);
+        b.status = Status::Proposed;
+        b.payee = Some(payee.clone());
+        b.pr = pr;
+        b.payable_at = now + b.veto_window;
+        save(&env, &b);
+        Proposed { id, payee, pr, payable_at: b.payable_at }.publish(&env);
         Ok(())
     }
 
-    /// Return the money to the funder after the deadline. Anyone may call it.
+    /// The funder stops a pending release. The bounty is open again.
+    pub fn veto(env: Env, id: u32) -> Result<(), Error> {
+        let mut b = load(&env, id)?;
+        if b.status != Status::Proposed {
+            return Err(Error::NotProposed);
+        }
+        b.funder.require_auth();
+        let payee = b.payee.take().ok_or(Error::NotProposed)?;
+        b.status = Status::Open;
+        b.pr = 0;
+        b.payable_at = 0;
+        save(&env, &b);
+        Vetoed { id, payee }.publish(&env);
+        Ok(())
+    }
+
+    /// Pay a pending release once its veto window has passed. Anyone may call it.
+    pub fn finalize(env: Env, id: u32) -> Result<(), Error> {
+        let mut b = load(&env, id)?;
+        if b.status != Status::Proposed {
+            return Err(Error::NotProposed);
+        }
+        if env.ledger().timestamp() < b.payable_at {
+            return Err(Error::TooEarly);
+        }
+        let to = b.payee.clone().ok_or(Error::NotProposed)?;
+        token::Client::new(&env, &b.token).transfer(&env.current_contract_address(), &to, &b.amount);
+        b.status = Status::Released;
+        b.settled = env.ledger().timestamp();
+        save(&env, &b);
+        Released { id, to, amount: b.amount, pr: b.pr }.publish(&env);
+        Ok(())
+    }
+
+    /// Return an open bounty to the funder after the deadline. Anyone may call it.
     pub fn refund(env: Env, id: u32) -> Result<(), Error> {
         let mut b = load_open(&env, id)?;
         if env.ledger().timestamp() <= b.deadline {
             return Err(Error::NotExpired);
         }
-        token::Client::new(&env, &b.token).transfer(
-            &env.current_contract_address(),
-            &b.funder,
-            &b.amount,
-        );
-        b.status = Status::Refunded;
-        b.settled = env.ledger().timestamp();
-        save(&env, &b);
-        Refunded {
-            id,
-            to: b.funder,
-            amount: b.amount,
-        }
-        .publish(&env);
+        pay_back(&env, &mut b, Status::Refunded);
+        Refunded { id, to: b.funder, amount: b.amount }.publish(&env);
         Ok(())
     }
 
-    /// The funder withdraws a bounty nobody is assigned to.
+    /// The funder withdraws a bounty that no contributor has registered for.
     pub fn cancel(env: Env, id: u32) -> Result<(), Error> {
         let mut b = load_open(&env, id)?;
         b.funder.require_auth();
-        if b.assignee.is_some() {
-            return Err(Error::Assigned);
+        if b.claims > 0 {
+            return Err(Error::Claimed);
         }
-        token::Client::new(&env, &b.token).transfer(
-            &env.current_contract_address(),
-            &b.funder,
-            &b.amount,
-        );
-        b.status = Status::Cancelled;
-        b.settled = env.ledger().timestamp();
-        save(&env, &b);
-        Cancelled {
-            id,
-            to: b.funder,
-            amount: b.amount,
-        }
-        .publish(&env);
-        Ok(())
-    }
-
-    /// The funder replaces the releaser key (for example after a CI secret leak).
-    pub fn set_releaser(env: Env, id: u32, releaser: Address) -> Result<(), Error> {
-        let mut b = load_open(&env, id)?;
-        b.funder.require_auth();
-        b.releaser = releaser.clone();
-        save(&env, &b);
-        ReleaserChanged { id, releaser }.publish(&env);
+        pay_back(&env, &mut b, Status::Cancelled);
+        Cancelled { id, to: b.funder, amount: b.amount }.publish(&env);
         Ok(())
     }
 
@@ -388,13 +372,15 @@ impl BountyEscrow {
             .get(&DataKey::Issue(repo, issue))
             .unwrap_or(Vec::new(&env))
     }
+
+    /// Whether `contributor` has registered for bounty `id`.
+    pub fn is_registered(env: Env, id: u32, contributor: Address) -> bool {
+        env.storage().persistent().has(&DataKey::Claim(id, contributor))
+    }
 }
 
 fn load(env: &Env, id: u32) -> Result<Bounty, Error> {
-    env.storage()
-        .persistent()
-        .get(&DataKey::Bounty(id))
-        .ok_or(Error::NotFound)
+    env.storage().persistent().get(&DataKey::Bounty(id)).ok_or(Error::NotFound)
 }
 
 fn load_open(env: &Env, id: u32) -> Result<Bounty, Error> {
@@ -411,15 +397,17 @@ fn save(env: &Env, b: &Bounty) {
     keep_alive(env, &key);
 }
 
+fn pay_back(env: &Env, b: &mut Bounty, status: Status) {
+    token::Client::new(env, &b.token).transfer(&env.current_contract_address(), &b.funder, &b.amount);
+    b.status = status;
+    b.settled = env.ledger().timestamp();
+    save(env, b);
+}
+
 /// Push the entry's expiry out to the network maximum on every write.
 fn keep_alive(env: &Env, key: &DataKey) {
     let max = env.storage().max_ttl();
     env.storage().persistent().extend_ttl(key, max - 1, max);
-}
-
-fn keep_instance_alive(env: &Env) {
-    let max = env.storage().max_ttl();
-    env.storage().instance().extend_ttl(max - 1, max);
 }
 
 #[cfg(test)]

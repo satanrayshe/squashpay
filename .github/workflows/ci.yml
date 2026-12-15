@@ -25,7 +25,8 @@ jobs:
           if-no-files-found: ignore
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test
-      - run: cargo build --release --target wasm32v1-none -p bounty-escrow
+      - uses: stellar/stellar-cli@v30.1.0
+      - run: stellar contract build --package bounty-escrow
       - run: |
           ls -l target/wasm32v1-none/release/bounty_escrow.wasm
           sha256sum target/wasm32v1-none/release/bounty_escrow.wasm

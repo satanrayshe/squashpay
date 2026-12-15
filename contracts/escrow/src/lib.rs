@@ -231,12 +231,24 @@ impl BountyEscrow {
         env.storage().instance().extend_ttl(max - 1, max);
 
         let key = DataKey::Issue(repo.clone(), issue);
-        let mut ids: Vec<u32> = env.storage().persistent().get(&key).unwrap_or(Vec::new(&env));
+        let mut ids: Vec<u32> = env
+            .storage()
+            .persistent()
+            .get(&key)
+            .unwrap_or(Vec::new(&env));
         ids.push_back(id);
         env.storage().persistent().set(&key, &ids);
         keep_alive(&env, &key);
 
-        Created { id, funder, token, amount, repo, issue }.publish(&env);
+        Created {
+            id,
+            funder,
+            token,
+            amount,
+            repo,
+            issue,
+        }
+        .publish(&env);
         Ok(id)
     }
 
@@ -279,7 +291,13 @@ impl BountyEscrow {
         b.pr = pr;
         b.payable_at = now + b.veto_window;
         save(&env, &b);
-        Proposed { id, payee, pr, payable_at: b.payable_at }.publish(&env);
+        Proposed {
+            id,
+            payee,
+            pr,
+            payable_at: b.payable_at,
+        }
+        .publish(&env);
         Ok(())
     }
 
@@ -309,11 +327,21 @@ impl BountyEscrow {
             return Err(Error::TooEarly);
         }
         let to = b.payee.clone().ok_or(Error::NotProposed)?;
-        token::Client::new(&env, &b.token).transfer(&env.current_contract_address(), &to, &b.amount);
+        token::Client::new(&env, &b.token).transfer(
+            &env.current_contract_address(),
+            &to,
+            &b.amount,
+        );
         b.status = Status::Released;
         b.settled = env.ledger().timestamp();
         save(&env, &b);
-        Released { id, to, amount: b.amount, pr: b.pr }.publish(&env);
+        Released {
+            id,
+            to,
+            amount: b.amount,
+            pr: b.pr,
+        }
+        .publish(&env);
         Ok(())
     }
 
@@ -324,7 +352,12 @@ impl BountyEscrow {
             return Err(Error::NotExpired);
         }
         pay_back(&env, &mut b, Status::Refunded);
-        Refunded { id, to: b.funder, amount: b.amount }.publish(&env);
+        Refunded {
+            id,
+            to: b.funder,
+            amount: b.amount,
+        }
+        .publish(&env);
         Ok(())
     }
 
@@ -336,7 +369,12 @@ impl BountyEscrow {
             return Err(Error::Claimed);
         }
         pay_back(&env, &mut b, Status::Cancelled);
-        Cancelled { id, to: b.funder, amount: b.amount }.publish(&env);
+        Cancelled {
+            id,
+            to: b.funder,
+            amount: b.amount,
+        }
+        .publish(&env);
         Ok(())
     }
 
@@ -375,12 +413,17 @@ impl BountyEscrow {
 
     /// Whether `contributor` has registered for bounty `id`.
     pub fn is_registered(env: Env, id: u32, contributor: Address) -> bool {
-        env.storage().persistent().has(&DataKey::Claim(id, contributor))
+        env.storage()
+            .persistent()
+            .has(&DataKey::Claim(id, contributor))
     }
 }
 
 fn load(env: &Env, id: u32) -> Result<Bounty, Error> {
-    env.storage().persistent().get(&DataKey::Bounty(id)).ok_or(Error::NotFound)
+    env.storage()
+        .persistent()
+        .get(&DataKey::Bounty(id))
+        .ok_or(Error::NotFound)
 }
 
 fn load_open(env: &Env, id: u32) -> Result<Bounty, Error> {
@@ -398,7 +441,11 @@ fn save(env: &Env, b: &Bounty) {
 }
 
 fn pay_back(env: &Env, b: &mut Bounty, status: Status) {
-    token::Client::new(env, &b.token).transfer(&env.current_contract_address(), &b.funder, &b.amount);
+    token::Client::new(env, &b.token).transfer(
+        &env.current_contract_address(),
+        &b.funder,
+        &b.amount,
+    );
     b.status = status;
     b.settled = env.ledger().timestamp();
     save(env, b);

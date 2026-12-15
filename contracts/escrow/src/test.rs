@@ -92,7 +92,10 @@ fn create_locks_the_money() {
     assert_eq!(b.claims, 0);
     assert_eq!(b.payee, None);
     assert_eq!(w.escrow.count(), 1);
-    assert_eq!(w.escrow.by_issue(&w.repo(), &7), soroban_sdk::vec![&w.env, 1]);
+    assert_eq!(
+        w.escrow.by_issue(&w.repo(), &7),
+        soroban_sdk::vec![&w.env, 1]
+    );
 }
 
 #[test]
@@ -110,8 +113,14 @@ fn create_rejects_bad_input() {
             &window,
         )
     };
-    assert_eq!(try_create(0, "a/b", START + DAY, 0), Err(Ok(Error::BadAmount)));
-    assert_eq!(try_create(-5, "a/b", START + DAY, 0), Err(Ok(Error::BadAmount)));
+    assert_eq!(
+        try_create(0, "a/b", START + DAY, 0),
+        Err(Ok(Error::BadAmount))
+    );
+    assert_eq!(
+        try_create(-5, "a/b", START + DAY, 0),
+        Err(Ok(Error::BadAmount))
+    );
     assert_eq!(try_create(10, "a/b", START, 0), Err(Ok(Error::BadDeadline)));
     assert_eq!(
         try_create(10, "a/b", START + MAX_LOCK_SECONDS + 1, 0),
@@ -188,7 +197,10 @@ fn propose_refuses_an_address_that_did_not_register() {
     let id = w.create(250);
     w.escrow.register(&id, &w.dev);
     let thief = Address::generate(&w.env);
-    assert_eq!(w.escrow.try_propose(&id, &thief, &42), Err(Ok(Error::NotRegistered)));
+    assert_eq!(
+        w.escrow.try_propose(&id, &thief, &42),
+        Err(Ok(Error::NotRegistered))
+    );
     assert_eq!(w.escrow.get(&id).status, Status::Open);
 }
 
@@ -198,7 +210,10 @@ fn a_registration_counts_for_one_bounty_only() {
     let a = w.create(100);
     let b = w.create(100);
     w.escrow.register(&a, &w.dev);
-    assert_eq!(w.escrow.try_propose(&b, &w.dev, &1), Err(Ok(Error::NotRegistered)));
+    assert_eq!(
+        w.escrow.try_propose(&b, &w.dev, &1),
+        Err(Ok(Error::NotRegistered))
+    );
 }
 
 #[test]
@@ -251,11 +266,17 @@ fn a_bounty_cannot_be_released_twice() {
     let id = w.create(250);
     w.escrow.register(&id, &w.dev);
     w.escrow.propose(&id, &w.dev, &42);
-    assert_eq!(w.escrow.try_propose(&id, &w.dev, &43), Err(Ok(Error::NotOpen)));
+    assert_eq!(
+        w.escrow.try_propose(&id, &w.dev, &43),
+        Err(Ok(Error::NotOpen))
+    );
     w.at(START + HOUR);
     w.escrow.finalize(&id);
     assert_eq!(w.escrow.try_finalize(&id), Err(Ok(Error::NotProposed)));
-    assert_eq!(w.escrow.try_propose(&id, &w.dev, &43), Err(Ok(Error::NotOpen)));
+    assert_eq!(
+        w.escrow.try_propose(&id, &w.dev, &43),
+        Err(Ok(Error::NotOpen))
+    );
     assert_eq!(w.token.balance(&w.dev), 250);
 }
 
@@ -265,7 +286,10 @@ fn nothing_can_be_proposed_or_registered_after_the_deadline() {
     let id = w.create(250);
     w.escrow.register(&id, &w.dev);
     w.at(START + 30 * DAY + 1);
-    assert_eq!(w.escrow.try_propose(&id, &w.dev, &42), Err(Ok(Error::Expired)));
+    assert_eq!(
+        w.escrow.try_propose(&id, &w.dev, &42),
+        Err(Ok(Error::Expired))
+    );
     assert_eq!(
         w.escrow.try_register(&id, &Address::generate(&w.env)),
         Err(Ok(Error::Expired))
@@ -334,14 +358,20 @@ fn refund_only_after_the_deadline() {
     assert_eq!(w.token.balance(&w.funder), 1_000);
     assert_eq!(w.escrow.get(&id).status, Status::Refunded);
     assert_eq!(w.escrow.try_refund(&id), Err(Ok(Error::NotOpen)));
-    assert_eq!(w.escrow.try_propose(&id, &w.dev, &1), Err(Ok(Error::NotOpen)));
+    assert_eq!(
+        w.escrow.try_propose(&id, &w.dev, &1),
+        Err(Ok(Error::NotOpen))
+    );
 }
 
 #[test]
 fn unknown_ids_are_not_found() {
     let w = world();
     assert_eq!(w.escrow.try_get(&1), Err(Ok(Error::NotFound)));
-    assert_eq!(w.escrow.try_propose(&1, &w.dev, &1), Err(Ok(Error::NotFound)));
+    assert_eq!(
+        w.escrow.try_propose(&1, &w.dev, &1),
+        Err(Ok(Error::NotFound))
+    );
     assert_eq!(w.escrow.try_register(&1, &w.dev), Err(Ok(Error::NotFound)));
     assert_eq!(w.escrow.try_finalize(&9), Err(Ok(Error::NotFound)));
     assert_eq!(w.escrow.try_veto(&9), Err(Ok(Error::NotFound)));
@@ -378,7 +408,9 @@ fn strict_world<'a>() -> (World<'a>, u32) {
 fn propose_signed_by_the_releaser_succeeds() {
     let (w, id) = strict_world();
     let args = (id, w.dev.clone(), 42u32).into_val(&w.env);
-    w.signed_by(&w.releaser, "propose", args).escrow.propose(&id, &w.dev, &42);
+    w.signed_by(&w.releaser, "propose", args)
+        .escrow
+        .propose(&id, &w.dev, &42);
     assert_eq!(w.escrow.get(&id).status, Status::Proposed);
 }
 
@@ -388,7 +420,10 @@ fn propose_signed_by_anyone_else_fails() {
     let stranger = Address::generate(&w.env);
     for signer in [&w.funder, &w.dev, &stranger] {
         let args = (id, w.dev.clone(), 42u32).into_val(&w.env);
-        let res = w.signed_by(signer, "propose", args).escrow.try_propose(&id, &w.dev, &42);
+        let res = w
+            .signed_by(signer, "propose", args)
+            .escrow
+            .try_propose(&id, &w.dev, &42);
         assert!(res.is_err());
     }
     assert_eq!(w.escrow.get(&id).status, Status::Open);
@@ -400,7 +435,10 @@ fn nobody_can_register_someone_else() {
     let victim = Address::generate(&w.env);
     for signer in [&w.releaser, &w.funder, &w.dev] {
         let args = (id, victim.clone()).into_val(&w.env);
-        let res = w.signed_by(signer, "register", args).escrow.try_register(&id, &victim);
+        let res = w
+            .signed_by(signer, "register", args)
+            .escrow
+            .try_register(&id, &victim);
         assert!(res.is_err());
     }
     assert!(!w.escrow.is_registered(&id, &victim));
@@ -410,20 +448,33 @@ fn nobody_can_register_someone_else() {
 fn veto_and_cancel_need_the_funder() {
     let (w, id) = strict_world();
     let args = (id, w.dev.clone(), 42u32).into_val(&w.env);
-    w.signed_by(&w.releaser, "propose", args).escrow.propose(&id, &w.dev, &42);
+    w.signed_by(&w.releaser, "propose", args)
+        .escrow
+        .propose(&id, &w.dev, &42);
 
     let stranger = Address::generate(&w.env);
     for signer in [&w.releaser, &w.dev, &stranger] {
-        let res = w.signed_by(signer, "veto", (id,).into_val(&w.env)).escrow.try_veto(&id);
+        let res = w
+            .signed_by(signer, "veto", (id,).into_val(&w.env))
+            .escrow
+            .try_veto(&id);
         assert!(res.is_err());
     }
-    w.signed_by(&w.funder, "veto", (id,).into_val(&w.env)).escrow.veto(&id);
+    w.signed_by(&w.funder, "veto", (id,).into_val(&w.env))
+        .escrow
+        .veto(&id);
     assert_eq!(w.escrow.get(&id).status, Status::Open);
 
-    let other = w.signed_by(&w.funder, "create", soroban_sdk::vec![&w.env]).escrow.count();
+    let other = w
+        .signed_by(&w.funder, "create", soroban_sdk::vec![&w.env])
+        .escrow
+        .count();
     assert_eq!(other, 1);
     for signer in [&w.releaser, &w.dev] {
-        let res = w.signed_by(signer, "cancel", (id,).into_val(&w.env)).escrow.try_cancel(&id);
+        let res = w
+            .signed_by(signer, "cancel", (id,).into_val(&w.env))
+            .escrow
+            .try_cancel(&id);
         assert!(res.is_err());
     }
 }
@@ -432,7 +483,9 @@ fn veto_and_cancel_need_the_funder() {
 fn finalize_and_refund_need_no_signature() {
     let (w, id) = strict_world();
     let args = (id, w.dev.clone(), 42u32).into_val(&w.env);
-    w.signed_by(&w.releaser, "propose", args).escrow.propose(&id, &w.dev, &42);
+    w.signed_by(&w.releaser, "propose", args)
+        .escrow
+        .propose(&id, &w.dev, &42);
     w.env.set_auths(&[]);
     w.at(START + HOUR);
     w.escrow.finalize(&id);

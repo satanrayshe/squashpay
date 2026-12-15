@@ -308,7 +308,7 @@ test('unmerged pull requests and unrelated events do nothing', async () => {
   w.hub.pull(42, { author: 'alice', body: 'Closes #7' });
   const payload = { action: 'closed', repository: { full_name: REPO }, pull_request: w.hub.payload(42) };
   assert.deepEqual(await handleEvent(w.ctx, 'pull_request_target', payload), []);
-  assert.deepEqual(await handleEvent(w.ctx, 'push', { repository: { full_name: REPO } }), []);
+  assert.deepEqual(await handleEvent(w.ctx, 'release', { repository: { full_name: REPO } }), []);
   assert.equal(w.hub.posted.length, 0);
 });
 
@@ -353,4 +353,17 @@ test('a later pull request on an already settled bounty is recorded but not comm
   assert.deepEqual(rec.failed, ['CLOSED_BY_THIS_MERGE', 'BOUNTY_OPEN']);
   assert.equal(rec.naive, 'refuse');
   assert.equal(w.hub.posted.length, posts);
+});
+
+test('a push to the default branch settles the pull requests its commits came from', async () => {
+  const w = world();
+  const id = await w.ready(7);
+  w.hub.pull(42, { author: 'alice', body: 'Closes #7' });
+  const pr = w.merged(42);
+  const push = (ref) => ({ ref, repository: { full_name: REPO, default_branch: 'main' }, commits: [{ id: pr.merge_commit_sha }] });
+  assert.deepEqual(await handleEvent(w.ctx, 'push', push('refs/heads/other')), []);
+  const [rec] = await handleEvent(w.ctx, 'push', push('refs/heads/main'));
+  assert.equal(rec.kind, 'paid');
+  assert.equal(await status(w, id), RELEASED);
+  assert.deepEqual(await handleEvent(w.ctx, 'push', push('refs/heads/main')), []);
 });

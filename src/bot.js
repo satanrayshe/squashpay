@@ -33,6 +33,7 @@ export async function handleEvent(ctx, eventName, payload) {
   if ((eventName === 'pull_request_target' || eventName === 'pull_request') && payload.action === 'closed') {
     return payload.pull_request.merged ? onMerge(ctx, repo, payload.pull_request) : [];
   }
+  if (eventName === 'push') return onPush(ctx, repo, payload);
   if (eventName === 'schedule' || eventName === 'workflow_dispatch') return sweep(ctx, repo ?? process.env.GITHUB_REPOSITORY);
   return [];
 }
@@ -90,6 +91,23 @@ export async function syncClaim(ctx, repo, issue, opts = {}) {
     }
   }
   await ctx.gh.comment(repo, issue, msg.status({ bounties, infos, claim, problem, notes }, env(ctx)));
+  return records;
+}
+
+/**
+ * Commits landed on a branch. On the default branch, every merged pull request
+ * they came from is settled. This is the recommended trigger: it runs in the
+ * repository's own context for fork and branch pull requests alike, and never
+ * on a pull-request event.
+ */
+export async function onPush(ctx, repo, payload) {
+  if (payload.ref !== `refs/heads/${payload.repository?.default_branch}`) return [];
+  const pulls = new Map();
+  for (const commit of (payload.commits ?? []).slice(-20)) {
+    for (const p of await ctx.gh.pullsForCommit(repo, commit.id)) if (p.merged_at) pulls.set(p.number, p);
+  }
+  const records = [];
+  for (const p of pulls.values()) records.push(...(await onMerge(ctx, repo, p)));
   return records;
 }
 

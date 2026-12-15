@@ -258,6 +258,8 @@ export function makeGitHub(opts = {}) {
 
     comment: (repo, number, body) => transport.rest('POST', `/repos/${repo}/issues/${number}/comments`, { body }),
     comments: (repo, number) => transport.rest('GET', `/repos/${repo}/issues/${number}/comments?per_page=100`),
+    /** Merged pull requests that a commit on a branch came from. @returns {Promise<{number: number, title: string, body: string|null, merged_at: string|null}[]>} */
+    pullsForCommit: (repo, sha) => transport.rest('GET', `/repos/${repo}/commits/${sha}/pulls?per_page=20`),
   };
 }
 

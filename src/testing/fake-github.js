@@ -89,7 +89,7 @@ export function fakeGitHub(repo, opts = {}) {
     /** The `pull_request` object of a webhook payload. */
     payload(number) {
       const pr = item(number);
-      return { number, title: pr.title, body: pr.body, merged: pr.merged, user: { login: pr.author } };
+      return { number, title: pr.title, body: pr.body, merged: pr.merged, merge_commit_sha: pr.mergeSha, base: pr.base, user: { login: pr.author } };
     },
 
     /** @type {import('../github.js').Transport} */
@@ -135,6 +135,8 @@ export function fakeGitHub(repo, opts = {}) {
         throw new Error(`fake GitHub has no operation ${operation}`);
       },
       async rest(method, path, body) {
+        const c = path.match(/\/commits\/([0-9a-f]+)\/pulls/);
+        if (c) return [...items.values()].filter((p) => p.kind === 'pull' && p.mergeSha === c[1]).map((p) => ({ number: p.number, title: p.title, body: p.body, merged_at: p.mergedAt }));
         const m = path.match(/\/issues\/(\d+)\/comments/);
         if (!m) throw new Error(`fake GitHub has no route ${method} ${path}`);
         const it = item(m[1]);

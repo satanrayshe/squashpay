@@ -44,7 +44,7 @@ export async function botContext(env, opts = {}) {
       ctx.ruleId = rule.id;
     }
   } else if (!opts.dryRun) {
-    throw new Error('SQUASHPAY_CI_SECRET is not set');
+    throw new Error('SQUASHPAY_CI_SECRET is not set. On pull-request events from forks GitHub withholds secrets: trigger on `push` to the default branch instead.');
   }
   return ctx;
 }

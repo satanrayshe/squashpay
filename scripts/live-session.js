@@ -7,7 +7,7 @@
 // requests. Every decision is taken by the Squashpay Action running in that
 // repository; this script only collects the Action's trace artifacts.
 //
-//   node scripts/live-session.js [--only case,case] [--out traces/live-session.json]
+//   node scripts/live-session.js [--only case,case] [--out traces/live-session.json] [--repo owner/name]
 //
 // Needs the gh CLI signed in with write access to the repository, and in .env:
 // SQUASHPAY_ADMIN_SECRET, SQUASHPAY_TREASURY.
@@ -28,7 +28,7 @@ loadEnv();
 const args = process.argv.slice(2);
 const opt = (name, fallback) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : fallback);
 const key = JSON.parse(readFileSync(`${repoRoot}traces/live-answer-key.json`, 'utf8'));
-const REPO = key.repo;
+const REPO = opt('repo', key.repo);
 const only = opt('only', '')?.split(',').filter(Boolean);
 const wanted = (name) => only.length === 0 || only.includes(name);
 const OUT = opt('out', 'traces/live-session.json');
@@ -196,7 +196,8 @@ for (const c of cases) {
     gh('PATCH', `issues/${c.issue}`, { state: 'closed', state_reason: 'completed' });
     step(c, 'issue closed by hand as completed');
   }
-  await collect(c, since);
+  // Merges into the default branch start a run (push event); the other two cases start none.
+  if (!p.closeUnmerged && !(p.base && p.base !== 'main')) await collect(c, since);
 
   if (p.second) {
     c.firstPr = c.pr;

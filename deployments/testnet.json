@@ -8,5 +8,19 @@
   "uploadTx": "c62059727790d56844dbc63e547bb3e91ac476443dee6aea2184a112aff99c65",
   "createTx": "cd3e2c14b71d68340af733964fe73cbede9136123279b0ec15822546b84f572b",
   "deployedAt": "2026-12-15T22:45:34.423Z",
-  "dashboardUrl": "https://satanrayshe.github.io/squashpay/"
+  "dashboardUrl": "https://satanrayshe.github.io/squashpay/",
+  "demoTreasury": {
+    "address": "CDTLK42GFF3GFRSDI3KP7VODEAWRPFNLHLY3UWZ6L3JADN7UJP3NJYWY",
+    "ciKey": "GD27M7QJNFSOHB7NPO6CJQGIQU4CH6CRNIPSQN2WKY6M66YVCQGP6YYK",
+    "ciRule": {
+      "id": 2,
+      "validUntilLedger": 7566902,
+      "addedTx": "7c2d73f6aa52842f5fb4af8fa9206a5083d5b2d87f394986bf96314ae04af324"
+    },
+    "previousCiRule": {
+      "id": 1,
+      "addedTx": "ed6e86be6ce9e766ce7f507b75352ea071f430b93f0ec239758deead2b762f8b",
+      "revokedTx": "2f6fc1672152cea40d50c5f07a8c0a2bca4b8a52d51f6686f14460b9ceb98ae8"
+    }
+  }
 }

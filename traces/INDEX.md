@@ -10,6 +10,7 @@ Every number in the README comes from a file here. `node scripts/summarize.js` p
 | [drill-2026-12-15T23-10-00.json](drill-2026-12-15T23-10-00.json) | Leaked-key drill, 5 repeats, 7 attacks against a key-in-CI wallet and against the treasury. Earlier run: one baseline attempt (fund-own-bounty, repeat 3) did not run because of a network error ("fetch failed") and was recorded as refused; the script now retries and labels such cases "not-run". Kept for completeness. | `npm run drill` |
 | [drill-2026-12-15T23-21-35.json](drill-2026-12-15T23-21-35.json) | Leaked-key drill, 5 repeats, 7 attacks against a key-in-CI wallet and against the treasury. Baseline lost 5900 XLM, treasury 0. | `npm run drill` |
 | [dry-run.json](dry-run.json) | Read-only run of the verifier over 1,000 merged pull requests in 5 public Stellar repositories: 618 pull request and issue pairs, each with its verdict and reason. | `node scripts/dry-run.js` |
+| [demand-2026-12-15.json](demand-2026-12-15.json) | Public-data survey: 16,927 open issues labelled `Stellar Wave` in 735 repositories, compared with the 970 repositories on the Wave program's approved list (168 repositories with 3,034 issues are outside it), and the days of 2026 on which a Wave ran (99 of 365). | `node scripts/demand.js` |
 
 Where the same evidence lives outside this repository:
 

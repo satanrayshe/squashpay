@@ -1,0 +1,5358 @@
+{
+ "about": "Open GitHub issues labelled \"Stellar Wave\", by repository, compared with the repositories listed by the Stellar Wave program's public API. Read-only; public data.",
+ "takenAt": "2026-12-15T23:43:22.030Z",
+ "sources": {
+  "github": "search/issues q=label:\"Stellar Wave\" is:issue is:open (windowed by creation time)",
+  "program": "https://wave-api.drips.network/api/wave-programs/fdc01c95-806f-4b6a-998b-a6ed37e0d81b",
+  "programRepos": "https://wave-api.drips.network/api/wave-programs/fdc01c95-806f-4b6a-998b-a6ed37e0d81b/repos",
+  "waves": "https://wave-api.drips.network/api/wave-programs/fdc01c95-806f-4b6a-998b-a6ed37e0d81b/waves"
+ },
+ "caveats": [
+  "A repository is matched to the program by its full name, case-insensitively. A repository renamed or transferred since it was approved shows as \"not listed\"; those whose bare name equals an approved repository's are flagged (sameNameAsApproved) and excluded from outsideProgram.conservative.",
+  "The program API returns approved repositories only, so \"not listed\" includes any that have applied and are waiting.",
+  "A label proves that someone with triage rights in the repository applied it, not why. \"not listed\" covers repositories that never applied as well as any the API does not return.",
+  "GitHub search counts move while the survey runs; issuesRead is what was actually read.",
+  "A calendar day (UTC) counts as a Wave day if any part of it falls inside a Wave, including upcoming Waves the API already lists."
+ ],
+ "program": {
+  "name": "Stellar",
+  "approvedRepoCount": 970,
+  "approvedOrgCount": 614,
+  "issueCount": 430210,
+  "waveCount": 12,
+  "reposReturnedByApi": 970,
+  "reposByStatus": {
+   "approved": 970
+  }
+ },
+ "github": {
+  "totalReportedBySearch": 16959,
+  "issuesRead": 16927,
+  "repositories": 735,
+  "searchRequests": 214
+ },
+ "byProgramStatus": {
+  "approved": {
+   "repositories": 562,
+   "openLabelledIssues": 13745,
+   "owners": 393
+  },
+  "not listed": {
+   "repositories": 173,
+   "openLabelledIssues": 3182,
+   "owners": 99
+  }
+ },
+ "outsideProgram": {
+  "repositories": 173,
+  "openLabelledIssues": 3182,
+  "owners": 99,
+  "repositoriesWith5OrMore": 128,
+  "issuesInRepositoriesWith5OrMore": 3058,
+  "possiblyTransferred": {
+   "repositories": 5,
+   "openLabelledIssues": 148,
+   "owners": 5
+  },
+  "conservative": {
+   "repositories": 168,
+   "openLabelledIssues": 3034,
+   "owners": 96
+  }
+ },
+ "waves": [
+  {
+   "number": 1,
+   "start": "2026-01-21T13:00:00.000Z",
+   "end": "2026-01-31T13:00:00.000Z",
+   "status": "ended",
+   "budgetUSD": "60000.00"
+  },
+  {
+   "number": 2,
+   "start": "2026-02-19T13:00:00.000Z",
+   "end": "2026-02-26T13:00:00.000Z",
+   "status": "ended",
+   "budgetUSD": "60000.00"
+  },
+  {
+   "number": 3,
+   "start": "2026-03-23T13:00:00.000Z",
+   "end": "2026-03-30T13:00:00.000Z",
+   "status": "ended",
+   "budgetUSD": "60000.00"
+  },
+  {
+   "number": 4,
+   "start": "2026-04-22T12:00:00.000Z",
+   "end": "2026-04-29T12:00:00.000Z",
+   "status": "ended",
+   "budgetUSD": "75000.00"
+  },
+  {
+   "number": 5,
+   "start": "2026-05-26T12:00:00.000Z",
+   "end": "2026-06-02T12:00:00.000Z",
+   "status": "ended",
+   "budgetUSD": "75000.00"
+  },
+  {
+   "number": 6,
+   "start": "2026-06-23T09:00:00.797Z",
+   "end": "2026-06-30T09:00:00.867Z",
+   "status": "ended",
+   "budgetUSD": "75000.00"
+  },
+  {
+   "number": 7,
+   "start": "2026-07-23T13:00:00.559Z",
+   "end": "2026-07-30T13:00:00.125Z",
+   "status": "ended",
+   "budgetUSD": "75000.00"
+  },
+  {
+   "number": 8,
+   "start": "2026-08-24T12:00:00.956Z",
+   "end": "2026-08-31T12:00:00.749Z",
+   "status": "ended",
+   "budgetUSD": "75000.00"
+  },
+  {
+   "number": 9,
+   "start": "2026-09-23T13:00:12.877Z",
+   "end": "2026-09-30T13:00:00.205Z",
+   "status": "ended",
+   "budgetUSD": "75000.00"
+  },
+  {
+   "number": 10,
+   "start": "2026-10-15T13:00:46.072Z",
+   "end": "2026-10-22T13:00:56.198Z",
+   "status": "ended",
+   "budgetUSD": "75000.00"
+  },
+  {
+   "number": 11,
+   "start": "2026-11-18T14:00:35.145Z",
+   "end": "2026-11-25T14:00:55.830Z",
+   "status": "ended",
+   "budgetUSD": "75000.00"
+  },
+  {
+   "number": 12,
+   "start": "2026-12-16T14:00:00.741Z",
+   "end": "2026-12-23T14:00:00.813Z",
+   "status": "upcoming",
+   "budgetUSD": "75000.00"
+  }
+ ],
+ "waveDays": {
+  "months": {
+   "2026-01": {
+    "days": 31,
+    "daysWithWave": 11
+   },
+   "2026-02": {
+    "days": 28,
+    "daysWithWave": 8
+   },
+   "2026-03": {
+    "days": 31,
+    "daysWithWave": 8
+   },
+   "2026-04": {
+    "days": 30,
+    "daysWithWave": 8
+   },
+   "2026-05": {
+    "days": 31,
+    "daysWithWave": 6
+   },
+   "2026-06": {
+    "days": 30,
+    "daysWithWave": 10
+   },
+   "2026-07": {
+    "days": 31,
+    "daysWithWave": 8
+   },
+   "2026-08": {
+    "days": 31,
+    "daysWithWave": 8
+   },
+   "2026-09": {
+    "days": 30,
+    "daysWithWave": 8
+   },
+   "2026-10": {
+    "days": 31,
+    "daysWithWave": 8
+   },
+   "2026-11": {
+    "days": 30,
+    "daysWithWave": 8
+   },
+   "2026-12": {
+    "days": 31,
+    "daysWithWave": 8
+   }
+  },
+  "totals": {
+   "days": 365,
+   "daysWithWave": 99
+  },
+  "shareOfDaysWithoutWave": 0.729
+ },
+ "repositories": [
+  {
+   "repo": "Farm-credit/stellar-app-os",
+   "openLabelled": 301,
+   "oldest": "2026-04-22T09:37:37Z",
+   "newest": "2026-11-23T16:06:05Z",
+   "program": "approved"
+  },
+  {
+   "repo": "PinSpace-Org/GistPin",
+   "openLabelled": 156,
+   "oldest": "2026-06-01T10:18:39Z",
+   "newest": "2026-12-15T06:19:41Z",
+   "program": "approved"
+  },
+  {
+   "repo": "sublime247/mobile-money",
+   "openLabelled": 150,
+   "oldest": "2026-12-14T10:56:57Z",
+   "newest": "2026-12-14T11:05:29Z",
+   "program": "approved"
+  },
+  {
+   "repo": "chizzy0011/aegis-protocol",
+   "openLabelled": 147,
+   "oldest": "2026-10-29T19:56:15Z",
+   "newest": "2026-10-29T20:04:24Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Soroban-CII/soroindex",
+   "openLabelled": 145,
+   "oldest": "2026-10-08T01:32:56Z",
+   "newest": "2026-12-11T11:35:23Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Ipramking/meridian-protocol",
+   "openLabelled": 144,
+   "oldest": "2026-10-29T12:53:43Z",
+   "newest": "2026-10-29T13:05:11Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "fanilabs/fanilab-smartcontract",
+   "openLabelled": 140,
+   "oldest": "2026-11-18T15:47:18Z",
+   "newest": "2026-12-14T10:23:13Z",
+   "program": "approved"
+  },
+  {
+   "repo": "CoralSwap-Finance/coralswap-core",
+   "openLabelled": 139,
+   "oldest": "2026-05-28T23:11:35Z",
+   "newest": "2026-11-23T19:20:29Z",
+   "program": "approved"
+  },
+  {
+   "repo": "sorolens/sorolens",
+   "openLabelled": 139,
+   "oldest": "2026-11-15T14:09:03Z",
+   "newest": "2026-12-15T16:26:24Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Kevin737866/stellar-asset-tokenization-suite",
+   "openLabelled": 135,
+   "oldest": "2026-07-25T23:38:29Z",
+   "newest": "2026-10-28T16:52:28Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StellarDevHub/soroban-playground",
+   "openLabelled": 126,
+   "oldest": "2026-11-18T00:31:59Z",
+   "newest": "2026-12-14T22:38:58Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Tollcraft/soroban-cost-profiler",
+   "openLabelled": 125,
+   "oldest": "2026-10-08T19:48:04Z",
+   "newest": "2026-12-14T16:19:20Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Pactwright/Pactwright-contracts",
+   "openLabelled": 125,
+   "oldest": "2026-10-28T18:41:09Z",
+   "newest": "2026-12-14T21:16:03Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Pactwright/Pactwright-Kit",
+   "openLabelled": 125,
+   "oldest": "2026-10-29T10:03:06Z",
+   "newest": "2026-12-14T21:23:21Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Tollcraft/soroban-cost-linter",
+   "openLabelled": 125,
+   "oldest": "2026-11-14T17:29:17Z",
+   "newest": "2026-12-14T16:22:20Z",
+   "program": "approved"
+  },
+  {
+   "repo": "accensa/accensa-contracts",
+   "openLabelled": 125,
+   "oldest": "2026-11-14T17:33:37Z",
+   "newest": "2026-12-10T06:49:24Z",
+   "program": "approved"
+  },
+  {
+   "repo": "accensa/x402-facilitator-stellar",
+   "openLabelled": 125,
+   "oldest": "2026-11-14T17:35:56Z",
+   "newest": "2026-12-14T16:25:48Z",
+   "program": "approved"
+  },
+  {
+   "repo": "posture-sec/stellar-account-fixtures",
+   "openLabelled": 125,
+   "oldest": "2026-11-14T17:53:32Z",
+   "newest": "2026-12-10T10:04:36Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Tollcraft/soroban-budget-assert",
+   "openLabelled": 125,
+   "oldest": "2026-11-14T18:36:12Z",
+   "newest": "2026-12-14T16:20:50Z",
+   "program": "approved"
+  },
+  {
+   "repo": "VelaPayments/vela-server",
+   "openLabelled": 125,
+   "oldest": "2026-11-15T21:42:09Z",
+   "newest": "2026-11-15T21:55:09Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "ZainabJane/VacciChain",
+   "openLabelled": 125,
+   "oldest": "2026-11-19T01:24:45Z",
+   "newest": "2026-11-19T01:29:12Z",
+   "program": "approved"
+  },
+  {
+   "repo": "katecatherinaa/solarproof",
+   "openLabelled": 125,
+   "oldest": "2026-11-19T01:30:30Z",
+   "newest": "2026-12-07T18:45:58Z",
+   "program": "approved"
+  },
+  {
+   "repo": "mercyJJ/cosmosvote",
+   "openLabelled": 125,
+   "oldest": "2026-11-20T13:47:20Z",
+   "newest": "2026-11-20T13:55:43Z",
+   "program": "approved"
+  },
+  {
+   "repo": "joekeyz8/ajosave",
+   "openLabelled": 125,
+   "oldest": "2026-11-20T14:35:31Z",
+   "newest": "2026-12-13T15:19:43Z",
+   "program": "approved"
+  },
+  {
+   "repo": "joekeyz8/Lumigift-lumigift",
+   "openLabelled": 125,
+   "oldest": "2026-11-20T14:35:59Z",
+   "newest": "2026-11-20T15:04:38Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Gloriachinedu/lumenflow-contracts",
+   "openLabelled": 125,
+   "oldest": "2026-11-20T15:37:54Z",
+   "newest": "2026-11-20T15:48:13Z",
+   "program": "approved"
+  },
+  {
+   "repo": "queenannaE/pulsar-contracts",
+   "openLabelled": 125,
+   "oldest": "2026-11-20T16:17:36Z",
+   "newest": "2026-11-20T16:26:14Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Rejira-Technologies/predictx-web",
+   "openLabelled": 125,
+   "oldest": "2026-11-22T19:02:19Z",
+   "newest": "2026-12-14T21:05:51Z",
+   "program": "approved"
+  },
+  {
+   "repo": "DOME-security/Dome-contracts",
+   "openLabelled": 125,
+   "oldest": "2026-12-09T03:36:20Z",
+   "newest": "2026-12-09T03:46:20Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "accensa/accensa-app",
+   "openLabelled": 125,
+   "oldest": "2026-12-09T20:51:27Z",
+   "newest": "2026-12-14T16:24:11Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Ndifreke000/stellar-insights",
+   "openLabelled": 125,
+   "oldest": "2026-12-12T00:11:46Z",
+   "newest": "2026-12-12T18:40:51Z",
+   "program": "approved"
+  },
+  {
+   "repo": "yosemite01/stellar-creator-portfolio",
+   "openLabelled": 125,
+   "oldest": "2026-12-12T18:41:08Z",
+   "newest": "2026-12-12T18:54:26Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Genghis-codes/Stellar-Global-Wallet",
+   "openLabelled": 125,
+   "oldest": "2026-12-12T18:54:39Z",
+   "newest": "2026-12-12T19:07:56Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StellarCanary/Protocol-Canary",
+   "openLabelled": 125,
+   "oldest": "2026-12-13T12:53:16Z",
+   "newest": "2026-12-13T18:13:29Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StellarCanary/ProtocolCanary-Fixtures",
+   "openLabelled": 125,
+   "oldest": "2026-12-13T13:00:35Z",
+   "newest": "2026-12-13T18:12:56Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StellarCanary/ProtocolCanary-Action",
+   "openLabelled": 125,
+   "oldest": "2026-12-13T13:00:39Z",
+   "newest": "2026-12-13T19:35:18Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SoroSentinel/Sorosentinel-intel",
+   "openLabelled": 125,
+   "oldest": "2026-12-14T20:14:42Z",
+   "newest": "2026-12-14T20:20:13Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SoroSentinel/Sorosentinel-scan",
+   "openLabelled": 125,
+   "oldest": "2026-12-14T20:20:15Z",
+   "newest": "2026-12-14T20:25:44Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SoroSentinel/Sorosentinel-guard",
+   "openLabelled": 125,
+   "oldest": "2026-12-14T20:25:54Z",
+   "newest": "2026-12-14T20:31:33Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Qyoue/Qyou",
+   "openLabelled": 125,
+   "oldest": "2026-12-15T11:09:05Z",
+   "newest": "2026-12-15T11:14:07Z",
+   "program": "approved"
+  },
+  {
+   "repo": "The-Engineer-Network/engipay",
+   "openLabelled": 125,
+   "oldest": "2026-12-15T11:10:27Z",
+   "newest": "2026-12-15T11:18:44Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Sidewalk-Works/Sidewalk",
+   "openLabelled": 125,
+   "oldest": "2026-12-15T11:27:08Z",
+   "newest": "2026-12-15T11:35:02Z",
+   "program": "approved"
+  },
+  {
+   "repo": "InChordSync/Chordially",
+   "openLabelled": 125,
+   "oldest": "2026-12-15T21:01:19Z",
+   "newest": "2026-12-15T21:06:58Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Gospelsam019/williams-contracts",
+   "openLabelled": 124,
+   "oldest": "2026-10-17T17:30:17Z",
+   "newest": "2026-10-17T17:35:33Z",
+   "program": "not listed",
+   "sameNameAsApproved": "willi-d7/williams-contracts"
+  },
+  {
+   "repo": "Miracle656/veil",
+   "openLabelled": 121,
+   "oldest": "2026-04-21T14:54:52Z",
+   "newest": "2026-11-20T18:21:54Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Emeka000/Health-chain-stellar",
+   "openLabelled": 116,
+   "oldest": "2026-11-17T22:13:25Z",
+   "newest": "2026-12-15T23:36:27Z",
+   "program": "approved"
+  },
+  {
+   "repo": "VelaPayments/vela-payments",
+   "openLabelled": 114,
+   "oldest": "2026-11-15T21:34:23Z",
+   "newest": "2026-11-15T21:42:05Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Kevin737866/stellar-liquidity-yield-engine",
+   "openLabelled": 113,
+   "oldest": "2026-08-26T12:28:30Z",
+   "newest": "2026-10-28T15:21:02Z",
+   "program": "approved"
+  },
+  {
+   "repo": "soroban-forge-labs/soroban-gauge",
+   "openLabelled": 111,
+   "oldest": "2026-12-03T23:16:08Z",
+   "newest": "2026-12-04T00:13:31Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "ChainLearnOfficial/chainlearn-contracts",
+   "openLabelled": 110,
+   "oldest": "2026-10-14T15:11:10Z",
+   "newest": "2026-11-20T17:53:49Z",
+   "program": "approved"
+  },
+  {
+   "repo": "DOME-security/Dome-backend",
+   "openLabelled": 106,
+   "oldest": "2026-12-09T03:41:13Z",
+   "newest": "2026-12-09T03:47:51Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "stellarkit-ui/stellarkit-ui",
+   "openLabelled": 105,
+   "oldest": "2026-07-03T10:25:20Z",
+   "newest": "2026-07-03T14:32:45Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "posture-sec/stellar-posture-watch",
+   "openLabelled": 105,
+   "oldest": "2026-11-13T19:50:52Z",
+   "newest": "2026-12-10T11:06:43Z",
+   "program": "approved"
+  },
+  {
+   "repo": "AgesEmpire/StellarSwipe-Backends",
+   "openLabelled": 101,
+   "oldest": "2026-10-18T08:06:10Z",
+   "newest": "2026-12-14T21:06:55Z",
+   "program": "approved"
+  },
+  {
+   "repo": "soroban-tools-hq/soroban-deploy-cli",
+   "openLabelled": 100,
+   "oldest": "2026-07-04T12:10:10Z",
+   "newest": "2026-07-04T15:15:02Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Stellar-Agent-Guard/stellar-agent-guard-contracts",
+   "openLabelled": 99,
+   "oldest": "2026-09-08T09:50:00Z",
+   "newest": "2026-11-25T06:43:56Z",
+   "program": "approved"
+  },
+  {
+   "repo": "drydocs/meridian",
+   "openLabelled": 98,
+   "oldest": "2026-10-16T15:22:13Z",
+   "newest": "2026-12-15T19:26:37Z",
+   "program": "approved"
+  },
+  {
+   "repo": "AgesEmpire/StellarSwipe-Contract",
+   "openLabelled": 98,
+   "oldest": "2026-12-14T07:40:46Z",
+   "newest": "2026-12-14T21:27:26Z",
+   "program": "approved"
+  },
+  {
+   "repo": "AidTraceHQ/AidTraceLabs",
+   "openLabelled": 98,
+   "oldest": "2026-12-15T20:06:32Z",
+   "newest": "2026-12-15T20:33:39Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Divinity-Labs/Lens",
+   "openLabelled": 97,
+   "oldest": "2026-06-23T12:55:34Z",
+   "newest": "2026-11-21T13:44:48Z",
+   "program": "approved"
+  },
+  {
+   "repo": "AgesEmpire/StellarSwipe-FrontEnd",
+   "openLabelled": 97,
+   "oldest": "2026-12-14T07:55:25Z",
+   "newest": "2026-12-14T20:39:43Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ASCTP/parabola",
+   "openLabelled": 96,
+   "oldest": "2026-12-14T22:57:57Z",
+   "newest": "2026-12-15T19:18:15Z",
+   "program": "approved"
+  },
+  {
+   "repo": "stellar-guardian/stellar-guardian",
+   "openLabelled": 95,
+   "oldest": "2026-07-14T19:25:46Z",
+   "newest": "2026-07-14T20:52:28Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "amina69/PetAd-backend",
+   "openLabelled": 93,
+   "oldest": "2026-02-20T20:42:35Z",
+   "newest": "2026-10-21T10:14:35Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SynapsVault/backend",
+   "openLabelled": 93,
+   "oldest": "2026-12-14T16:22:21Z",
+   "newest": "2026-12-14T17:21:41Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SynapsVault/contracts",
+   "openLabelled": 93,
+   "oldest": "2026-12-14T16:22:33Z",
+   "newest": "2026-12-14T18:11:48Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SynapsVault/deploy",
+   "openLabelled": 93,
+   "oldest": "2026-12-14T16:22:44Z",
+   "newest": "2026-12-15T19:00:46Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SynapsVault/frontend",
+   "openLabelled": 93,
+   "oldest": "2026-12-14T16:52:06Z",
+   "newest": "2026-12-14T16:53:30Z",
+   "program": "approved"
+  },
+  {
+   "repo": "zintarh/stellar-wrap-contract",
+   "openLabelled": 92,
+   "oldest": "2026-06-23T12:02:02Z",
+   "newest": "2026-10-17T13:45:45Z",
+   "program": "approved"
+  },
+  {
+   "repo": "posture-sec/guage",
+   "openLabelled": 92,
+   "oldest": "2026-11-13T19:33:50Z",
+   "newest": "2026-12-10T11:21:12Z",
+   "program": "approved"
+  },
+  {
+   "repo": "gloam-labs/wraith",
+   "openLabelled": 88,
+   "oldest": "2026-04-21T14:56:47Z",
+   "newest": "2026-11-21T13:51:10Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Daveside9/soroban-vesting",
+   "openLabelled": 84,
+   "oldest": "2026-05-12T10:14:14Z",
+   "newest": "2026-05-12T10:17:12Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "georgegoldman/Soroban-ZK-Std",
+   "openLabelled": 79,
+   "oldest": "2026-09-29T00:09:08Z",
+   "newest": "2026-11-25T09:30:23Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ogenyialice120/soroban-upgrade-manager",
+   "openLabelled": 77,
+   "oldest": "2026-11-12T16:35:22Z",
+   "newest": "2026-11-12T16:59:55Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Dorisio/backend",
+   "openLabelled": 75,
+   "oldest": "2026-10-13T05:59:20Z",
+   "newest": "2026-12-14T11:42:13Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Stellar-Kolo/kolo-contracts",
+   "openLabelled": 75,
+   "oldest": "2026-11-16T07:42:13Z",
+   "newest": "2026-11-16T17:09:01Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "CoralSwap-Finance/coralswap-sdk",
+   "openLabelled": 74,
+   "oldest": "2026-06-25T11:08:26Z",
+   "newest": "2026-11-23T19:24:18Z",
+   "program": "approved"
+  },
+  {
+   "repo": "samieazubike/stellar-wave-hub",
+   "openLabelled": 73,
+   "oldest": "2026-03-25T12:04:27Z",
+   "newest": "2026-10-18T13:37:09Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StellarGigs/Stellar-gigs",
+   "openLabelled": 70,
+   "oldest": "2026-02-27T18:06:44Z",
+   "newest": "2026-02-27T18:09:16Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "LumenTix-HQ/lumentix",
+   "openLabelled": 70,
+   "oldest": "2026-10-21T13:22:07Z",
+   "newest": "2026-12-01T03:29:24Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Obiajulu-gif/Prompt-Hash-Stellar",
+   "openLabelled": 67,
+   "oldest": "2026-04-18T15:57:32Z",
+   "newest": "2026-11-21T11:59:15Z",
+   "program": "approved"
+  },
+  {
+   "repo": "sorocon-labs/sorocron",
+   "openLabelled": 67,
+   "oldest": "2026-10-07T22:10:17Z",
+   "newest": "2026-12-01T22:57:26Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Savitura/crowdpay",
+   "openLabelled": 65,
+   "oldest": "2026-06-25T22:37:37Z",
+   "newest": "2026-11-23T17:50:12Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ToluLabs/StellarCred",
+   "openLabelled": 65,
+   "oldest": "2026-07-23T08:22:43Z",
+   "newest": "2026-11-22T10:22:00Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Calebux/SYNCRO",
+   "openLabelled": 64,
+   "oldest": "2026-03-23T11:47:48Z",
+   "newest": "2026-11-21T18:36:43Z",
+   "program": "approved"
+  },
+  {
+   "repo": "JSE-ORG/trust-link-contract",
+   "openLabelled": 62,
+   "oldest": "2026-07-25T08:05:09Z",
+   "newest": "2026-11-19T18:36:17Z",
+   "program": "approved"
+  },
+  {
+   "repo": "gear5labs/chenpilot-client",
+   "openLabelled": 59,
+   "oldest": "2026-03-26T16:38:49Z",
+   "newest": "2026-11-23T22:03:46Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Flamki/setu-stellar-zk",
+   "openLabelled": 59,
+   "oldest": "2026-06-20T13:11:50Z",
+   "newest": "2026-06-20T13:49:24Z",
+   "program": "approved"
+  },
+  {
+   "repo": "nextellarlabs/nextellar-docs",
+   "openLabelled": 58,
+   "oldest": "2026-04-27T13:19:54Z",
+   "newest": "2026-08-30T14:31:26Z",
+   "program": "approved"
+  },
+  {
+   "repo": "TegoLabs/sorokeep",
+   "openLabelled": 58,
+   "oldest": "2026-06-23T20:53:54Z",
+   "newest": "2026-09-28T13:24:04Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Akanimoh12/Stellar-Tipz",
+   "openLabelled": 57,
+   "oldest": "2026-06-21T12:52:21Z",
+   "newest": "2026-12-08T14:01:10Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Savitura/Savitools",
+   "openLabelled": 56,
+   "oldest": "2026-09-26T16:26:03Z",
+   "newest": "2026-11-24T08:51:17Z",
+   "program": "approved"
+  },
+  {
+   "repo": "stolla-labs/stolla",
+   "openLabelled": 55,
+   "oldest": "2026-10-19T11:08:22Z",
+   "newest": "2026-11-23T09:52:49Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Akanimoh12/Stellar-iPredict",
+   "openLabelled": 54,
+   "oldest": "2026-06-21T11:58:17Z",
+   "newest": "2026-10-14T14:28:47Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Open-Hub-Tec/yucu-protocol",
+   "openLabelled": 54,
+   "oldest": "2026-10-26T20:54:27Z",
+   "newest": "2026-11-20T18:52:32Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Meet-hybrid/soroban-forge",
+   "openLabelled": 54,
+   "oldest": "2026-12-14T11:25:03Z",
+   "newest": "2026-12-14T11:43:30Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Stellar-Agent-Guard/stellar-agent-guard-sdk",
+   "openLabelled": 53,
+   "oldest": "2026-09-22T09:00:53Z",
+   "newest": "2026-11-20T10:44:23Z",
+   "program": "approved"
+  },
+  {
+   "repo": "posture-sec/airlock",
+   "openLabelled": 53,
+   "oldest": "2026-12-10T05:08:06Z",
+   "newest": "2026-12-10T11:32:09Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Neziahtech/streampay",
+   "openLabelled": 52,
+   "oldest": "2026-10-14T20:00:50Z",
+   "newest": "2026-12-15T23:30:38Z",
+   "program": "approved"
+  },
+  {
+   "repo": "CoolFutures/Sequoia",
+   "openLabelled": 50,
+   "oldest": "2026-03-16T15:05:19Z",
+   "newest": "2026-03-16T15:21:09Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "DogStark/PetChain-MobileApp",
+   "openLabelled": 50,
+   "oldest": "2026-06-22T10:35:44Z",
+   "newest": "2026-11-21T21:38:14Z",
+   "program": "approved"
+  },
+  {
+   "repo": "winsznx/routedock",
+   "openLabelled": 50,
+   "oldest": "2026-07-23T07:00:36Z",
+   "newest": "2026-11-25T20:20:54Z",
+   "program": "approved"
+  },
+  {
+   "repo": "sorocon-labs/sorometer",
+   "openLabelled": 50,
+   "oldest": "2026-12-01T23:52:33Z",
+   "newest": "2026-12-10T13:00:24Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "blessingsokeke618-sys/CertChain-Blockchain-Academic-Credential-Verification-System",
+   "openLabelled": 50,
+   "oldest": "2026-12-15T20:08:53Z",
+   "newest": "2026-12-15T20:10:14Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Heliobond/backend",
+   "openLabelled": 49,
+   "oldest": "2026-10-16T20:31:54Z",
+   "newest": "2026-11-17T06:47:16Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Soroban-Cookbook/Soroban-Cookbook-",
+   "openLabelled": 49,
+   "oldest": "2026-11-19T10:20:10Z",
+   "newest": "2026-11-19T10:37:45Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SoroLabs/soroscope",
+   "openLabelled": 48,
+   "oldest": "2026-11-18T12:47:51Z",
+   "newest": "2026-11-18T12:51:06Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Deen-Bridge/dnb-ai",
+   "openLabelled": 47,
+   "oldest": "2026-08-22T12:01:43Z",
+   "newest": "2026-11-17T21:47:23Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "TrusTrove/TrusTrove-contract",
+   "openLabelled": 47,
+   "oldest": "2026-09-27T22:39:36Z",
+   "newest": "2026-11-25T11:53:59Z",
+   "program": "approved"
+  },
+  {
+   "repo": "davedumto/LancePay",
+   "openLabelled": 46,
+   "oldest": "2026-09-22T22:49:42Z",
+   "newest": "2026-11-18T08:28:03Z",
+   "program": "approved"
+  },
+  {
+   "repo": "amina69/PetAd-Frontend",
+   "openLabelled": 45,
+   "oldest": "2026-03-26T14:54:49Z",
+   "newest": "2026-10-20T10:34:57Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StellarRoute/route-visualizer",
+   "openLabelled": 44,
+   "oldest": "2026-06-18T20:49:59Z",
+   "newest": "2026-06-18T20:51:21Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "nirium-protocol/nirium",
+   "openLabelled": 44,
+   "oldest": "2026-11-18T21:41:49Z",
+   "newest": "2026-11-24T22:45:13Z",
+   "program": "approved"
+  },
+  {
+   "repo": "lumenmap/lumenmap",
+   "openLabelled": 43,
+   "oldest": "2026-09-29T22:25:58Z",
+   "newest": "2026-11-23T14:41:07Z",
+   "program": "approved"
+  },
+  {
+   "repo": "CemAyyildiz/Quittance",
+   "openLabelled": 43,
+   "oldest": "2026-11-24T14:33:01Z",
+   "newest": "2026-11-24T20:06:54Z",
+   "program": "approved"
+  },
+  {
+   "repo": "nextellarlabs/nextellar",
+   "openLabelled": 42,
+   "oldest": "2026-06-23T13:54:22Z",
+   "newest": "2026-11-21T16:02:47Z",
+   "program": "approved"
+  },
+  {
+   "repo": "llinsss/payCrypt_v2",
+   "openLabelled": 41,
+   "oldest": "2026-04-21T14:36:56Z",
+   "newest": "2026-10-16T11:11:35Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StellarState/SS-contracts",
+   "openLabelled": 41,
+   "oldest": "2026-07-24T14:48:27Z",
+   "newest": "2026-11-20T18:33:19Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Parcel-Protocol/inqutum",
+   "openLabelled": 41,
+   "oldest": "2026-09-22T13:11:43Z",
+   "newest": "2026-11-20T09:01:28Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Chronostar-Protocol/ChronoStar",
+   "openLabelled": 40,
+   "oldest": "2026-11-24T09:16:29Z",
+   "newest": "2026-11-25T12:07:57Z",
+   "program": "approved"
+  },
+  {
+   "repo": "thisisouvik/trustlend-stellar",
+   "openLabelled": 40,
+   "oldest": "2026-11-26T15:07:47Z",
+   "newest": "2026-12-05T11:26:53Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Daveside9/soroban-invoice",
+   "openLabelled": 39,
+   "oldest": "2026-05-14T12:25:44Z",
+   "newest": "2026-05-14T18:15:48Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "EmmaSA1/Hack-tonalli",
+   "openLabelled": 38,
+   "oldest": "2026-04-20T03:42:31Z",
+   "newest": "2026-04-22T04:19:16Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StellarRoute/StellarRoute",
+   "openLabelled": 38,
+   "oldest": "2026-08-25T09:44:06Z",
+   "newest": "2026-11-22T20:45:37Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Vellar-Wallet/vellar-sdk",
+   "openLabelled": 38,
+   "oldest": "2026-08-27T13:44:52Z",
+   "newest": "2026-11-18T07:46:35Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Arbiter-xyz/arbiter-contract",
+   "openLabelled": 38,
+   "oldest": "2026-09-22T15:27:46Z",
+   "newest": "2026-10-18T19:06:10Z",
+   "program": "approved"
+  },
+  {
+   "repo": "eogenyi23-creator/soroban-merkle-airdrop",
+   "openLabelled": 38,
+   "oldest": "2026-11-08T09:12:11Z",
+   "newest": "2026-11-08T09:20:28Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Obiajulu-gif/eduvault-archive",
+   "openLabelled": 36,
+   "oldest": "2026-04-18T16:33:44Z",
+   "newest": "2026-11-22T19:50:57Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Telocel-Labs/Trident",
+   "openLabelled": 36,
+   "oldest": "2026-08-25T16:02:20Z",
+   "newest": "2026-10-18T00:17:18Z",
+   "program": "approved"
+  },
+  {
+   "repo": "cocor-tech/moistello-contracts",
+   "openLabelled": 36,
+   "oldest": "2026-08-30T19:57:32Z",
+   "newest": "2026-11-20T21:15:52Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Soroban-Cookbook/Soroban_Cookbook_online",
+   "openLabelled": 36,
+   "oldest": "2026-11-16T01:13:34Z",
+   "newest": "2026-11-19T17:32:59Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ekwe7/soroban-sentinel",
+   "openLabelled": 36,
+   "oldest": "2026-11-18T14:28:33Z",
+   "newest": "2026-11-22T07:40:43Z",
+   "program": "approved"
+  },
+  {
+   "repo": "mergepay/mergepay-web",
+   "openLabelled": 35,
+   "oldest": "2026-07-23T13:54:25Z",
+   "newest": "2026-11-20T23:00:29Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Aboyeji-Isaac/StellarCore",
+   "openLabelled": 35,
+   "oldest": "2026-09-23T14:07:39Z",
+   "newest": "2026-11-24T15:55:11Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Sorobo-Gate/soroban-anchor-gate-app",
+   "openLabelled": 35,
+   "oldest": "2026-11-17T21:09:50Z",
+   "newest": "2026-11-17T21:34:36Z",
+   "program": "approved"
+  },
+  {
+   "repo": "zerowage-protocol/ZeroWage",
+   "openLabelled": 34,
+   "oldest": "2026-08-14T23:54:00Z",
+   "newest": "2026-08-15T01:03:35Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "SaboLabs/soroban-devkit",
+   "openLabelled": 34,
+   "oldest": "2026-10-12T11:01:46Z",
+   "newest": "2026-11-16T09:40:42Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SorobanLard/SLBackend",
+   "openLabelled": 34,
+   "oldest": "2026-11-18T15:04:31Z",
+   "newest": "2026-11-18T15:06:02Z",
+   "program": "approved"
+  },
+  {
+   "repo": "gear5labs/chenpilot",
+   "openLabelled": 33,
+   "oldest": "2026-01-20T07:45:06Z",
+   "newest": "2026-11-24T10:47:28Z",
+   "program": "approved"
+  },
+  {
+   "repo": "TevaLabs/Xelma-Backend",
+   "openLabelled": 33,
+   "oldest": "2026-10-19T14:10:42Z",
+   "newest": "2026-11-18T14:27:12Z",
+   "program": "approved"
+  },
+  {
+   "repo": "MJ-RWA/Stellarflow",
+   "openLabelled": 32,
+   "oldest": "2026-06-18T22:08:11Z",
+   "newest": "2026-06-19T06:21:28Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Deen-Bridge/dnb-backend",
+   "openLabelled": 32,
+   "oldest": "2026-11-17T22:02:53Z",
+   "newest": "2026-11-18T14:40:04Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "ExcelDsigN-tech/soroban-sql-sync",
+   "openLabelled": 32,
+   "oldest": "2026-12-03T17:17:37Z",
+   "newest": "2026-12-15T19:06:04Z",
+   "program": "approved"
+  },
+  {
+   "repo": "TrusTrove/TrusTrove-app",
+   "openLabelled": 31,
+   "oldest": "2026-07-12T21:35:06Z",
+   "newest": "2026-11-23T15:25:01Z",
+   "program": "approved"
+  },
+  {
+   "repo": "mericcintosun/alvinmunk",
+   "openLabelled": 31,
+   "oldest": "2026-07-21T13:24:58Z",
+   "newest": "2026-09-29T22:31:48Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Wayfare-labs/wayfare",
+   "openLabelled": 31,
+   "oldest": "2026-08-08T15:47:05Z",
+   "newest": "2026-11-17T22:05:36Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Kevin737866/stellar-web3-toolkit",
+   "openLabelled": 31,
+   "oldest": "2026-09-25T18:06:36Z",
+   "newest": "2026-10-28T17:11:01Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Arbiter-xyz/arbiter-app",
+   "openLabelled": 31,
+   "oldest": "2026-10-13T18:30:54Z",
+   "newest": "2026-10-15T06:45:07Z",
+   "program": "approved"
+  },
+  {
+   "repo": "CredenceOrg/Credence-Backend",
+   "openLabelled": 31,
+   "oldest": "2026-10-18T18:52:23Z",
+   "newest": "2026-10-18T18:55:27Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "mergepay/mergepay-api",
+   "openLabelled": 31,
+   "oldest": "2026-11-19T13:39:01Z",
+   "newest": "2026-11-24T01:04:05Z",
+   "program": "approved"
+  },
+  {
+   "repo": "blocksmith-forge/blocksmith-forge-contracts",
+   "openLabelled": 31,
+   "oldest": "2026-12-15T13:59:31Z",
+   "newest": "2026-12-15T14:18:14Z",
+   "program": "approved"
+  },
+  {
+   "repo": "accesslayerorg/accesslayer-client",
+   "openLabelled": 30,
+   "oldest": "2026-03-29T20:24:03Z",
+   "newest": "2026-11-22T15:39:31Z",
+   "program": "approved"
+  },
+  {
+   "repo": "soroventures/EventHorizon",
+   "openLabelled": 30,
+   "oldest": "2026-07-16T16:43:48Z",
+   "newest": "2026-07-16T16:46:27Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "TrustHire/hiresettle-backend",
+   "openLabelled": 30,
+   "oldest": "2026-09-23T11:52:00Z",
+   "newest": "2026-11-19T18:45:41Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Arenax-gaming/ArenaX",
+   "openLabelled": 30,
+   "oldest": "2026-09-29T08:59:50Z",
+   "newest": "2026-11-19T08:24:25Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Neurowealth/Backend",
+   "openLabelled": 29,
+   "oldest": "2026-08-27T09:42:59Z",
+   "newest": "2026-11-24T09:58:35Z",
+   "program": "approved"
+  },
+  {
+   "repo": "naninu123/4evergent",
+   "openLabelled": 29,
+   "oldest": "2026-09-28T10:13:36Z",
+   "newest": "2026-11-14T08:41:27Z",
+   "program": "approved"
+  },
+  {
+   "repo": "FinesseStudioLab/Trivela",
+   "openLabelled": 28,
+   "oldest": "2026-05-27T00:10:46Z",
+   "newest": "2026-09-24T03:01:01Z",
+   "program": "approved"
+  },
+  {
+   "repo": "LabsCrypt/remitlend",
+   "openLabelled": 27,
+   "oldest": "2026-05-27T17:19:15Z",
+   "newest": "2026-11-18T19:36:03Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Tx-wat/stellar-txwatch-web",
+   "openLabelled": 27,
+   "oldest": "2026-06-24T11:18:49Z",
+   "newest": "2026-11-19T16:39:29Z",
+   "program": "approved"
+  },
+  {
+   "repo": "PhanKhoa95/oss-bot-trap-benchmark",
+   "openLabelled": 27,
+   "oldest": "2026-11-07T05:59:36Z",
+   "newest": "2026-11-18T13:55:46Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Suncrest-Labs/nester",
+   "openLabelled": 26,
+   "oldest": "2026-03-28T06:58:29Z",
+   "newest": "2026-10-18T00:30:10Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Obiajulu-gif/vaultquest-archive",
+   "openLabelled": 26,
+   "oldest": "2026-04-17T15:05:40Z",
+   "newest": "2026-11-21T12:01:58Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SoroTags/SoroTags",
+   "openLabelled": 26,
+   "oldest": "2026-11-16T16:43:58Z",
+   "newest": "2026-11-16T16:47:54Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Oshioke-Salaki/GateDelay",
+   "openLabelled": 26,
+   "oldest": "2026-11-21T09:16:32Z",
+   "newest": "2026-11-22T05:47:15Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Hamplard-Hub/Hamplard-backend",
+   "openLabelled": 25,
+   "oldest": "2026-07-06T17:22:48Z",
+   "newest": "2026-10-26T15:00:36Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Safeguard-Inc/safeguard-contracts",
+   "openLabelled": 25,
+   "oldest": "2026-10-05T18:35:36Z",
+   "newest": "2026-10-06T05:12:20Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Safeguard-Inc/safeguard-backend",
+   "openLabelled": 25,
+   "oldest": "2026-10-05T18:36:03Z",
+   "newest": "2026-10-06T05:16:58Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Safeguard-Inc/safeguard-dashboard",
+   "openLabelled": 25,
+   "oldest": "2026-10-05T18:36:19Z",
+   "newest": "2026-10-06T05:20:53Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "UnderWritex402/UnderWrite-contract",
+   "openLabelled": 25,
+   "oldest": "2026-10-28T12:19:52Z",
+   "newest": "2026-10-28T12:21:08Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "UnderWritex402/UnderWrite-app",
+   "openLabelled": 25,
+   "oldest": "2026-10-28T12:23:54Z",
+   "newest": "2026-10-28T12:25:23Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Esureorg/Esure",
+   "openLabelled": 25,
+   "oldest": "2026-11-19T08:25:38Z",
+   "newest": "2026-11-19T08:33:27Z",
+   "program": "approved"
+  },
+  {
+   "repo": "cybermax4200/stellar-did-credit",
+   "openLabelled": 25,
+   "oldest": "2026-12-12T16:33:48Z",
+   "newest": "2026-12-12T16:57:05Z",
+   "program": "approved"
+  },
+  {
+   "repo": "accesslayerorg/accesslayer-contracts",
+   "openLabelled": 24,
+   "oldest": "2026-04-25T19:53:17Z",
+   "newest": "2026-11-25T12:39:12Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Flamki/stellarmind",
+   "openLabelled": 24,
+   "oldest": "2026-09-13T16:35:25Z",
+   "newest": "2026-09-13T16:37:07Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Stellar-Agent-Guard/stellar-agent-guard-dashboard",
+   "openLabelled": 24,
+   "oldest": "2026-09-22T09:09:39Z",
+   "newest": "2026-11-19T07:31:14Z",
+   "program": "approved"
+  },
+  {
+   "repo": "funmilayo-ui/sluice",
+   "openLabelled": 24,
+   "oldest": "2026-10-09T10:00:39Z",
+   "newest": "2026-10-09T10:02:49Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Abdulazeem-code/stellar-tags",
+   "openLabelled": 23,
+   "oldest": "2026-06-20T22:35:03Z",
+   "newest": "2026-11-18T23:19:19Z",
+   "program": "approved"
+  },
+  {
+   "repo": "use-assay/Assay",
+   "openLabelled": 23,
+   "oldest": "2026-09-22T07:45:35Z",
+   "newest": "2026-11-17T22:07:54Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Query402/Query402",
+   "openLabelled": 23,
+   "oldest": "2026-10-21T20:05:31Z",
+   "newest": "2026-11-24T17:21:15Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Traqora/Traqora",
+   "openLabelled": 22,
+   "oldest": "2026-04-26T11:13:56Z",
+   "newest": "2026-11-18T22:27:31Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Kevin737866/stellar-disaster-relief-payments",
+   "openLabelled": 22,
+   "oldest": "2026-05-29T19:29:36Z",
+   "newest": "2026-10-28T20:30:12Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Traqora/astroml",
+   "openLabelled": 22,
+   "oldest": "2026-06-23T11:18:45Z",
+   "newest": "2026-11-18T22:07:20Z",
+   "program": "approved"
+  },
+  {
+   "repo": "forever8896/dvdnd",
+   "openLabelled": 22,
+   "oldest": "2026-11-23T18:41:21Z",
+   "newest": "2026-11-23T18:42:10Z",
+   "program": "approved"
+  },
+  {
+   "repo": "DogStark/petChain-Frontend",
+   "openLabelled": 21,
+   "oldest": "2026-06-23T12:26:09Z",
+   "newest": "2026-11-21T16:45:37Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ScholarMarket/scholarmarket",
+   "openLabelled": 21,
+   "oldest": "2026-08-23T19:32:32Z",
+   "newest": "2026-11-20T10:54:23Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Nodal-stellar/Nodal-AI",
+   "openLabelled": 21,
+   "oldest": "2026-09-27T18:32:57Z",
+   "newest": "2026-11-14T17:10:45Z",
+   "program": "approved"
+  },
+  {
+   "repo": "benelabs/crucible",
+   "openLabelled": 21,
+   "oldest": "2026-09-28T08:41:10Z",
+   "newest": "2026-11-21T02:50:45Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ceejaylaboratory/AnchorPoint",
+   "openLabelled": 21,
+   "oldest": "2026-10-15T15:42:09Z",
+   "newest": "2026-11-18T12:15:28Z",
+   "program": "approved"
+  },
+  {
+   "repo": "remitsure/remitsure-frontend",
+   "openLabelled": 21,
+   "oldest": "2026-11-09T21:14:38Z",
+   "newest": "2026-11-09T21:16:15Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "StellarDevHub/Web3-Student-Lab",
+   "openLabelled": 21,
+   "oldest": "2026-11-18T00:33:09Z",
+   "newest": "2026-11-18T00:40:17Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SorobanLard/SLcontracts",
+   "openLabelled": 21,
+   "oldest": "2026-11-18T15:14:58Z",
+   "newest": "2026-11-18T15:15:47Z",
+   "program": "approved"
+  },
+  {
+   "repo": "BCPathway/bc-forge",
+   "openLabelled": 21,
+   "oldest": "2026-11-20T12:02:11Z",
+   "newest": "2026-11-20T12:04:39Z",
+   "program": "approved"
+  },
+  {
+   "repo": "anumukul/Stellar-work-",
+   "openLabelled": 21,
+   "oldest": "2026-11-24T09:12:12Z",
+   "newest": "2026-11-25T12:46:27Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Inferara/soroban-security-portal",
+   "openLabelled": 20,
+   "oldest": "2025-10-14T13:31:00Z",
+   "newest": "2026-11-20T08:04:35Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Afrimed-labs/medblocAi",
+   "openLabelled": 20,
+   "oldest": "2026-02-13T09:14:41Z",
+   "newest": "2026-02-13T09:32:18Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "accesslayerorg/accesslayer-server",
+   "openLabelled": 20,
+   "oldest": "2026-08-24T12:02:29Z",
+   "newest": "2026-11-24T11:41:32Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Tech-Cred/stellar-contract-platform",
+   "openLabelled": 20,
+   "oldest": "2026-09-22T20:12:35Z",
+   "newest": "2026-09-23T00:02:15Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Stellar-AgriFlow/StellarAgriFlow",
+   "openLabelled": 20,
+   "oldest": "2026-10-08T19:22:00Z",
+   "newest": "2026-10-08T19:29:19Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Sub-Rosa-Issue/sub-rosa-issue",
+   "openLabelled": 20,
+   "oldest": "2026-10-21T16:31:53Z",
+   "newest": "2026-11-24T18:17:48Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Core-Foundry/Notify-Chain",
+   "openLabelled": 20,
+   "oldest": "2026-11-16T16:44:16Z",
+   "newest": "2026-11-25T13:34:16Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ExcelDsigN-tech/DukaPay",
+   "openLabelled": 20,
+   "oldest": "2026-11-25T01:10:36Z",
+   "newest": "2026-11-26T14:51:49Z",
+   "program": "approved"
+  },
+  {
+   "repo": "cask-protocol/Stream-Vault",
+   "openLabelled": 20,
+   "oldest": "2026-12-06T15:28:25Z",
+   "newest": "2026-12-07T14:40:22Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "veridatum-labs/earnproof-frontend",
+   "openLabelled": 19,
+   "oldest": "2026-10-17T14:51:20Z",
+   "newest": "2026-11-16T14:36:44Z",
+   "program": "approved"
+  },
+  {
+   "repo": "remitsure/remitsure-contracts",
+   "openLabelled": 19,
+   "oldest": "2026-11-09T21:11:31Z",
+   "newest": "2026-11-09T21:13:01Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "remitsure/remitsure-backend",
+   "openLabelled": 19,
+   "oldest": "2026-11-09T21:13:08Z",
+   "newest": "2026-11-09T21:14:28Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "codepacct/codepact-action",
+   "openLabelled": 19,
+   "oldest": "2026-11-29T16:40:13Z",
+   "newest": "2026-11-30T20:22:46Z",
+   "program": "approved"
+  },
+  {
+   "repo": "zkpayroll/zk-payroll-contracts",
+   "openLabelled": 18,
+   "oldest": "2026-02-23T15:59:39Z",
+   "newest": "2026-11-23T21:35:44Z",
+   "program": "approved"
+  },
+  {
+   "repo": "leojay-net/Stellar-Dex-Chat",
+   "openLabelled": 18,
+   "oldest": "2026-03-22T20:35:53Z",
+   "newest": "2026-11-19T19:00:15Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Invoice-Liquidity-Network/ILN-Smart-Contract",
+   "openLabelled": 18,
+   "oldest": "2026-05-24T23:46:48Z",
+   "newest": "2026-11-18T14:57:32Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ancore-org/ancore",
+   "openLabelled": 18,
+   "oldest": "2026-07-30T11:05:58Z",
+   "newest": "2026-11-21T09:02:14Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Vellar-Wallet/vellar-dapp",
+   "openLabelled": 18,
+   "oldest": "2026-08-27T13:31:35Z",
+   "newest": "2026-11-18T07:50:19Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Godgift-care/sci-healthcare-contracts",
+   "openLabelled": 18,
+   "oldest": "2026-09-02T13:49:24Z",
+   "newest": "2026-10-12T21:14:25Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Stellar-Uzima/Uzima-Backend",
+   "openLabelled": 18,
+   "oldest": "2026-10-17T14:30:32Z",
+   "newest": "2026-11-21T14:19:20Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Godgift-care/sci-healthcare-backend",
+   "openLabelled": 18,
+   "oldest": "2026-10-20T01:23:20Z",
+   "newest": "2026-11-16T04:49:26Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Torrent998/Torrent-contracts",
+   "openLabelled": 18,
+   "oldest": "2026-11-07T21:59:45Z",
+   "newest": "2026-11-07T22:00:29Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "looptag-labs/looptag",
+   "openLabelled": 18,
+   "oldest": "2026-11-07T23:38:25Z",
+   "newest": "2026-11-07T23:38:40Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Navin-xmr/navin-backend",
+   "openLabelled": 18,
+   "oldest": "2026-11-19T15:27:41Z",
+   "newest": "2026-11-19T15:28:01Z",
+   "program": "approved"
+  },
+  {
+   "repo": "C-Address-Onboarding-Bridge/C-Address-Onboarding-Bridge--Frontend-",
+   "openLabelled": 18,
+   "oldest": "2026-11-21T12:16:40Z",
+   "newest": "2026-11-21T12:23:35Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Gildado/PayD",
+   "openLabelled": 17,
+   "oldest": "2026-02-17T19:50:23Z",
+   "newest": "2026-11-13T02:40:37Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Neurowealth/NeuroWealth-Smartcontract",
+   "openLabelled": 17,
+   "oldest": "2026-07-28T05:41:43Z",
+   "newest": "2026-11-24T08:41:13Z",
+   "program": "approved"
+  },
+  {
+   "repo": "plimsoll-protocol/plimsoll-contracts",
+   "openLabelled": 17,
+   "oldest": "2026-10-05T14:52:28Z",
+   "newest": "2026-11-24T18:58:25Z",
+   "program": "approved"
+  },
+  {
+   "repo": "thisisouvik/autopilot",
+   "openLabelled": 17,
+   "oldest": "2026-12-05T12:04:23Z",
+   "newest": "2026-12-05T12:05:36Z",
+   "program": "approved"
+  },
+  {
+   "repo": "AudioBitsStellar/AudioBlocks_Frontend_v1",
+   "openLabelled": 16,
+   "oldest": "2026-06-22T22:34:19Z",
+   "newest": "2026-11-24T20:39:53Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Trust-Analysis/Tokenized-Fractional-",
+   "openLabelled": 16,
+   "oldest": "2026-06-26T21:56:54Z",
+   "newest": "2026-11-19T21:34:44Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StellarTickets/frontend",
+   "openLabelled": 16,
+   "oldest": "2026-09-20T21:01:23Z",
+   "newest": "2026-11-12T20:05:08Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Arbiter-xyz/arbiter-backend",
+   "openLabelled": 16,
+   "oldest": "2026-09-21T10:59:10Z",
+   "newest": "2026-10-15T06:29:15Z",
+   "program": "approved"
+  },
+  {
+   "repo": "cocor-tech/moistello-backend",
+   "openLabelled": 16,
+   "oldest": "2026-09-27T14:43:44Z",
+   "newest": "2026-11-20T21:05:22Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Torrent998/Torrent-api",
+   "openLabelled": 16,
+   "oldest": "2026-11-07T22:06:11Z",
+   "newest": "2026-11-08T09:31:31Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Torrent998/Torrent-indexer",
+   "openLabelled": 16,
+   "oldest": "2026-11-07T22:07:32Z",
+   "newest": "2026-11-08T09:29:45Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "sorotrail/SoroVista",
+   "openLabelled": 16,
+   "oldest": "2026-11-08T10:42:04Z",
+   "newest": "2026-11-19T20:35:28Z",
+   "program": "approved"
+  },
+  {
+   "repo": "stillproof-labs/stillproof",
+   "openLabelled": 16,
+   "oldest": "2026-11-09T20:56:08Z",
+   "newest": "2026-11-09T20:57:32Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "stillproof-labs/stillproof-anchor",
+   "openLabelled": 16,
+   "oldest": "2026-11-09T20:57:37Z",
+   "newest": "2026-11-09T20:58:49Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "stillproof-labs/stillproof-app",
+   "openLabelled": 16,
+   "oldest": "2026-11-09T20:58:53Z",
+   "newest": "2026-11-09T21:00:34Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Haroldwonder/SwiftRemit",
+   "openLabelled": 15,
+   "oldest": "2026-02-18T21:05:34Z",
+   "newest": "2026-11-18T09:26:36Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StormSale/StormSale",
+   "openLabelled": 15,
+   "oldest": "2026-08-02T20:32:31Z",
+   "newest": "2026-11-15T15:49:38Z",
+   "program": "approved"
+  },
+  {
+   "repo": "arflexx/Airflex",
+   "openLabelled": 15,
+   "oldest": "2026-08-23T08:03:45Z",
+   "newest": "2026-11-19T09:43:28Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Godgift-care/sci-healthcare-frontend",
+   "openLabelled": 15,
+   "oldest": "2026-09-02T13:50:30Z",
+   "newest": "2026-11-16T05:05:58Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ChainLearnOfficial/chainlearn-api",
+   "openLabelled": 15,
+   "oldest": "2026-10-14T14:53:55Z",
+   "newest": "2026-11-17T08:35:21Z",
+   "program": "approved"
+  },
+  {
+   "repo": "OracleDesk/OracleDesk-SmartContract",
+   "openLabelled": 15,
+   "oldest": "2026-10-15T13:45:03Z",
+   "newest": "2026-10-15T14:02:04Z",
+   "program": "approved"
+  },
+  {
+   "repo": "karagozemin/OverSync",
+   "openLabelled": 15,
+   "oldest": "2026-10-21T17:09:21Z",
+   "newest": "2026-11-24T18:18:34Z",
+   "program": "approved"
+  },
+  {
+   "repo": "RubbiLabs/RL-smart-contracts",
+   "openLabelled": 15,
+   "oldest": "2026-10-28T05:10:48Z",
+   "newest": "2026-10-28T05:13:01Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "StellarFoundry/soroban-security-scanner",
+   "openLabelled": 15,
+   "oldest": "2026-10-28T18:26:27Z",
+   "newest": "2026-10-28T18:32:18Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Torrent998/Torrent-web",
+   "openLabelled": 15,
+   "oldest": "2026-11-07T22:08:33Z",
+   "newest": "2026-11-08T09:30:41Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Fortexa-stellar/Forttexa",
+   "openLabelled": 15,
+   "oldest": "2026-11-23T18:04:52Z",
+   "newest": "2026-11-24T19:33:08Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Steller-escaprt/stellarflow",
+   "openLabelled": 15,
+   "oldest": "2026-11-27T14:45:19Z",
+   "newest": "2026-11-27T14:45:32Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "legend-esc/carbonchain",
+   "openLabelled": 15,
+   "oldest": "2026-12-12T11:03:17Z",
+   "newest": "2026-12-12T15:12:14Z",
+   "program": "approved"
+  },
+  {
+   "repo": "teslims2/StellarKraal-",
+   "openLabelled": 14,
+   "oldest": "2026-04-19T03:42:44Z",
+   "newest": "2026-10-18T16:21:49Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Haroldwonder/AnchorKit",
+   "openLabelled": 14,
+   "oldest": "2026-04-20T10:27:56Z",
+   "newest": "2026-09-21T17:25:29Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ritik4ever/stellar-goal-vault",
+   "openLabelled": 14,
+   "oldest": "2026-04-22T15:11:32Z",
+   "newest": "2026-11-19T04:58:39Z",
+   "program": "approved"
+  },
+  {
+   "repo": "scout-off/scout-off-contracts",
+   "openLabelled": 14,
+   "oldest": "2026-06-27T21:42:22Z",
+   "newest": "2026-11-18T08:48:09Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ShadeProtocol/shade-stellar-contract",
+   "openLabelled": 14,
+   "oldest": "2026-06-28T22:59:22Z",
+   "newest": "2026-11-23T14:42:32Z",
+   "program": "approved"
+  },
+  {
+   "repo": "TRELLIS-STELLAR/Trellis-API",
+   "openLabelled": 14,
+   "oldest": "2026-09-19T12:37:24Z",
+   "newest": "2026-10-13T14:53:05Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Unbound224/Unbound-core",
+   "openLabelled": 14,
+   "oldest": "2026-11-07T21:49:27Z",
+   "newest": "2026-11-07T21:50:57Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Unbound224/Unbound-stellar",
+   "openLabelled": 14,
+   "oldest": "2026-11-07T21:51:15Z",
+   "newest": "2026-11-07T21:51:56Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Sideband34/Sideband-gateway",
+   "openLabelled": 14,
+   "oldest": "2026-11-07T21:56:26Z",
+   "newest": "2026-11-07T21:57:00Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Olumide-01/syncpay-web",
+   "openLabelled": 14,
+   "oldest": "2026-12-08T00:18:34Z",
+   "newest": "2026-12-08T00:19:14Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Mossad-esc/stellar-footprint-engine",
+   "openLabelled": 14,
+   "oldest": "2026-12-11T10:06:17Z",
+   "newest": "2026-12-12T05:33:47Z",
+   "program": "approved"
+  },
+  {
+   "repo": "davz7/MananaSeguro",
+   "openLabelled": 14,
+   "oldest": "2026-12-14T19:59:07Z",
+   "newest": "2026-12-14T19:59:25Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StreamFi-x/streamfi-frontend",
+   "openLabelled": 13,
+   "oldest": "2026-03-27T13:40:45Z",
+   "newest": "2026-11-18T12:23:03Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Neko-Protocol/Neko-Playground",
+   "openLabelled": 13,
+   "oldest": "2026-06-24T04:08:49Z",
+   "newest": "2026-08-29T15:24:03Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Hamplard-Hub/Hamplard-frontend",
+   "openLabelled": 13,
+   "oldest": "2026-06-24T16:50:13Z",
+   "newest": "2026-10-26T12:52:55Z",
+   "program": "approved"
+  },
+  {
+   "repo": "JSE-ORG/trust-link-frontend",
+   "openLabelled": 13,
+   "oldest": "2026-08-31T08:01:44Z",
+   "newest": "2026-11-23T19:52:22Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Deen-Bridge/dnb-frontend",
+   "openLabelled": 13,
+   "oldest": "2026-09-18T22:20:55Z",
+   "newest": "2026-11-18T07:18:05Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Agora-Events/agora",
+   "openLabelled": 13,
+   "oldest": "2026-09-23T22:10:36Z",
+   "newest": "2026-11-23T13:46:32Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Externalize-Labs/externalize",
+   "openLabelled": 13,
+   "oldest": "2026-10-07T20:41:33Z",
+   "newest": "2026-10-26T01:06:49Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "KeyLease-Security/keylease-core",
+   "openLabelled": 13,
+   "oldest": "2026-10-08T08:53:38Z",
+   "newest": "2026-11-15T12:03:40Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StellarCrove/lumenforge-docs",
+   "openLabelled": 13,
+   "oldest": "2026-10-09T23:13:48Z",
+   "newest": "2026-10-09T23:50:18Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Lumina-eX/TaskChain",
+   "openLabelled": 13,
+   "oldest": "2026-10-12T14:54:44Z",
+   "newest": "2026-12-13T13:53:09Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Lumina-eX/AnonChat",
+   "openLabelled": 13,
+   "oldest": "2026-10-12T15:10:45Z",
+   "newest": "2026-12-13T13:47:19Z",
+   "program": "approved"
+  },
+  {
+   "repo": "TevaLabs/Xelma-Blockchain",
+   "openLabelled": 13,
+   "oldest": "2026-10-19T14:12:14Z",
+   "newest": "2026-11-18T14:33:41Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Sideband34/Sideband-protocol",
+   "openLabelled": 13,
+   "oldest": "2026-11-07T20:49:30Z",
+   "newest": "2026-11-07T20:50:55Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Sideband34/Sideband-channels",
+   "openLabelled": 13,
+   "oldest": "2026-11-07T21:54:59Z",
+   "newest": "2026-11-07T21:55:33Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "codepacct/codepact-conventions",
+   "openLabelled": 13,
+   "oldest": "2026-11-29T16:36:22Z",
+   "newest": "2026-11-30T20:26:20Z",
+   "program": "approved"
+  },
+  {
+   "repo": "dotandev/hintents",
+   "openLabelled": 13,
+   "oldest": "2026-12-14T10:00:29Z",
+   "newest": "2026-12-14T10:01:31Z",
+   "program": "approved"
+  },
+  {
+   "repo": "harystyleseze/careguard",
+   "openLabelled": 12,
+   "oldest": "2026-04-24T21:42:41Z",
+   "newest": "2026-08-22T12:42:22Z",
+   "program": "approved"
+  },
+  {
+   "repo": "MergeFi/contracts",
+   "openLabelled": 12,
+   "oldest": "2026-07-15T20:26:11Z",
+   "newest": "2026-11-11T20:27:19Z",
+   "program": "approved"
+  },
+  {
+   "repo": "OpenKnight-Foundation/KnightVerse",
+   "openLabelled": 12,
+   "oldest": "2026-07-22T13:06:21Z",
+   "newest": "2026-11-18T10:58:40Z",
+   "program": "approved"
+  },
+  {
+   "repo": "OFFER-HUB/offer-hub-monorepo",
+   "openLabelled": 12,
+   "oldest": "2026-09-23T18:39:51Z",
+   "newest": "2026-11-23T15:08:43Z",
+   "program": "approved"
+  },
+  {
+   "repo": "HitEmPoka/StellPoker",
+   "openLabelled": 12,
+   "oldest": "2026-09-24T13:48:04Z",
+   "newest": "2026-11-20T16:03:24Z",
+   "program": "approved"
+  },
+  {
+   "repo": "MMM-pay/payflow-frontend",
+   "openLabelled": 12,
+   "oldest": "2026-10-12T21:32:17Z",
+   "newest": "2026-11-18T11:22:31Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Konfirm-xyz/konfirm-frontend",
+   "openLabelled": 12,
+   "oldest": "2026-10-15T13:30:59Z",
+   "newest": "2026-11-12T21:59:11Z",
+   "program": "approved"
+  },
+  {
+   "repo": "DelegoLabs/Delego-contracts",
+   "openLabelled": 12,
+   "oldest": "2026-10-20T06:01:43Z",
+   "newest": "2026-11-24T07:27:35Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Meet-hybrid/agentflow",
+   "openLabelled": 12,
+   "oldest": "2026-10-20T15:46:34Z",
+   "newest": "2026-10-20T15:47:02Z",
+   "program": "approved"
+  },
+  {
+   "repo": "RubbiLabs/RL-api",
+   "openLabelled": 12,
+   "oldest": "2026-10-28T05:10:59Z",
+   "newest": "2026-10-28T05:12:58Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "RubbiLabs/RL-frontend",
+   "openLabelled": 12,
+   "oldest": "2026-10-28T05:11:05Z",
+   "newest": "2026-10-28T05:12:55Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Sideband34/Sideband-mobile",
+   "openLabelled": 12,
+   "oldest": "2026-11-07T21:58:30Z",
+   "newest": "2026-11-07T21:59:00Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "plimsoll-protocol/plimsoll-app",
+   "openLabelled": 12,
+   "oldest": "2026-11-15T12:52:22Z",
+   "newest": "2026-11-24T19:06:53Z",
+   "program": "approved"
+  },
+  {
+   "repo": "LumenRoute/lumenbazaar-contracts",
+   "openLabelled": 12,
+   "oldest": "2026-11-16T22:08:28Z",
+   "newest": "2026-11-20T11:04:35Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Sororail/sororail-frontend",
+   "openLabelled": 12,
+   "oldest": "2026-11-17T11:04:01Z",
+   "newest": "2026-11-17T11:05:01Z",
+   "program": "approved"
+  },
+  {
+   "repo": "TevaLabs/Xelma-Frontend",
+   "openLabelled": 12,
+   "oldest": "2026-11-18T14:12:26Z",
+   "newest": "2026-11-18T14:19:46Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Web3Novalabs/predifi",
+   "openLabelled": 12,
+   "oldest": "2026-11-23T09:55:41Z",
+   "newest": "2026-11-23T09:56:16Z",
+   "program": "approved"
+  },
+  {
+   "repo": "LorenoXYZ/FionaX",
+   "openLabelled": 12,
+   "oldest": "2026-11-23T10:47:54Z",
+   "newest": "2026-11-23T10:48:30Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Secureflow-protocol/secureflow-contracts",
+   "openLabelled": 12,
+   "oldest": "2026-12-04T12:05:13Z",
+   "newest": "2026-12-04T12:05:42Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "plutodev1/ajobook-stellar",
+   "openLabelled": 12,
+   "oldest": "2026-12-07T07:22:50Z",
+   "newest": "2026-12-07T07:22:59Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "wraith-protocol/contracts",
+   "openLabelled": 12,
+   "oldest": "2026-12-12T22:51:01Z",
+   "newest": "2026-12-12T22:51:15Z",
+   "program": "approved"
+  },
+  {
+   "repo": "wraith-protocol/sdk",
+   "openLabelled": 12,
+   "oldest": "2026-12-12T22:51:21Z",
+   "newest": "2026-12-12T22:51:34Z",
+   "program": "approved"
+  },
+  {
+   "repo": "wraith-protocol/demo",
+   "openLabelled": 12,
+   "oldest": "2026-12-12T22:51:40Z",
+   "newest": "2026-12-12T22:51:53Z",
+   "program": "approved"
+  },
+  {
+   "repo": "wraith-protocol/docs",
+   "openLabelled": 12,
+   "oldest": "2026-12-12T22:51:59Z",
+   "newest": "2026-12-12T22:52:13Z",
+   "program": "approved"
+  },
+  {
+   "repo": "wraith-protocol/www",
+   "openLabelled": 12,
+   "oldest": "2026-12-12T22:52:19Z",
+   "newest": "2026-12-12T22:52:34Z",
+   "program": "approved"
+  },
+  {
+   "repo": "efstajas-test/test",
+   "openLabelled": 11,
+   "oldest": "2025-11-26T09:07:52Z",
+   "newest": "2026-02-04T09:43:34Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "zkpayroll/zk-payroll-sdk",
+   "openLabelled": 11,
+   "oldest": "2026-02-23T15:13:32Z",
+   "newest": "2026-10-18T14:04:56Z",
+   "program": "approved"
+  },
+  {
+   "repo": "verdant-bond-protocol/verdant-bond-protocol",
+   "openLabelled": 11,
+   "oldest": "2026-08-23T13:13:37Z",
+   "newest": "2026-11-18T15:38:29Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ASTROIDX556/astroid-sdk",
+   "openLabelled": 11,
+   "oldest": "2026-08-26T11:05:52Z",
+   "newest": "2026-11-21T20:55:40Z",
+   "program": "approved"
+  },
+  {
+   "repo": "LumenRoute/lumenbazaar-backend",
+   "openLabelled": 11,
+   "oldest": "2026-09-07T21:51:07Z",
+   "newest": "2026-11-16T22:07:29Z",
+   "program": "approved"
+  },
+  {
+   "repo": "tetedu/tuitio-frontend",
+   "openLabelled": 11,
+   "oldest": "2026-09-08T15:44:09Z",
+   "newest": "2026-12-04T13:38:07Z",
+   "program": "approved"
+  },
+  {
+   "repo": "soroban-forge-labs/soroban-forge",
+   "openLabelled": 11,
+   "oldest": "2026-09-29T22:56:18Z",
+   "newest": "2026-11-23T10:49:22Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Externalize-Labs/externalize-node",
+   "openLabelled": 11,
+   "oldest": "2026-10-07T20:44:55Z",
+   "newest": "2026-10-26T01:07:03Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "dark-princezz/stellar-hooks",
+   "openLabelled": 11,
+   "oldest": "2026-10-16T00:25:52Z",
+   "newest": "2026-10-16T00:26:15Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Unbound224/Unbound-site",
+   "openLabelled": 11,
+   "oldest": "2026-11-07T21:52:25Z",
+   "newest": "2026-11-07T21:52:53Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Unbound224/Unbound-mobile",
+   "openLabelled": 11,
+   "oldest": "2026-11-07T21:53:25Z",
+   "newest": "2026-11-07T21:53:53Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Stellar-AgriFlow/agriflow-oracle-network",
+   "openLabelled": 11,
+   "oldest": "2026-11-10T12:13:16Z",
+   "newest": "2026-11-10T12:13:47Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Health-watchers/health_watchers",
+   "openLabelled": 11,
+   "oldest": "2026-11-18T14:50:15Z",
+   "newest": "2026-11-18T14:51:00Z",
+   "program": "approved"
+  },
+  {
+   "repo": "stellar-wrappers/wrapper-check",
+   "openLabelled": 11,
+   "oldest": "2026-12-07T21:11:44Z",
+   "newest": "2026-12-08T06:19:09Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "ritik4ever/stellar-stream",
+   "openLabelled": 10,
+   "oldest": "2026-05-26T07:20:01Z",
+   "newest": "2026-09-23T19:25:01Z",
+   "program": "approved"
+  },
+  {
+   "repo": "vjuliaife/TariffShield",
+   "openLabelled": 10,
+   "oldest": "2026-06-23T18:44:41Z",
+   "newest": "2026-07-27T19:21:45Z",
+   "program": "approved"
+  },
+  {
+   "repo": "nathydre21/wata-board",
+   "openLabelled": 10,
+   "oldest": "2026-07-23T20:04:54Z",
+   "newest": "2026-07-23T20:06:26Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Navin-xmr/navin-contracts",
+   "openLabelled": 10,
+   "oldest": "2026-07-27T14:45:52Z",
+   "newest": "2026-11-21T20:02:08Z",
+   "program": "approved"
+  },
+  {
+   "repo": "BigNathan1/CoopLumen",
+   "openLabelled": 10,
+   "oldest": "2026-07-28T16:58:31Z",
+   "newest": "2026-08-26T16:25:42Z",
+   "program": "approved"
+  },
+  {
+   "repo": "kindfi-org/kindfi",
+   "openLabelled": 10,
+   "oldest": "2026-08-25T14:42:32Z",
+   "newest": "2026-11-20T14:52:40Z",
+   "program": "approved"
+  },
+  {
+   "repo": "sauravs296/PayGate",
+   "openLabelled": 10,
+   "oldest": "2026-09-14T08:41:05Z",
+   "newest": "2026-09-14T08:53:15Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Octo-Protocol-org/Octo-Protocol",
+   "openLabelled": 10,
+   "oldest": "2026-11-18T22:42:36Z",
+   "newest": "2026-11-18T22:43:27Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Secureflow-protocol/secureflow-backend",
+   "openLabelled": 10,
+   "oldest": "2026-12-04T12:06:00Z",
+   "newest": "2026-12-04T12:06:25Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Secureflow-protocol/secureflow-frontend",
+   "openLabelled": 10,
+   "oldest": "2026-12-04T12:06:42Z",
+   "newest": "2026-12-04T12:07:08Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "pendulum-max/Veritag",
+   "openLabelled": 10,
+   "oldest": "2026-12-12T07:49:18Z",
+   "newest": "2026-12-12T08:02:11Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Protocol-Guild/PayD",
+   "openLabelled": 9,
+   "oldest": "2026-02-25T14:07:29Z",
+   "newest": "2026-03-08T10:33:21Z",
+   "program": "not listed",
+   "sameNameAsApproved": "Gildado/PayD"
+  },
+  {
+   "repo": "Space-Nebula/stellar-nebula-nomad",
+   "openLabelled": 9,
+   "oldest": "2026-03-29T16:35:44Z",
+   "newest": "2026-11-18T11:23:10Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Web3Novalabs/Nevo",
+   "openLabelled": 9,
+   "oldest": "2026-04-23T16:50:33Z",
+   "newest": "2026-11-19T01:24:39Z",
+   "program": "approved"
+  },
+  {
+   "repo": "scout-off/scout-off-backend",
+   "openLabelled": 9,
+   "oldest": "2026-06-25T14:40:52Z",
+   "newest": "2026-11-18T08:41:06Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Stack-Rocks/stackpay-backend",
+   "openLabelled": 9,
+   "oldest": "2026-07-15T04:18:40Z",
+   "newest": "2026-07-15T04:18:48Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Stack-Rocks/stackpay-frontend",
+   "openLabelled": 9,
+   "oldest": "2026-07-15T04:18:49Z",
+   "newest": "2026-07-15T04:18:56Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Stellarkard/Stellar_Card",
+   "openLabelled": 9,
+   "oldest": "2026-07-28T06:41:58Z",
+   "newest": "2026-09-28T08:17:29Z",
+   "program": "approved"
+  },
+  {
+   "repo": "dupdab/dupdap-frontend",
+   "openLabelled": 9,
+   "oldest": "2026-08-24T14:29:05Z",
+   "newest": "2026-11-18T15:37:53Z",
+   "program": "approved"
+  },
+  {
+   "repo": "tetedu/tuitio-contract",
+   "openLabelled": 9,
+   "oldest": "2026-09-08T15:43:11Z",
+   "newest": "2026-10-09T22:26:38Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Lokt-In/loktin",
+   "openLabelled": 9,
+   "oldest": "2026-09-23T09:51:55Z",
+   "newest": "2026-09-23T10:30:52Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Use-Tessera/tessera",
+   "openLabelled": 9,
+   "oldest": "2026-10-07T20:48:05Z",
+   "newest": "2026-10-08T09:46:46Z",
+   "program": "not listed",
+   "sameNameAsApproved": "A4-Stellar/Tessera"
+  },
+  {
+   "repo": "SetOff-Org/setoff-clearing",
+   "openLabelled": 9,
+   "oldest": "2026-10-07T20:58:14Z",
+   "newest": "2026-10-08T09:44:07Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "tetedu/tuitio-backend",
+   "openLabelled": 9,
+   "oldest": "2026-10-09T22:26:52Z",
+   "newest": "2026-12-04T13:37:56Z",
+   "program": "approved"
+  },
+  {
+   "repo": "useconcord/concord",
+   "openLabelled": 9,
+   "oldest": "2026-10-16T18:56:58Z",
+   "newest": "2026-10-16T20:28:58Z",
+   "program": "approved"
+  },
+  {
+   "repo": "MetroLogic/fluxapay_contract",
+   "openLabelled": 9,
+   "oldest": "2026-11-20T19:15:59Z",
+   "newest": "2026-11-20T19:16:24Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Yormee-103/PayLoop",
+   "openLabelled": 9,
+   "oldest": "2026-11-21T15:13:17Z",
+   "newest": "2026-11-22T17:25:15Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StreamGive/streamgive-contracts",
+   "openLabelled": 9,
+   "oldest": "2026-11-22T14:19:42Z",
+   "newest": "2026-11-22T14:22:22Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Vymed-Health/Vymed-backend",
+   "openLabelled": 9,
+   "oldest": "2026-12-03T14:13:55Z",
+   "newest": "2026-12-03T14:14:17Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Vymed-Health/Vymed-contracts",
+   "openLabelled": 9,
+   "oldest": "2026-12-03T14:14:31Z",
+   "newest": "2026-12-03T14:14:52Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "YieldLens/YieldLens-backend",
+   "openLabelled": 9,
+   "oldest": "2026-12-03T14:15:34Z",
+   "newest": "2026-12-03T14:16:01Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "YieldLens/YieldLens-contract",
+   "openLabelled": 9,
+   "oldest": "2026-12-03T14:16:13Z",
+   "newest": "2026-12-03T14:16:33Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "ShieldedPay/ShieldedPay-contract",
+   "openLabelled": 9,
+   "oldest": "2026-12-03T14:16:44Z",
+   "newest": "2026-12-03T14:17:07Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "ShieldedPay/ShieldedPay-backend",
+   "openLabelled": 9,
+   "oldest": "2026-12-03T14:17:19Z",
+   "newest": "2026-12-03T14:17:41Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "stellar-wrappers/venue-context",
+   "openLabelled": 9,
+   "oldest": "2026-12-07T21:11:11Z",
+   "newest": "2026-12-08T06:19:06Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "WeAcademy/ByteChain-Academy",
+   "openLabelled": 8,
+   "oldest": "2026-02-19T12:15:04Z",
+   "newest": "2026-04-21T10:52:07Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Space-Nebula/stellar-nebula-frontend",
+   "openLabelled": 8,
+   "oldest": "2026-05-26T17:04:19Z",
+   "newest": "2026-11-23T12:28:52Z",
+   "program": "approved"
+  },
+  {
+   "repo": "AudioBitsStellar/AudioBlocks_For_Artist",
+   "openLabelled": 8,
+   "oldest": "2026-06-22T22:29:47Z",
+   "newest": "2026-11-12T21:11:36Z",
+   "program": "approved"
+  },
+  {
+   "repo": "mind-vault-1/mindvault",
+   "openLabelled": 8,
+   "oldest": "2026-07-30T00:33:27Z",
+   "newest": "2026-11-20T04:17:02Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Alien-Protocol/Alien-Protocol",
+   "openLabelled": 8,
+   "oldest": "2026-09-11T04:34:54Z",
+   "newest": "2026-10-16T04:02:41Z",
+   "program": "approved"
+  },
+  {
+   "repo": "DigiNodes/stellarforge-cli",
+   "openLabelled": 8,
+   "oldest": "2026-09-17T13:37:19Z",
+   "newest": "2026-11-13T20:08:04Z",
+   "program": "approved"
+  },
+  {
+   "repo": "BuenDia-Builders/be-energy",
+   "openLabelled": 8,
+   "oldest": "2026-09-23T01:39:45Z",
+   "newest": "2026-10-11T23:36:51Z",
+   "program": "approved"
+  },
+  {
+   "repo": "mux-labs/mux-docs",
+   "openLabelled": 8,
+   "oldest": "2026-09-23T14:04:06Z",
+   "newest": "2026-09-23T14:10:09Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "agnesnaomiolim-cloud/Stellar-forge",
+   "openLabelled": 8,
+   "oldest": "2026-09-26T06:02:35Z",
+   "newest": "2026-11-21T17:53:35Z",
+   "program": "approved"
+  },
+  {
+   "repo": "MergeFi/backend",
+   "openLabelled": 8,
+   "oldest": "2026-09-27T21:58:53Z",
+   "newest": "2026-11-12T01:33:13Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Sorokit/ui",
+   "openLabelled": 8,
+   "oldest": "2026-10-14T19:12:20Z",
+   "newest": "2026-11-18T09:47:04Z",
+   "program": "approved"
+  },
+  {
+   "repo": "soroban-forge-labs/soroban-lens",
+   "openLabelled": 8,
+   "oldest": "2026-10-14T21:00:19Z",
+   "newest": "2026-11-25T12:37:38Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StellarState/SS-backend",
+   "openLabelled": 8,
+   "oldest": "2026-10-18T14:01:27Z",
+   "newest": "2026-11-20T11:19:17Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Corridorh/corridor",
+   "openLabelled": 8,
+   "oldest": "2026-10-21T04:45:07Z",
+   "newest": "2026-10-21T04:46:04Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Altacon-Labs/RevMarket",
+   "openLabelled": 8,
+   "oldest": "2026-11-13T11:32:32Z",
+   "newest": "2026-11-24T01:56:41Z",
+   "program": "approved"
+  },
+  {
+   "repo": "akkuea/akkuea",
+   "openLabelled": 8,
+   "oldest": "2026-11-15T21:03:28Z",
+   "newest": "2026-12-13T21:50:43Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ushpraise/Starfund-contracts",
+   "openLabelled": 8,
+   "oldest": "2026-11-16T17:50:28Z",
+   "newest": "2026-11-16T17:51:36Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ramspec-labs/rampspec-frontend",
+   "openLabelled": 8,
+   "oldest": "2026-11-16T22:59:53Z",
+   "newest": "2026-11-16T23:00:10Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Waffle-finance/waffle-finance-core",
+   "openLabelled": 8,
+   "oldest": "2026-11-17T11:37:35Z",
+   "newest": "2026-11-17T11:37:59Z",
+   "program": "approved"
+  },
+  {
+   "repo": "DonCervantes/MP-Drips-Kivo",
+   "openLabelled": 8,
+   "oldest": "2026-11-17T15:27:57Z",
+   "newest": "2026-11-17T15:28:18Z",
+   "program": "approved"
+  },
+  {
+   "repo": "pugsley76/glassbox",
+   "openLabelled": 8,
+   "oldest": "2026-11-19T03:38:36Z",
+   "newest": "2026-11-19T03:39:03Z",
+   "program": "approved"
+  },
+  {
+   "repo": "stellar-optics/stellar-focus",
+   "openLabelled": 8,
+   "oldest": "2026-11-19T12:59:56Z",
+   "newest": "2026-11-23T08:29:38Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Stellar-Hacks-Labs/StellarHacks-Issues",
+   "openLabelled": 8,
+   "oldest": "2026-11-20T16:11:33Z",
+   "newest": "2026-11-20T16:12:32Z",
+   "program": "approved"
+  },
+  {
+   "repo": "RevenantLabs/RevyHub",
+   "openLabelled": 8,
+   "oldest": "2026-11-23T10:47:18Z",
+   "newest": "2026-11-23T10:47:38Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Vymed-Health/Vymed-frontend",
+   "openLabelled": 8,
+   "oldest": "2026-12-03T14:13:26Z",
+   "newest": "2026-12-03T14:13:44Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "YieldLens/YieldLens-frontend",
+   "openLabelled": 8,
+   "oldest": "2026-12-03T14:15:05Z",
+   "newest": "2026-12-03T14:15:23Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "ShieldedPay/shieldedPay-frontend",
+   "openLabelled": 8,
+   "oldest": "2026-12-03T14:17:52Z",
+   "newest": "2026-12-03T14:18:10Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "burnrate667/burnrate-cli",
+   "openLabelled": 8,
+   "oldest": "2026-12-08T08:20:50Z",
+   "newest": "2026-12-08T08:23:13Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "StrataFlow-Org/strataflow-web",
+   "openLabelled": 8,
+   "oldest": "2026-12-09T00:17:18Z",
+   "newest": "2026-12-09T00:17:39Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Ballast667/ballast-contracts",
+   "openLabelled": 8,
+   "oldest": "2026-12-09T15:24:07Z",
+   "newest": "2026-12-09T15:25:31Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "SudiptaPaul-31/Codely",
+   "openLabelled": 8,
+   "oldest": "2026-12-13T14:10:58Z",
+   "newest": "2026-12-13T14:11:06Z",
+   "program": "approved"
+  },
+  {
+   "repo": "tupui/soroban-versioning",
+   "openLabelled": 7,
+   "oldest": "2025-06-29T12:04:48Z",
+   "newest": "2026-02-24T13:37:26Z",
+   "program": "approved"
+  },
+  {
+   "repo": "MesaChain/MesaChain",
+   "openLabelled": 7,
+   "oldest": "2025-08-26T17:13:49Z",
+   "newest": "2025-09-15T15:40:11Z",
+   "program": "approved"
+  },
+  {
+   "repo": "swiftpay-finance/swiftpay",
+   "openLabelled": 7,
+   "oldest": "2026-05-04T14:02:15Z",
+   "newest": "2026-05-04T14:26:47Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Invoice-Liquidity-Network/Invoice-Liquidity-Network",
+   "openLabelled": 7,
+   "oldest": "2026-06-01T10:28:36Z",
+   "newest": "2026-09-22T09:50:18Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Stellar-Prex/Oryn-Finance",
+   "openLabelled": 7,
+   "oldest": "2026-06-13T07:02:06Z",
+   "newest": "2026-07-23T13:06:04Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Healthy-Stellar/Healthy-Stellar-backend",
+   "openLabelled": 7,
+   "oldest": "2026-06-23T05:00:19Z",
+   "newest": "2026-11-24T17:36:57Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Fundable-Protocol/Backend",
+   "openLabelled": 7,
+   "oldest": "2026-06-24T14:28:35Z",
+   "newest": "2026-06-29T20:34:54Z",
+   "program": "approved"
+  },
+  {
+   "repo": "stellium-protocol/stellium-frontend",
+   "openLabelled": 7,
+   "oldest": "2026-07-07T00:30:38Z",
+   "newest": "2026-07-07T00:30:57Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Stack-Rocks/stackpay-contracts",
+   "openLabelled": 7,
+   "oldest": "2026-07-15T04:18:33Z",
+   "newest": "2026-07-15T04:18:39Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "El-Chapo-Npm/Soroban-Identity",
+   "openLabelled": 7,
+   "oldest": "2026-07-24T02:30:12Z",
+   "newest": "2026-11-21T20:55:43Z",
+   "program": "approved"
+  },
+  {
+   "repo": "cocor-tech/moistello-frontend",
+   "openLabelled": 7,
+   "oldest": "2026-07-24T07:22:28Z",
+   "newest": "2026-10-17T16:10:56Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Heliobond/contracts",
+   "openLabelled": 7,
+   "oldest": "2026-07-27T02:40:54Z",
+   "newest": "2026-11-12T22:12:42Z",
+   "program": "approved"
+  },
+  {
+   "repo": "RaceeyXo/use-stellar",
+   "openLabelled": 7,
+   "oldest": "2026-08-25T14:03:26Z",
+   "newest": "2026-11-19T12:14:11Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SwiftChainn/SwiftChain_Frontend",
+   "openLabelled": 7,
+   "oldest": "2026-08-27T08:31:30Z",
+   "newest": "2026-11-24T04:18:44Z",
+   "program": "approved"
+  },
+  {
+   "repo": "soroban-tooling/soroban-keeper-network",
+   "openLabelled": 7,
+   "oldest": "2026-08-29T22:31:20Z",
+   "newest": "2026-10-15T08:48:15Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StellarTickets/backend",
+   "openLabelled": 7,
+   "oldest": "2026-09-19T20:19:57Z",
+   "newest": "2026-11-18T10:55:35Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ourdao/ourdao-backend",
+   "openLabelled": 7,
+   "oldest": "2026-09-23T23:08:10Z",
+   "newest": "2026-11-13T11:57:35Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Primex-tech-Future/artificial-intelligence",
+   "openLabelled": 7,
+   "oldest": "2026-10-03T15:42:39Z",
+   "newest": "2026-10-21T09:20:36Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Use-Tessera/tessera-coordinator",
+   "openLabelled": 7,
+   "oldest": "2026-10-07T20:50:57Z",
+   "newest": "2026-10-08T09:43:07Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "SetOff-Org/setoff-contracts",
+   "openLabelled": 7,
+   "oldest": "2026-10-07T20:53:16Z",
+   "newest": "2026-10-07T20:54:08Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Agrisettle/HarvestLock",
+   "openLabelled": 7,
+   "oldest": "2026-10-13T13:14:56Z",
+   "newest": "2026-10-13T13:20:31Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ussyalfaks/ahjoorxmr-contract",
+   "openLabelled": 7,
+   "oldest": "2026-11-18T11:11:43Z",
+   "newest": "2026-11-18T11:42:32Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Primex-tech-labs/Educhain-Academy",
+   "openLabelled": 7,
+   "oldest": "2026-11-26T07:42:50Z",
+   "newest": "2026-12-11T14:53:53Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "stellar-wrappers/asset-identity",
+   "openLabelled": 7,
+   "oldest": "2026-12-07T21:10:43Z",
+   "newest": "2026-12-08T06:19:03Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Havoc67/havoc-crate",
+   "openLabelled": 7,
+   "oldest": "2026-12-08T16:56:47Z",
+   "newest": "2026-12-08T16:57:33Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "DOME-security/Dome-frontend",
+   "openLabelled": 7,
+   "oldest": "2026-12-09T08:33:10Z",
+   "newest": "2026-12-09T08:33:22Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Forkast667/Forkast-engine",
+   "openLabelled": 7,
+   "oldest": "2026-12-09T15:14:15Z",
+   "newest": "2026-12-09T15:16:01Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Forkast667/Forkast-cli",
+   "openLabelled": 7,
+   "oldest": "2026-12-09T15:16:52Z",
+   "newest": "2026-12-09T15:18:05Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Ballast667/ballast-sdk",
+   "openLabelled": 7,
+   "oldest": "2026-12-09T15:26:09Z",
+   "newest": "2026-12-09T15:27:23Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Steller-Base/soroban-guard",
+   "openLabelled": 7,
+   "oldest": "2026-12-11T14:53:55Z",
+   "newest": "2026-12-11T15:00:28Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "efstajas-test-org/org-test-repo",
+   "openLabelled": 6,
+   "oldest": "2026-02-12T14:40:49Z",
+   "newest": "2026-03-23T14:56:03Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "StellarConduit/stellarconduit-contracts",
+   "openLabelled": 6,
+   "oldest": "2026-03-05T12:55:39Z",
+   "newest": "2026-06-20T12:38:19Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "spiffamani/soroban-lint",
+   "openLabelled": 6,
+   "oldest": "2026-04-15T09:59:50Z",
+   "newest": "2026-04-15T13:59:08Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Dgetsylver/TurboLong",
+   "openLabelled": 6,
+   "oldest": "2026-04-19T15:21:45Z",
+   "newest": "2026-06-25T08:42:11Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Healthy-Stellar/contracts",
+   "openLabelled": 6,
+   "oldest": "2026-04-22T09:10:49Z",
+   "newest": "2026-11-18T06:25:58Z",
+   "program": "approved"
+  },
+  {
+   "repo": "privexlabs/BrandBlitz",
+   "openLabelled": 6,
+   "oldest": "2026-04-24T21:18:46Z",
+   "newest": "2026-07-27T17:43:25Z",
+   "program": "approved"
+  },
+  {
+   "repo": "yusufadeagbo/zksoroban",
+   "openLabelled": 6,
+   "oldest": "2026-05-22T14:54:19Z",
+   "newest": "2026-05-22T22:03:42Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Stellar-Ecosystem/lodestar",
+   "openLabelled": 6,
+   "oldest": "2026-06-15T16:13:02Z",
+   "newest": "2026-08-28T20:48:16Z",
+   "program": "approved"
+  },
+  {
+   "repo": "codecamefire/Portfolio-web",
+   "openLabelled": 6,
+   "oldest": "2026-06-24T08:19:34Z",
+   "newest": "2026-06-24T08:33:27Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "lernza/lernza",
+   "openLabelled": 6,
+   "oldest": "2026-07-26T17:25:49Z",
+   "newest": "2026-09-29T19:01:39Z",
+   "program": "approved"
+  },
+  {
+   "repo": "zkpayroll/zk-payroll-dashboard",
+   "openLabelled": 6,
+   "oldest": "2026-07-27T06:56:14Z",
+   "newest": "2026-10-21T15:27:13Z",
+   "program": "approved"
+  },
+  {
+   "repo": "conduit-protocol/streamFi-sdk",
+   "openLabelled": 6,
+   "oldest": "2026-07-29T22:59:41Z",
+   "newest": "2026-10-17T19:49:19Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Dione-b/caatinga",
+   "openLabelled": 6,
+   "oldest": "2026-08-07T03:52:52Z",
+   "newest": "2026-09-23T11:45:31Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Anchor-kit/anchor-kit",
+   "openLabelled": 6,
+   "oldest": "2026-08-24T12:05:40Z",
+   "newest": "2026-10-12T05:28:34Z",
+   "program": "approved"
+  },
+  {
+   "repo": "boundlessfi/builders",
+   "openLabelled": 6,
+   "oldest": "2026-09-26T08:30:12Z",
+   "newest": "2026-11-20T09:00:19Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Optimus-Primex/Primus",
+   "openLabelled": 6,
+   "oldest": "2026-10-03T11:53:21Z",
+   "newest": "2026-10-03T11:53:29Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Bum-blee-bee/stellar-ros-bridge",
+   "openLabelled": 6,
+   "oldest": "2026-10-09T12:41:25Z",
+   "newest": "2026-10-21T09:21:18Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "MMM-pay/payflow-contract",
+   "openLabelled": 6,
+   "oldest": "2026-10-12T21:16:43Z",
+   "newest": "2026-11-18T10:57:21Z",
+   "program": "approved"
+  },
+  {
+   "repo": "NFTopia-Foundation/nftopia-stellar",
+   "openLabelled": 6,
+   "oldest": "2026-10-13T17:47:09Z",
+   "newest": "2026-11-18T16:51:02Z",
+   "program": "approved"
+  },
+  {
+   "repo": "codebestia/clicked",
+   "openLabelled": 6,
+   "oldest": "2026-10-20T15:47:16Z",
+   "newest": "2026-10-20T15:47:31Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StellarPOS-App/backend",
+   "openLabelled": 6,
+   "oldest": "2026-10-27T17:33:56Z",
+   "newest": "2026-10-27T17:34:34Z",
+   "program": "approved"
+  },
+  {
+   "repo": "mux-labs/mux-backend",
+   "openLabelled": 6,
+   "oldest": "2026-11-17T12:48:41Z",
+   "newest": "2026-11-17T12:50:09Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Fracverse/InheritX",
+   "openLabelled": 6,
+   "oldest": "2026-11-18T08:27:29Z",
+   "newest": "2026-11-18T08:27:39Z",
+   "program": "approved"
+  },
+  {
+   "repo": "stellar-optics/stellar-xdr-lens",
+   "openLabelled": 6,
+   "oldest": "2026-11-18T09:13:17Z",
+   "newest": "2026-11-18T09:14:31Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SorobanCrashLab/soroban-crashlab",
+   "openLabelled": 6,
+   "oldest": "2026-11-18T22:46:11Z",
+   "newest": "2026-11-18T22:53:15Z",
+   "program": "approved"
+  },
+  {
+   "repo": "sorotrail/SoroBeacon",
+   "openLabelled": 6,
+   "oldest": "2026-11-19T20:46:31Z",
+   "newest": "2026-11-19T20:48:33Z",
+   "program": "approved"
+  },
+  {
+   "repo": "A4-Stellar/Tessera",
+   "openLabelled": 6,
+   "oldest": "2026-11-21T17:08:23Z",
+   "newest": "2026-11-23T11:52:06Z",
+   "program": "approved"
+  },
+  {
+   "repo": "DelegoLabs/Delego",
+   "openLabelled": 6,
+   "oldest": "2026-11-24T07:21:53Z",
+   "newest": "2026-11-24T07:25:52Z",
+   "program": "approved"
+  },
+  {
+   "repo": "redclay-labs/nairaramp-react",
+   "openLabelled": 6,
+   "oldest": "2026-11-28T15:53:36Z",
+   "newest": "2026-11-28T15:53:52Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Havoc67/havoc-target",
+   "openLabelled": 6,
+   "oldest": "2026-12-08T16:58:09Z",
+   "newest": "2026-12-08T16:58:39Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Lattice-Signer/latticesigner-contract",
+   "openLabelled": 6,
+   "oldest": "2026-12-09T15:19:50Z",
+   "newest": "2026-12-09T15:20:47Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Lattice-Signer/latticesigner-sdk",
+   "openLabelled": 6,
+   "oldest": "2026-12-09T15:21:19Z",
+   "newest": "2026-12-09T15:22:27Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Ballast667/ballast-simulation",
+   "openLabelled": 6,
+   "oldest": "2026-12-09T15:27:59Z",
+   "newest": "2026-12-09T15:29:49Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "thefifthdev/questboard",
+   "openLabelled": 5,
+   "oldest": "2026-06-01T16:19:26Z",
+   "newest": "2026-06-01T16:19:49Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "thefifthdev/vaultex",
+   "openLabelled": 5,
+   "oldest": "2026-06-01T17:20:09Z",
+   "newest": "2026-06-01T17:20:34Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "thefifthdev/stellarforge",
+   "openLabelled": 5,
+   "oldest": "2026-06-01T17:30:03Z",
+   "newest": "2026-06-01T17:30:23Z",
+   "program": "not listed",
+   "sameNameAsApproved": "0xLizTech/stellarforge"
+  },
+  {
+   "repo": "StellerCraft/craft",
+   "openLabelled": 5,
+   "oldest": "2026-06-23T11:43:43Z",
+   "newest": "2026-11-18T22:39:32Z",
+   "program": "approved"
+  },
+  {
+   "repo": "stellar-compliance-kit/compliance-primitives",
+   "openLabelled": 5,
+   "oldest": "2026-07-21T15:26:13Z",
+   "newest": "2026-11-18T14:51:13Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Kevin737866/stellar-defi-toolkit",
+   "openLabelled": 5,
+   "oldest": "2026-07-27T00:59:30Z",
+   "newest": "2026-07-27T01:00:24Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ASTROIDX556/astroid-contract",
+   "openLabelled": 5,
+   "oldest": "2026-08-28T12:10:04Z",
+   "newest": "2026-11-20T23:02:58Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ritik4ever/stellar-bounty-board",
+   "openLabelled": 5,
+   "oldest": "2026-09-23T11:56:45Z",
+   "newest": "2026-11-19T05:28:19Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Epta-Node/ai-net",
+   "openLabelled": 5,
+   "oldest": "2026-09-26T04:19:10Z",
+   "newest": "2026-10-16T05:41:58Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Parcel-Protocol/utix",
+   "openLabelled": 5,
+   "oldest": "2026-09-27T10:54:26Z",
+   "newest": "2026-11-20T08:57:03Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Micopay/micopay-protocol",
+   "openLabelled": 5,
+   "oldest": "2026-09-28T16:57:10Z",
+   "newest": "2026-11-24T05:44:45Z",
+   "program": "approved"
+  },
+  {
+   "repo": "0xLizTech/stellarforge",
+   "openLabelled": 5,
+   "oldest": "2026-10-15T10:03:22Z",
+   "newest": "2026-10-15T10:03:44Z",
+   "program": "approved"
+  },
+  {
+   "repo": "QuorumProof/QuorumProof",
+   "openLabelled": 5,
+   "oldest": "2026-10-15T16:36:43Z",
+   "newest": "2026-11-18T09:13:09Z",
+   "program": "approved"
+  },
+  {
+   "repo": "DevTobis/ballast",
+   "openLabelled": 5,
+   "oldest": "2026-10-16T15:48:23Z",
+   "newest": "2026-10-16T15:52:23Z",
+   "program": "approved"
+  },
+  {
+   "repo": "prism-explorer/prism",
+   "openLabelled": 5,
+   "oldest": "2026-10-19T05:04:38Z",
+   "newest": "2026-11-09T02:51:52Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Dantama022/stellar-sdk-example-hub",
+   "openLabelled": 5,
+   "oldest": "2026-10-19T09:09:44Z",
+   "newest": "2026-11-24T10:19:36Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Soumen1080/stellar-star",
+   "openLabelled": 5,
+   "oldest": "2026-10-19T14:24:56Z",
+   "newest": "2026-11-24T05:19:59Z",
+   "program": "approved"
+  },
+  {
+   "repo": "WeighInNG/WeighIn",
+   "openLabelled": 5,
+   "oldest": "2026-10-20T07:52:31Z",
+   "newest": "2026-11-18T15:15:28Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Novatip/novatip-backend",
+   "openLabelled": 5,
+   "oldest": "2026-10-20T08:51:07Z",
+   "newest": "2026-10-20T15:48:08Z",
+   "program": "approved"
+  },
+  {
+   "repo": "HyperDevTools/soroban-test-suite",
+   "openLabelled": 5,
+   "oldest": "2026-11-04T11:10:59Z",
+   "newest": "2026-11-06T11:32:48Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Dfunder/stellarAid-contract",
+   "openLabelled": 5,
+   "oldest": "2026-11-15T05:55:07Z",
+   "newest": "2026-11-15T05:55:28Z",
+   "program": "approved"
+  },
+  {
+   "repo": "LumenRoute/lumenbazaar-frontend",
+   "openLabelled": 5,
+   "oldest": "2026-11-16T22:06:26Z",
+   "newest": "2026-11-16T22:07:17Z",
+   "program": "approved"
+  },
+  {
+   "repo": "OracleDesk/OracleDesk-Backend",
+   "openLabelled": 5,
+   "oldest": "2026-11-18T13:14:33Z",
+   "newest": "2026-11-18T13:26:49Z",
+   "program": "approved"
+  },
+  {
+   "repo": "zeekman/Cross-Border-Payment-App-for-Africa",
+   "openLabelled": 5,
+   "oldest": "2026-11-18T15:55:36Z",
+   "newest": "2026-11-18T15:56:13Z",
+   "program": "approved"
+  },
+  {
+   "repo": "sonoflawal-1/Stellar-agent",
+   "openLabelled": 5,
+   "oldest": "2026-11-18T16:07:11Z",
+   "newest": "2026-11-18T16:07:52Z",
+   "program": "approved"
+  },
+  {
+   "repo": "soroworks/soroforge",
+   "openLabelled": 5,
+   "oldest": "2026-11-19T20:10:28Z",
+   "newest": "2026-11-19T20:10:50Z",
+   "program": "approved"
+  },
+  {
+   "repo": "aishatfks/chainsettle-contract",
+   "openLabelled": 5,
+   "oldest": "2026-11-19T21:50:34Z",
+   "newest": "2026-11-19T21:50:56Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "stellarkit-lab-devtools/stellarkit-api",
+   "openLabelled": 5,
+   "oldest": "2026-11-22T22:23:28Z",
+   "newest": "2026-11-24T19:19:13Z",
+   "program": "approved"
+  },
+  {
+   "repo": "CareConstellation/Heliora",
+   "openLabelled": 5,
+   "oldest": "2026-11-23T15:42:43Z",
+   "newest": "2026-11-24T09:30:41Z",
+   "program": "approved"
+  },
+  {
+   "repo": "CoralSwap-Finance/coralswap-docs",
+   "openLabelled": 5,
+   "oldest": "2026-11-23T19:20:57Z",
+   "newest": "2026-11-23T19:21:20Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "DelegoLabs/Delego-backend",
+   "openLabelled": 5,
+   "oldest": "2026-11-24T07:27:28Z",
+   "newest": "2026-11-24T07:30:56Z",
+   "program": "approved"
+  },
+  {
+   "repo": "viappToken/viapp",
+   "openLabelled": 5,
+   "oldest": "2026-11-26T14:52:50Z",
+   "newest": "2026-11-26T14:53:02Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "bamiebot-maker/ipin",
+   "openLabelled": 5,
+   "oldest": "2026-11-29T05:48:26Z",
+   "newest": "2026-12-02T07:09:55Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Forkast667/Forkast-action",
+   "openLabelled": 5,
+   "oldest": "2026-12-09T15:18:27Z",
+   "newest": "2026-12-09T15:19:20Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Lattice-Signer/latticesigner-demo",
+   "openLabelled": 5,
+   "oldest": "2026-12-09T15:22:54Z",
+   "newest": "2026-12-09T15:23:33Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "thefifthdev/trustcart",
+   "openLabelled": 4,
+   "oldest": "2026-06-01T17:02:13Z",
+   "newest": "2026-06-01T17:02:38Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "InsurNiffy/niff-Stellar-shurance",
+   "openLabelled": 4,
+   "oldest": "2026-06-23T11:47:36Z",
+   "newest": "2026-09-23T16:22:17Z",
+   "program": "approved"
+  },
+  {
+   "repo": "BreachDirect/RytScan",
+   "openLabelled": 4,
+   "oldest": "2026-06-24T22:57:30Z",
+   "newest": "2026-06-24T22:57:37Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Echo-Mirror-Butler/Echo-Mirror-Butler-",
+   "openLabelled": 4,
+   "oldest": "2026-06-28T10:25:27Z",
+   "newest": "2026-09-29T09:59:07Z",
+   "program": "approved"
+  },
+  {
+   "repo": "stellium-protocol/stellarpay-contracts",
+   "openLabelled": 4,
+   "oldest": "2026-07-07T00:29:44Z",
+   "newest": "2026-07-07T00:29:49Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "conduit-protocol/streamFi-contracts",
+   "openLabelled": 4,
+   "oldest": "2026-07-22T13:14:20Z",
+   "newest": "2026-07-27T16:26:35Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Facil-Pay/facilpay-contracts",
+   "openLabelled": 4,
+   "oldest": "2026-07-24T23:52:06Z",
+   "newest": "2026-11-18T14:37:34Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Soro-Bix/soroban-scaffold-templates",
+   "openLabelled": 4,
+   "oldest": "2026-08-08T14:46:10Z",
+   "newest": "2026-08-08T14:47:34Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "TrustUp-app/TrustUp-Frontend",
+   "openLabelled": 4,
+   "oldest": "2026-08-17T22:10:54Z",
+   "newest": "2026-09-23T18:56:59Z",
+   "program": "approved"
+  },
+  {
+   "repo": "3K1-Labs/latch-mobile",
+   "openLabelled": 4,
+   "oldest": "2026-08-24T10:53:52Z",
+   "newest": "2026-08-31T23:49:20Z",
+   "program": "approved"
+  },
+  {
+   "repo": "mohraj123/Kovara",
+   "openLabelled": 4,
+   "oldest": "2026-08-24T15:43:31Z",
+   "newest": "2026-11-15T20:54:11Z",
+   "program": "approved"
+  },
+  {
+   "repo": "C-Address-Onboarding-Bridge/C-Address-Onboarding-Bridge--Contract",
+   "openLabelled": 4,
+   "oldest": "2026-09-23T13:12:47Z",
+   "newest": "2026-10-15T07:41:14Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Iris-IV/ProofOfHeart-stellar",
+   "openLabelled": 4,
+   "oldest": "2026-09-25T18:49:28Z",
+   "newest": "2026-10-15T15:08:07Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SoroWill/sorowill-contracts",
+   "openLabelled": 4,
+   "oldest": "2026-09-26T15:14:24Z",
+   "newest": "2026-09-26T15:14:31Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SetOff-Org/setoff-engine",
+   "openLabelled": 4,
+   "oldest": "2026-10-07T20:55:35Z",
+   "newest": "2026-10-07T20:56:09Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Galaxy-KJ/Galaxy-DevKit",
+   "openLabelled": 4,
+   "oldest": "2026-10-15T08:12:32Z",
+   "newest": "2026-11-22T20:04:29Z",
+   "program": "approved"
+  },
+  {
+   "repo": "EF-CHAIN/SendAm",
+   "openLabelled": 4,
+   "oldest": "2026-10-15T11:04:39Z",
+   "newest": "2026-11-18T21:28:32Z",
+   "program": "approved"
+  },
+  {
+   "repo": "soroban-testkit/testkit-interface",
+   "openLabelled": 4,
+   "oldest": "2026-10-15T14:02:57Z",
+   "newest": "2026-10-15T14:03:11Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SO4-Markets/interface",
+   "openLabelled": 4,
+   "oldest": "2026-10-15T19:48:47Z",
+   "newest": "2026-10-15T19:49:31Z",
+   "program": "approved"
+  },
+  {
+   "repo": "aishatfks/chainsettle-backend",
+   "openLabelled": 4,
+   "oldest": "2026-10-16T08:23:24Z",
+   "newest": "2026-11-19T22:08:37Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Xconfess/Xconfess",
+   "openLabelled": 4,
+   "oldest": "2026-10-16T12:27:13Z",
+   "newest": "2026-10-20T17:54:32Z",
+   "program": "approved"
+  },
+  {
+   "repo": "solutions-plug/predictIQ",
+   "openLabelled": 4,
+   "oldest": "2026-10-17T10:14:04Z",
+   "newest": "2026-10-17T10:14:21Z",
+   "program": "approved"
+  },
+  {
+   "repo": "hman38705/socialflow-ai-dashboard",
+   "openLabelled": 4,
+   "oldest": "2026-10-17T10:22:57Z",
+   "newest": "2026-10-17T10:23:18Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Kalebtron1/Project-Vyn",
+   "openLabelled": 4,
+   "oldest": "2026-10-18T01:11:48Z",
+   "newest": "2026-10-18T01:11:56Z",
+   "program": "approved"
+  },
+  {
+   "repo": "stellar-compliance-kit/compliance-adapters",
+   "openLabelled": 4,
+   "oldest": "2026-10-19T09:12:49Z",
+   "newest": "2026-10-19T09:12:50Z",
+   "program": "approved"
+  },
+  {
+   "repo": "zendvolabs/zendvo",
+   "openLabelled": 4,
+   "oldest": "2026-10-21T06:55:55Z",
+   "newest": "2026-11-23T02:20:26Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Toolbox-Lab/Prism",
+   "openLabelled": 4,
+   "oldest": "2026-10-21T10:40:45Z",
+   "newest": "2026-11-23T13:50:09Z",
+   "program": "approved"
+  },
+  {
+   "repo": "khoap1220-hue/stellar-xdr-checkpoint-toolkit",
+   "openLabelled": 4,
+   "oldest": "2026-11-02T08:51:11Z",
+   "newest": "2026-11-02T08:51:14Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "SubPath-Protocol/subpath-contract",
+   "openLabelled": 4,
+   "oldest": "2026-11-04T09:50:55Z",
+   "newest": "2026-11-16T11:54:17Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "PolarisQ-xyz/polaris-oracle",
+   "openLabelled": 4,
+   "oldest": "2026-11-13T07:17:19Z",
+   "newest": "2026-11-13T07:47:36Z",
+   "program": "approved"
+  },
+  {
+   "repo": "VERITOKEN-xx/Veritoken",
+   "openLabelled": 4,
+   "oldest": "2026-11-14T13:38:51Z",
+   "newest": "2026-11-14T13:39:08Z",
+   "program": "approved"
+  },
+  {
+   "repo": "MDTechLabs/BridgeWise",
+   "openLabelled": 4,
+   "oldest": "2026-11-15T10:32:26Z",
+   "newest": "2026-11-15T10:33:34Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Ac0rdP/AccordProtocol",
+   "openLabelled": 4,
+   "oldest": "2026-11-15T14:49:26Z",
+   "newest": "2026-11-15T14:49:37Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Stellar-TrustBridge/trustbridge-contract",
+   "openLabelled": 4,
+   "oldest": "2026-11-16T10:42:00Z",
+   "newest": "2026-11-16T10:42:54Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SubPath-Protocol/subpath-app",
+   "openLabelled": 4,
+   "oldest": "2026-11-16T11:53:16Z",
+   "newest": "2026-11-16T11:53:49Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Feyisara2108/stellargive",
+   "openLabelled": 4,
+   "oldest": "2026-11-18T00:44:01Z",
+   "newest": "2026-11-18T00:44:18Z",
+   "program": "approved"
+  },
+  {
+   "repo": "DistinctCodes/AssetsUp",
+   "openLabelled": 4,
+   "oldest": "2026-11-18T09:06:22Z",
+   "newest": "2026-11-18T09:06:45Z",
+   "program": "approved"
+  },
+  {
+   "repo": "OracleDesk/OracleDesk-Frontend",
+   "openLabelled": 4,
+   "oldest": "2026-11-18T09:21:08Z",
+   "newest": "2026-11-18T09:21:45Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ussyalfaks/ahjoorxmr-frontend",
+   "openLabelled": 4,
+   "oldest": "2026-11-18T10:43:24Z",
+   "newest": "2026-11-18T10:43:35Z",
+   "program": "approved"
+  },
+  {
+   "repo": "bitruskespo-collab/Stellar-Dex-Chat",
+   "openLabelled": 4,
+   "oldest": "2026-11-18T16:03:24Z",
+   "newest": "2026-11-18T16:03:26Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Ndi-Fi/Ndi-Fi",
+   "openLabelled": 4,
+   "oldest": "2026-11-18T16:25:46Z",
+   "newest": "2026-11-18T16:26:53Z",
+   "program": "approved"
+  },
+  {
+   "repo": "stellar-alerts-labs/stellar-alerts",
+   "openLabelled": 4,
+   "oldest": "2026-11-18T16:54:00Z",
+   "newest": "2026-11-20T08:50:11Z",
+   "program": "approved"
+  },
+  {
+   "repo": "nostro-labs/nostro",
+   "openLabelled": 4,
+   "oldest": "2026-11-18T17:05:34Z",
+   "newest": "2026-11-18T17:07:11Z",
+   "program": "approved"
+  },
+  {
+   "repo": "JSE-ORG/trust-link-backend",
+   "openLabelled": 4,
+   "oldest": "2026-11-18T19:37:09Z",
+   "newest": "2026-11-18T19:37:22Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Smartdevs17/agenticpay",
+   "openLabelled": 4,
+   "oldest": "2026-11-19T06:44:35Z",
+   "newest": "2026-11-24T14:22:12Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Smartdevs17/SubTrackr",
+   "openLabelled": 4,
+   "oldest": "2026-11-19T06:52:28Z",
+   "newest": "2026-11-19T06:54:08Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Pidoko257/proxypay-frontend",
+   "openLabelled": 4,
+   "oldest": "2026-11-19T07:14:46Z",
+   "newest": "2026-11-19T07:14:50Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Stellar-Hive/stellar-stream-hive-frontend",
+   "openLabelled": 4,
+   "oldest": "2026-11-19T07:41:11Z",
+   "newest": "2026-11-19T07:41:23Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Teeeyanaa/CodeNomad",
+   "openLabelled": 4,
+   "oldest": "2026-11-19T13:05:01Z",
+   "newest": "2026-11-19T13:05:57Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SorobanTags/STcontract",
+   "openLabelled": 4,
+   "oldest": "2026-11-19T13:58:36Z",
+   "newest": "2026-11-19T13:58:43Z",
+   "program": "approved"
+  },
+  {
+   "repo": "augustina-jpg/scoopdope",
+   "openLabelled": 4,
+   "oldest": "2026-11-20T08:30:21Z",
+   "newest": "2026-11-20T08:30:41Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ramspec-labs/rampspec-contracts",
+   "openLabelled": 4,
+   "oldest": "2026-11-20T10:54:49Z",
+   "newest": "2026-11-20T10:54:55Z",
+   "program": "approved"
+  },
+  {
+   "repo": "vatal-system/Decentralized-Freelance-Payment-Platform",
+   "openLabelled": 4,
+   "oldest": "2026-11-20T11:32:07Z",
+   "newest": "2026-11-20T11:35:06Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StreamGive/streamgive-frontend",
+   "openLabelled": 4,
+   "oldest": "2026-11-22T14:28:37Z",
+   "newest": "2026-11-22T14:28:55Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Quid-proquo/Quid",
+   "openLabelled": 4,
+   "oldest": "2026-11-22T15:47:13Z",
+   "newest": "2026-11-23T15:30:01Z",
+   "program": "approved"
+  },
+  {
+   "repo": "aidline-org/aidline-contracts",
+   "openLabelled": 4,
+   "oldest": "2026-11-24T08:34:14Z",
+   "newest": "2026-11-25T10:15:24Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SoroScan/soroscan",
+   "openLabelled": 4,
+   "oldest": "2026-11-25T12:39:49Z",
+   "newest": "2026-11-25T12:40:05Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Primex-tech-labs/codepilot",
+   "openLabelled": 4,
+   "oldest": "2026-11-29T21:17:43Z",
+   "newest": "2026-12-11T14:53:52Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "burnrate667/burnrate-action",
+   "openLabelled": 4,
+   "oldest": "2026-12-08T08:24:36Z",
+   "newest": "2026-12-08T08:25:34Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "StrataFlow-Org/strataflow-backend",
+   "openLabelled": 4,
+   "oldest": "2026-12-09T00:17:55Z",
+   "newest": "2026-12-09T00:18:04Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Farm-credit/soroban-contracts",
+   "openLabelled": 3,
+   "oldest": "2026-03-27T20:40:56Z",
+   "newest": "2026-03-27T20:47:31Z",
+   "program": "approved"
+  },
+  {
+   "repo": "MentoNest/SkillSync_Contract",
+   "openLabelled": 3,
+   "oldest": "2026-03-27T20:47:20Z",
+   "newest": "2026-03-28T20:36:58Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Ali6nXI/stellar-drips",
+   "openLabelled": 3,
+   "oldest": "2026-04-03T19:36:08Z",
+   "newest": "2026-04-03T19:40:42Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Servora/StellarCert",
+   "openLabelled": 3,
+   "oldest": "2026-04-24T10:00:00Z",
+   "newest": "2026-11-18T18:00:59Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Betta-Pay/BettaPay-Frontend",
+   "openLabelled": 3,
+   "oldest": "2026-06-21T18:24:17Z",
+   "newest": "2026-11-15T11:23:31Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SoroStream/sorostream-contracts",
+   "openLabelled": 3,
+   "oldest": "2026-06-26T12:15:49Z",
+   "newest": "2026-08-27T13:54:49Z",
+   "program": "approved"
+  },
+  {
+   "repo": "stellium-protocol/stellium-sdk",
+   "openLabelled": 3,
+   "oldest": "2026-07-07T00:30:03Z",
+   "newest": "2026-07-07T00:30:10Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Healthy-Stellar/Healthy-Stellar-frontend",
+   "openLabelled": 3,
+   "oldest": "2026-07-25T17:03:46Z",
+   "newest": "2026-07-25T17:04:10Z",
+   "program": "approved"
+  },
+  {
+   "repo": "BuidlZone-Labs/zicket-web",
+   "openLabelled": 3,
+   "oldest": "2026-07-29T13:06:38Z",
+   "newest": "2026-07-30T12:56:48Z",
+   "program": "approved"
+  },
+  {
+   "repo": "D-Bluemooon/stellar-drips-donation-widget",
+   "openLabelled": 3,
+   "oldest": "2026-08-07T19:19:51Z",
+   "newest": "2026-08-07T19:24:53Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "D-Bluemooon/stellar-ledger-inspector-cli",
+   "openLabelled": 3,
+   "oldest": "2026-08-07T22:41:27Z",
+   "newest": "2026-08-07T22:44:23Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "D-Bluemooon/stellar-endpoint-health-bot",
+   "openLabelled": 3,
+   "oldest": "2026-08-08T21:59:58Z",
+   "newest": "2026-08-08T22:04:04Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "LedgerParity/ledger-parity-core",
+   "openLabelled": 3,
+   "oldest": "2026-08-14T11:12:57Z",
+   "newest": "2026-08-14T11:13:05Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "SUMAN967-GHOSH/PayFlux",
+   "openLabelled": 3,
+   "oldest": "2026-08-25T20:58:22Z",
+   "newest": "2026-08-25T20:59:32Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Echo-Mirror-Butler/echomirror-sdk",
+   "openLabelled": 3,
+   "oldest": "2026-08-27T17:01:00Z",
+   "newest": "2026-09-28T13:07:29Z",
+   "program": "approved"
+  },
+  {
+   "repo": "OFFER-HUB/OFFER-HUB-Frontend",
+   "openLabelled": 3,
+   "oldest": "2026-08-28T23:05:47Z",
+   "newest": "2026-08-28T23:06:15Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ShoeSafari-Org/ShoeSafari",
+   "openLabelled": 3,
+   "oldest": "2026-09-06T11:18:07Z",
+   "newest": "2026-09-06T11:18:17Z",
+   "program": "approved"
+  },
+  {
+   "repo": "D-Bluemooon/soroban-stream-fund",
+   "openLabelled": 3,
+   "oldest": "2026-09-15T04:56:41Z",
+   "newest": "2026-09-15T05:01:20Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "D-Bluemooon/soroban-milestone-escrow",
+   "openLabelled": 3,
+   "oldest": "2026-09-15T15:49:31Z",
+   "newest": "2026-09-15T15:52:58Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "D-Bluemooon/soroban-contributor-points",
+   "openLabelled": 3,
+   "oldest": "2026-09-15T16:23:10Z",
+   "newest": "2026-09-15T16:27:05Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "anchor-tools/stellar-anchor-doctor",
+   "openLabelled": 3,
+   "oldest": "2026-10-08T21:18:15Z",
+   "newest": "2026-10-08T21:18:24Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Vynix-Labs/Soroban-state-lens",
+   "openLabelled": 3,
+   "oldest": "2026-10-12T08:35:51Z",
+   "newest": "2026-10-12T08:38:59Z",
+   "program": "approved"
+  },
+  {
+   "repo": "DocForum/docforum-escrow",
+   "openLabelled": 3,
+   "oldest": "2026-10-12T22:03:37Z",
+   "newest": "2026-10-12T22:18:27Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Stellar-TrustBridge/trustbridge-action",
+   "openLabelled": 3,
+   "oldest": "2026-10-14T15:27:08Z",
+   "newest": "2026-10-14T15:27:29Z",
+   "program": "approved"
+  },
+  {
+   "repo": "soroworks/soroprobe",
+   "openLabelled": 3,
+   "oldest": "2026-10-14T19:34:50Z",
+   "newest": "2026-11-19T20:19:07Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StellarEdu/StellarEduPay",
+   "openLabelled": 3,
+   "oldest": "2026-10-15T11:08:18Z",
+   "newest": "2026-10-15T11:08:21Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SiLioLabs/PayFlow",
+   "openLabelled": 3,
+   "oldest": "2026-10-15T15:13:45Z",
+   "newest": "2026-11-17T16:31:09Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Stellar-songifi/lyricsflip-toolkit",
+   "openLabelled": 3,
+   "oldest": "2026-10-16T11:11:53Z",
+   "newest": "2026-10-16T11:13:35Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StreamGive/streamgive-backend",
+   "openLabelled": 3,
+   "oldest": "2026-10-19T15:58:29Z",
+   "newest": "2026-11-18T20:02:34Z",
+   "program": "approved"
+  },
+  {
+   "repo": "MMM-pay/payflow-backend",
+   "openLabelled": 3,
+   "oldest": "2026-10-20T14:43:04Z",
+   "newest": "2026-10-20T14:43:14Z",
+   "program": "approved"
+  },
+  {
+   "repo": "HyperDevTools/stellar-defi-analytics",
+   "openLabelled": 3,
+   "oldest": "2026-11-06T11:32:48Z",
+   "newest": "2026-11-06T11:32:48Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "OGRoute/openajo-contract",
+   "openLabelled": 3,
+   "oldest": "2026-11-15T12:53:35Z",
+   "newest": "2026-11-15T12:54:04Z",
+   "program": "approved"
+  },
+  {
+   "repo": "chioma-housing-protocol-I/chioma",
+   "openLabelled": 3,
+   "oldest": "2026-11-16T21:28:02Z",
+   "newest": "2026-11-16T21:28:41Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Rentars/Rentars",
+   "openLabelled": 3,
+   "oldest": "2026-11-17T11:56:28Z",
+   "newest": "2026-11-17T11:56:31Z",
+   "program": "approved"
+  },
+  {
+   "repo": "OpenLedger-Foundation/Kora-Frontend",
+   "openLabelled": 3,
+   "oldest": "2026-11-17T20:10:18Z",
+   "newest": "2026-11-17T20:11:19Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Konfirm-xyz/konfirm-backend",
+   "openLabelled": 3,
+   "oldest": "2026-11-18T07:42:34Z",
+   "newest": "2026-11-18T07:42:52Z",
+   "program": "approved"
+  },
+  {
+   "repo": "trustpay-escrow/trustpay-escrow",
+   "openLabelled": 3,
+   "oldest": "2026-11-18T11:18:08Z",
+   "newest": "2026-11-18T11:20:24Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ourdao/ourdao-frontend",
+   "openLabelled": 3,
+   "oldest": "2026-11-18T15:20:31Z",
+   "newest": "2026-11-18T15:21:23Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Micopay/micopay-cafe",
+   "openLabelled": 3,
+   "oldest": "2026-11-19T02:21:13Z",
+   "newest": "2026-11-19T04:17:44Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SorobanTags/STbackend",
+   "openLabelled": 3,
+   "oldest": "2026-11-19T11:06:49Z",
+   "newest": "2026-11-19T11:07:39Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Dantama022/stellar-api-inspector",
+   "openLabelled": 3,
+   "oldest": "2026-11-19T14:24:32Z",
+   "newest": "2026-11-19T14:25:24Z",
+   "program": "approved"
+  },
+  {
+   "repo": "soroworks/sorovault",
+   "openLabelled": 3,
+   "oldest": "2026-11-19T15:20:02Z",
+   "newest": "2026-11-19T15:22:31Z",
+   "program": "approved"
+  },
+  {
+   "repo": "aishatfks/chainsettle-frontend",
+   "openLabelled": 3,
+   "oldest": "2026-11-19T22:24:41Z",
+   "newest": "2026-11-19T22:24:50Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "FaveTeamz/workload-governor",
+   "openLabelled": 3,
+   "oldest": "2026-11-20T10:45:05Z",
+   "newest": "2026-11-20T10:45:12Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Carbon-Ledger-stellar/carbonledger",
+   "openLabelled": 3,
+   "oldest": "2026-11-22T04:06:04Z",
+   "newest": "2026-11-22T04:06:08Z",
+   "program": "approved"
+  },
+  {
+   "repo": "DevQwinB/Verity",
+   "openLabelled": 3,
+   "oldest": "2026-11-22T06:24:23Z",
+   "newest": "2026-11-22T06:24:51Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Tx-wats/web",
+   "openLabelled": 3,
+   "oldest": "2026-11-22T15:04:51Z",
+   "newest": "2026-11-23T17:06:23Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Smartdevs17/stellarlend",
+   "openLabelled": 3,
+   "oldest": "2026-11-24T14:24:46Z",
+   "newest": "2026-11-24T14:25:22Z",
+   "program": "approved"
+  },
+  {
+   "repo": "chunks-labz/predinex-stellar",
+   "openLabelled": 3,
+   "oldest": "2026-11-25T14:17:54Z",
+   "newest": "2026-11-25T14:17:55Z",
+   "program": "approved"
+  },
+  {
+   "repo": "codepacct/codepact-core",
+   "openLabelled": 3,
+   "oldest": "2026-11-29T16:38:12Z",
+   "newest": "2026-11-29T16:38:25Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StrataFlow-Org/strataflow-contracts",
+   "openLabelled": 3,
+   "oldest": "2026-12-09T00:17:03Z",
+   "newest": "2026-12-09T00:17:09Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "StellarTickets/blockchain",
+   "openLabelled": 3,
+   "oldest": "2026-12-13T19:01:23Z",
+   "newest": "2026-12-13T19:04:36Z",
+   "program": "approved"
+  },
+  {
+   "repo": "PayStell/paystell-website",
+   "openLabelled": 2,
+   "oldest": "2025-06-26T01:27:15Z",
+   "newest": "2025-09-25T14:41:22Z",
+   "program": "approved"
+  },
+  {
+   "repo": "PayStell/paystell-backend",
+   "openLabelled": 2,
+   "oldest": "2025-06-26T12:56:46Z",
+   "newest": "2025-07-22T07:36:17Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Fundable-Protocol/fundable",
+   "openLabelled": 2,
+   "oldest": "2025-07-01T09:08:01Z",
+   "newest": "2025-07-21T16:43:44Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "katatdrips/wavinggg",
+   "openLabelled": 2,
+   "oldest": "2025-12-17T09:03:52Z",
+   "newest": "2025-12-18T12:29:55Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "NFTopia-Foundation/nftopia",
+   "openLabelled": 2,
+   "oldest": "2026-01-19T17:10:57Z",
+   "newest": "2026-01-19T17:28:00Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "efstajas-test/test-2",
+   "openLabelled": 2,
+   "oldest": "2026-01-20T18:29:58Z",
+   "newest": "2026-02-14T14:31:10Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "parkerwinner/kor-AssetForge",
+   "openLabelled": 2,
+   "oldest": "2026-02-21T10:58:57Z",
+   "newest": "2026-02-26T12:06:01Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StellarConduit/stellarconduit-core",
+   "openLabelled": 2,
+   "oldest": "2026-03-09T13:54:26Z",
+   "newest": "2026-03-10T01:34:24Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Trustless-Work/trustlesswork-clonable-backoffice",
+   "openLabelled": 2,
+   "oldest": "2026-04-27T01:25:41Z",
+   "newest": "2026-05-08T07:40:43Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StellarQuorum/StellarQuorum",
+   "openLabelled": 2,
+   "oldest": "2026-05-18T09:39:58Z",
+   "newest": "2026-10-08T21:47:31Z",
+   "program": "approved"
+  },
+  {
+   "repo": "artisyn-io/artisyn.io",
+   "openLabelled": 2,
+   "oldest": "2026-05-27T10:30:23Z",
+   "newest": "2026-05-27T10:31:15Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Maki-Zeninn/stellar-router",
+   "openLabelled": 2,
+   "oldest": "2026-05-27T16:10:37Z",
+   "newest": "2026-11-18T19:34:33Z",
+   "program": "approved"
+  },
+  {
+   "repo": "soterika/aura-vault-protocol",
+   "openLabelled": 2,
+   "oldest": "2026-06-24T13:11:25Z",
+   "newest": "2026-06-24T13:11:26Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Kevin737866/stellar-identity-credentials-sdk",
+   "openLabelled": 2,
+   "oldest": "2026-06-25T14:07:21Z",
+   "newest": "2026-06-25T14:07:23Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Kevin737866/stellar-cross-border-payments-sdk",
+   "openLabelled": 2,
+   "oldest": "2026-06-25T19:48:37Z",
+   "newest": "2026-06-26T18:30:24Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Dev-AdeTutu/Stellar-Solar-Grid",
+   "openLabelled": 2,
+   "oldest": "2026-07-24T01:41:10Z",
+   "newest": "2026-07-24T01:41:13Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Epta-Node/Linkora-social",
+   "openLabelled": 2,
+   "oldest": "2026-07-24T23:07:22Z",
+   "newest": "2026-10-19T07:11:36Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Stellar-split/split-contracts",
+   "openLabelled": 2,
+   "oldest": "2026-07-25T10:00:14Z",
+   "newest": "2026-08-28T22:46:36Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Soro-Bix/soroban-scaffold",
+   "openLabelled": 2,
+   "oldest": "2026-08-08T14:43:25Z",
+   "newest": "2026-08-08T14:43:59Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "LedgerParity/ledger-parity-connectors",
+   "openLabelled": 2,
+   "oldest": "2026-08-14T11:13:08Z",
+   "newest": "2026-08-14T11:13:12Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "LedgerParity/ledger-parity-cli",
+   "openLabelled": 2,
+   "oldest": "2026-08-14T11:13:15Z",
+   "newest": "2026-08-14T11:13:18Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Arena1X/InsightArena",
+   "openLabelled": 2,
+   "oldest": "2026-08-24T11:39:31Z",
+   "newest": "2026-08-24T11:42:31Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Consulting-Manao/tansu",
+   "openLabelled": 2,
+   "oldest": "2026-08-26T01:29:21Z",
+   "newest": "2026-11-18T18:59:07Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ourdao/ourdao-contracts",
+   "openLabelled": 2,
+   "oldest": "2026-08-26T12:22:26Z",
+   "newest": "2026-10-17T09:34:20Z",
+   "program": "approved"
+  },
+  {
+   "repo": "fundkeep-web/fundkeep-contract",
+   "openLabelled": 2,
+   "oldest": "2026-09-12T13:12:16Z",
+   "newest": "2026-09-12T13:12:18Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "fundkeep-web/fundkeep-indexer",
+   "openLabelled": 2,
+   "oldest": "2026-09-12T13:12:20Z",
+   "newest": "2026-09-12T13:12:22Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "SoroLabs/pifp-stellar",
+   "openLabelled": 2,
+   "oldest": "2026-09-16T12:34:38Z",
+   "newest": "2026-09-16T15:17:44Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "fundkeep-web/fundkeep-app",
+   "openLabelled": 2,
+   "oldest": "2026-09-16T22:35:41Z",
+   "newest": "2026-09-16T22:35:45Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "David1984TK/Bimex",
+   "openLabelled": 2,
+   "oldest": "2026-09-17T23:37:24Z",
+   "newest": "2026-11-18T15:50:48Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Fidelis900/soroban-starter-kit",
+   "openLabelled": 2,
+   "oldest": "2026-09-22T06:56:10Z",
+   "newest": "2026-09-22T06:56:11Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Stellar-Unified-Price-Oracle/-Stellar-Unified-Price-Oracle-Aggregator-API-Backend",
+   "openLabelled": 2,
+   "oldest": "2026-09-23T09:35:57Z",
+   "newest": "2026-09-23T09:35:59Z",
+   "program": "approved"
+  },
+  {
+   "repo": "MergeFi/frontend",
+   "openLabelled": 2,
+   "oldest": "2026-09-27T21:51:43Z",
+   "newest": "2026-09-27T21:51:50Z",
+   "program": "approved"
+  },
+  {
+   "repo": "stellar-optics/stellar-prism",
+   "openLabelled": 2,
+   "oldest": "2026-10-13T10:47:59Z",
+   "newest": "2026-11-18T10:09:57Z",
+   "program": "approved"
+  },
+  {
+   "repo": "DepRadarOrg/DepRadar",
+   "openLabelled": 2,
+   "oldest": "2026-10-13T21:21:25Z",
+   "newest": "2026-10-13T21:22:16Z",
+   "program": "approved"
+  },
+  {
+   "repo": "dupdab/dupdapp_stellar",
+   "openLabelled": 2,
+   "oldest": "2026-10-14T13:31:52Z",
+   "newest": "2026-11-18T15:11:13Z",
+   "program": "approved"
+  },
+  {
+   "repo": "TrustFi-Protocol/trustchain-escrow",
+   "openLabelled": 2,
+   "oldest": "2026-10-15T11:10:22Z",
+   "newest": "2026-10-15T11:10:34Z",
+   "program": "approved"
+  },
+  {
+   "repo": "MindFlowInteractive/quest-service",
+   "openLabelled": 2,
+   "oldest": "2026-10-16T19:46:34Z",
+   "newest": "2026-10-16T19:50:36Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Hamplard-Hub/Hamplard--contracts",
+   "openLabelled": 2,
+   "oldest": "2026-10-17T13:24:30Z",
+   "newest": "2026-10-17T13:25:26Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Afristore/marketplace",
+   "openLabelled": 2,
+   "oldest": "2026-10-22T09:14:04Z",
+   "newest": "2026-11-20T13:28:05Z",
+   "program": "approved"
+  },
+  {
+   "repo": "MindFlowInteractive/quest-contract",
+   "openLabelled": 2,
+   "oldest": "2026-10-22T10:17:37Z",
+   "newest": "2026-10-22T10:18:06Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Nexacore-Org/NexaFx-js",
+   "openLabelled": 2,
+   "oldest": "2026-11-01T13:12:22Z",
+   "newest": "2026-11-01T13:12:39Z",
+   "program": "approved"
+  },
+  {
+   "repo": "HyperDevTools/stellar-toolkit",
+   "openLabelled": 2,
+   "oldest": "2026-11-03T15:10:15Z",
+   "newest": "2026-11-06T11:32:48Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Lead-Studios/veritix-web",
+   "openLabelled": 2,
+   "oldest": "2026-11-10T08:33:24Z",
+   "newest": "2026-11-10T08:33:28Z",
+   "program": "approved"
+  },
+  {
+   "repo": "DocForum/docforum-core",
+   "openLabelled": 2,
+   "oldest": "2026-11-12T19:41:30Z",
+   "newest": "2026-11-12T19:41:57Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SkyyNineCrew/Quoin",
+   "openLabelled": 2,
+   "oldest": "2026-11-15T19:32:47Z",
+   "newest": "2026-11-15T19:32:54Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Heliobond/frontend",
+   "openLabelled": 2,
+   "oldest": "2026-11-17T06:17:29Z",
+   "newest": "2026-11-17T06:17:34Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Agrisettle/HarvestLock-Contracts",
+   "openLabelled": 2,
+   "oldest": "2026-11-17T22:03:38Z",
+   "newest": "2026-11-17T22:06:38Z",
+   "program": "approved"
+  },
+  {
+   "repo": "PolarisQ-xyz/polaris-frontend",
+   "openLabelled": 2,
+   "oldest": "2026-11-18T05:40:54Z",
+   "newest": "2026-11-18T05:41:21Z",
+   "program": "approved"
+  },
+  {
+   "repo": "TwinTrustMainstay/Mainstay",
+   "openLabelled": 2,
+   "oldest": "2026-11-18T10:09:03Z",
+   "newest": "2026-11-18T10:09:33Z",
+   "program": "approved"
+  },
+  {
+   "repo": "CarbonScribe/carbon-scribe",
+   "openLabelled": 2,
+   "oldest": "2026-11-18T14:41:38Z",
+   "newest": "2026-11-18T14:48:50Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Soroban-Pulse/SorobanPulse",
+   "openLabelled": 2,
+   "oldest": "2026-11-18T15:11:54Z",
+   "newest": "2026-11-18T15:11:57Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Onipinsaiye/predifi",
+   "openLabelled": 2,
+   "oldest": "2026-11-18T21:19:07Z",
+   "newest": "2026-11-18T21:19:14Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Facil-Pay/facilpay-frontend",
+   "openLabelled": 2,
+   "oldest": "2026-11-19T10:36:29Z",
+   "newest": "2026-11-19T10:37:42Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Facil-Pay/facilpay-sdk",
+   "openLabelled": 2,
+   "oldest": "2026-11-19T15:19:21Z",
+   "newest": "2026-11-19T15:19:29Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Neurowealth/NeuroWealth-Frontend",
+   "openLabelled": 2,
+   "oldest": "2026-11-21T20:26:11Z",
+   "newest": "2026-11-21T20:26:20Z",
+   "program": "approved"
+  },
+  {
+   "repo": "plimsoll-protocol/plimsoll-indexer",
+   "openLabelled": 2,
+   "oldest": "2026-11-24T19:13:49Z",
+   "newest": "2026-11-24T19:18:51Z",
+   "program": "approved"
+  },
+  {
+   "repo": "PayStell/paystell-contracts",
+   "openLabelled": 1,
+   "oldest": "2025-09-30T01:24:08Z",
+   "newest": "2025-09-30T01:24:08Z",
+   "program": "approved"
+  },
+  {
+   "repo": "koopay-io/koopay",
+   "openLabelled": 1,
+   "oldest": "2026-01-21T04:44:00Z",
+   "newest": "2026-01-21T04:44:00Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Cylo-Traders/Agrocylo-Global",
+   "openLabelled": 1,
+   "oldest": "2026-03-16T16:20:52Z",
+   "newest": "2026-03-16T16:20:52Z",
+   "program": "approved"
+  },
+  {
+   "repo": "LightForgeHub/SkillSphere-Contracts",
+   "openLabelled": 1,
+   "oldest": "2026-03-23T12:54:31Z",
+   "newest": "2026-03-23T12:54:31Z",
+   "program": "approved"
+  },
+  {
+   "repo": "0xdevcollins/useroutr",
+   "openLabelled": 1,
+   "oldest": "2026-04-04T07:52:51Z",
+   "newest": "2026-04-04T07:52:51Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Pvsaint/StellarRoute",
+   "openLabelled": 1,
+   "oldest": "2026-04-24T18:49:40Z",
+   "newest": "2026-04-24T18:49:40Z",
+   "program": "not listed",
+   "sameNameAsApproved": "StellarRoute/StellarRoute"
+  },
+  {
+   "repo": "astera-hq/Astera",
+   "openLabelled": 1,
+   "oldest": "2026-05-26T18:52:56Z",
+   "newest": "2026-05-26T18:52:56Z",
+   "program": "approved"
+  },
+  {
+   "repo": "decentralized-time-lock-vault/Decentralized-Time-Lock-Vault",
+   "openLabelled": 1,
+   "oldest": "2026-05-26T23:38:48Z",
+   "newest": "2026-05-26T23:38:48Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Emmyt24/nova-launch",
+   "openLabelled": 1,
+   "oldest": "2026-05-30T12:37:41Z",
+   "newest": "2026-05-30T12:37:41Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SoroStream/sorostream-app",
+   "openLabelled": 1,
+   "oldest": "2026-06-26T12:13:14Z",
+   "newest": "2026-06-26T12:13:14Z",
+   "program": "approved"
+  },
+  {
+   "repo": "LabsCrypt/flowfi",
+   "openLabelled": 1,
+   "oldest": "2026-06-27T20:01:14Z",
+   "newest": "2026-06-27T20:01:14Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Arenax-gaming/ArenaX-frontend",
+   "openLabelled": 1,
+   "oldest": "2026-06-29T06:54:03Z",
+   "newest": "2026-06-29T06:54:03Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "sorotrail/SoroTrail",
+   "openLabelled": 1,
+   "oldest": "2026-07-21T16:05:26Z",
+   "newest": "2026-07-21T16:05:26Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SoroWill/sorowill-sdk",
+   "openLabelled": 1,
+   "oldest": "2026-07-24T13:00:37Z",
+   "newest": "2026-07-24T13:00:37Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Stellar-split/split-sdk",
+   "openLabelled": 1,
+   "oldest": "2026-07-25T10:07:29Z",
+   "newest": "2026-07-25T10:07:29Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Ding-Payments/ding-server",
+   "openLabelled": 1,
+   "oldest": "2026-07-25T17:01:32Z",
+   "newest": "2026-07-25T17:01:32Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Ding-Payments/ding-payments",
+   "openLabelled": 1,
+   "oldest": "2026-07-25T17:01:55Z",
+   "newest": "2026-07-25T17:01:55Z",
+   "program": "approved"
+  },
+  {
+   "repo": "TrustUp-app/TrustUp-API",
+   "openLabelled": 1,
+   "oldest": "2026-08-15T16:12:39Z",
+   "newest": "2026-08-15T16:12:39Z",
+   "program": "approved"
+  },
+  {
+   "repo": "HarvestFinance/Harvest-Finance",
+   "openLabelled": 1,
+   "oldest": "2026-08-22T12:08:10Z",
+   "newest": "2026-08-22T12:08:10Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "ANTAPEX/Soroban-Registry",
+   "openLabelled": 1,
+   "oldest": "2026-08-24T14:25:02Z",
+   "newest": "2026-08-24T14:25:02Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "ANYTECHS/clips-contract",
+   "openLabelled": 1,
+   "oldest": "2026-08-25T15:02:38Z",
+   "newest": "2026-08-25T15:02:38Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Kevin737866/-stellar-analytics-dashboard",
+   "openLabelled": 1,
+   "oldest": "2026-08-26T20:01:41Z",
+   "newest": "2026-08-26T20:01:41Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SoroWill/sorowill-app",
+   "openLabelled": 1,
+   "oldest": "2026-08-27T12:26:55Z",
+   "newest": "2026-08-27T12:26:55Z",
+   "program": "approved"
+  },
+  {
+   "repo": "geevapp/geev",
+   "openLabelled": 1,
+   "oldest": "2026-08-27T15:45:21Z",
+   "newest": "2026-08-27T15:45:21Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Invoice-Liquidity-Network/ILN-Frontend",
+   "openLabelled": 1,
+   "oldest": "2026-08-27T18:47:50Z",
+   "newest": "2026-08-27T18:47:50Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ezedike-evan/test-mate",
+   "openLabelled": 1,
+   "oldest": "2026-09-03T14:10:19Z",
+   "newest": "2026-09-03T14:10:19Z",
+   "program": "not listed"
+  },
+  {
+   "repo": "Haroldwonder/TrustLink",
+   "openLabelled": 1,
+   "oldest": "2026-09-03T14:55:27Z",
+   "newest": "2026-09-03T14:55:27Z",
+   "program": "approved"
+  },
+  {
+   "repo": "HyperSafeD/Sanctifier",
+   "openLabelled": 1,
+   "oldest": "2026-09-24T02:15:09Z",
+   "newest": "2026-09-24T02:15:09Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Parashield-Protocol/parashield-backend",
+   "openLabelled": 1,
+   "oldest": "2026-09-25T02:23:17Z",
+   "newest": "2026-09-25T02:23:17Z",
+   "program": "approved"
+  },
+  {
+   "repo": "emdevelopa/Stellar_Payment_API",
+   "openLabelled": 1,
+   "oldest": "2026-09-25T11:10:15Z",
+   "newest": "2026-09-25T11:10:15Z",
+   "program": "approved"
+  },
+  {
+   "repo": "stellarmarket-labs/stellar-market",
+   "openLabelled": 1,
+   "oldest": "2026-09-27T17:49:28Z",
+   "newest": "2026-09-27T17:49:28Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Velar-Bonds/Velar",
+   "openLabelled": 1,
+   "oldest": "2026-09-28T19:18:33Z",
+   "newest": "2026-09-28T19:18:33Z",
+   "program": "approved"
+  },
+  {
+   "repo": "veridatum-labs/earnproof-contracts",
+   "openLabelled": 1,
+   "oldest": "2026-10-09T22:40:26Z",
+   "newest": "2026-10-09T22:40:26Z",
+   "program": "approved"
+  },
+  {
+   "repo": "unajiogenyi05-hub/soroban-vesting-platform",
+   "openLabelled": 1,
+   "oldest": "2026-10-12T18:33:51Z",
+   "newest": "2026-10-12T18:33:51Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ritik4ever/stellar-portfolio-rebalancer",
+   "openLabelled": 1,
+   "oldest": "2026-10-14T17:23:31Z",
+   "newest": "2026-10-14T17:23:31Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Octo-Protocol-org/Octo-frontend",
+   "openLabelled": 1,
+   "oldest": "2026-10-15T14:46:20Z",
+   "newest": "2026-10-15T14:46:20Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Iris-IV/ProofOfHeart-frontend",
+   "openLabelled": 1,
+   "oldest": "2026-10-15T15:08:49Z",
+   "newest": "2026-10-15T15:08:49Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SO4-Markets/contracts",
+   "openLabelled": 1,
+   "oldest": "2026-10-15T17:19:13Z",
+   "newest": "2026-10-15T17:19:13Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SnigdhaMandal/SettleX",
+   "openLabelled": 1,
+   "oldest": "2026-10-15T18:54:56Z",
+   "newest": "2026-10-15T18:54:56Z",
+   "program": "approved"
+  },
+  {
+   "repo": "soumen0818/C-Pay",
+   "openLabelled": 1,
+   "oldest": "2026-10-16T16:37:33Z",
+   "newest": "2026-10-16T16:37:33Z",
+   "program": "approved"
+  },
+  {
+   "repo": "MDTechLabs/GasGuard",
+   "openLabelled": 1,
+   "oldest": "2026-10-18T11:04:58Z",
+   "newest": "2026-10-18T11:04:58Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Tx-wat/stellar-txwatch-core",
+   "openLabelled": 1,
+   "oldest": "2026-10-19T18:23:34Z",
+   "newest": "2026-10-19T18:23:34Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StellarState/SS-frontend",
+   "openLabelled": 1,
+   "oldest": "2026-10-21T12:58:31Z",
+   "newest": "2026-10-21T12:58:31Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ada-nwali/AutoMint",
+   "openLabelled": 1,
+   "oldest": "2026-10-21T14:35:31Z",
+   "newest": "2026-10-21T14:35:31Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StellarPOS-App/surface",
+   "openLabelled": 1,
+   "oldest": "2026-10-27T17:37:44Z",
+   "newest": "2026-10-27T17:37:44Z",
+   "program": "approved"
+  },
+  {
+   "repo": "trustflow-protocol/trustflow-backend",
+   "openLabelled": 1,
+   "oldest": "2026-10-29T11:57:15Z",
+   "newest": "2026-10-29T11:57:15Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Nexacore-Org/NexaFx-backend",
+   "openLabelled": 1,
+   "oldest": "2026-11-01T18:26:46Z",
+   "newest": "2026-11-01T18:26:46Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Lead-Studios/veritix-contract",
+   "openLabelled": 1,
+   "oldest": "2026-11-10T08:21:10Z",
+   "newest": "2026-11-10T08:21:10Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StellarCommons/Stellar-Explain",
+   "openLabelled": 1,
+   "oldest": "2026-11-10T08:53:35Z",
+   "newest": "2026-11-10T08:53:35Z",
+   "program": "approved"
+  },
+  {
+   "repo": "DocForum/docforum-web",
+   "openLabelled": 1,
+   "oldest": "2026-11-12T19:45:56Z",
+   "newest": "2026-11-12T19:45:56Z",
+   "program": "approved"
+  },
+  {
+   "repo": "AudioBitsStellar/AudioBlock_Backend",
+   "openLabelled": 1,
+   "oldest": "2026-11-12T20:26:20Z",
+   "newest": "2026-11-12T20:26:20Z",
+   "program": "approved"
+  },
+  {
+   "repo": "PolarisQ-xyz/polaris-contracts",
+   "openLabelled": 1,
+   "oldest": "2026-11-13T07:13:55Z",
+   "newest": "2026-11-13T07:13:55Z",
+   "program": "approved"
+  },
+  {
+   "repo": "abore9769/SorobanAnchor",
+   "openLabelled": 1,
+   "oldest": "2026-11-14T13:15:13Z",
+   "newest": "2026-11-14T13:15:13Z",
+   "program": "approved"
+  },
+  {
+   "repo": "JiggyStell/Stardial",
+   "openLabelled": 1,
+   "oldest": "2026-11-15T19:27:01Z",
+   "newest": "2026-11-15T19:27:01Z",
+   "program": "approved"
+  },
+  {
+   "repo": "OdyxeeeLabs/Perigee",
+   "openLabelled": 1,
+   "oldest": "2026-11-15T19:54:45Z",
+   "newest": "2026-11-15T19:54:45Z",
+   "program": "approved"
+  },
+  {
+   "repo": "xebra-org/xebra",
+   "openLabelled": 1,
+   "oldest": "2026-11-15T20:46:50Z",
+   "newest": "2026-11-15T20:46:50Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Goldii-locks/escrow-contract",
+   "openLabelled": 1,
+   "oldest": "2026-11-16T10:29:04Z",
+   "newest": "2026-11-16T10:29:04Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Tallybook-Org/tallybook",
+   "openLabelled": 1,
+   "oldest": "2026-11-16T18:02:34Z",
+   "newest": "2026-11-16T18:02:34Z",
+   "program": "approved"
+  },
+  {
+   "repo": "soroauth/soroauth-go",
+   "openLabelled": 1,
+   "oldest": "2026-11-16T18:03:06Z",
+   "newest": "2026-11-16T18:03:06Z",
+   "program": "approved"
+  },
+  {
+   "repo": "ramspec-labs/rampspec-backend",
+   "openLabelled": 1,
+   "oldest": "2026-11-16T23:01:06Z",
+   "newest": "2026-11-16T23:01:06Z",
+   "program": "approved"
+  },
+  {
+   "repo": "OphirPay/OphirPay",
+   "openLabelled": 1,
+   "oldest": "2026-11-17T08:31:43Z",
+   "newest": "2026-11-17T08:31:43Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SorobanPool/sorobanpool-contracts",
+   "openLabelled": 1,
+   "oldest": "2026-11-17T10:50:50Z",
+   "newest": "2026-11-17T10:50:50Z",
+   "program": "approved"
+  },
+  {
+   "repo": "SaboStudios/Tycoon-Monorepo",
+   "openLabelled": 1,
+   "oldest": "2026-11-17T12:05:55Z",
+   "newest": "2026-11-17T12:05:55Z",
+   "program": "approved"
+  },
+  {
+   "repo": "mux-labs/mux-contracts",
+   "openLabelled": 1,
+   "oldest": "2026-11-17T12:57:28Z",
+   "newest": "2026-11-17T12:57:28Z",
+   "program": "approved"
+  },
+  {
+   "repo": "QuorumCredit/QuorumCredit",
+   "openLabelled": 1,
+   "oldest": "2026-11-18T10:06:50Z",
+   "newest": "2026-11-18T10:06:50Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Esbeevybz/skymoonscope",
+   "openLabelled": 1,
+   "oldest": "2026-11-18T11:17:09Z",
+   "newest": "2026-11-18T11:17:09Z",
+   "program": "approved"
+  },
+  {
+   "repo": "CodeGirlsInc/SMALDA",
+   "openLabelled": 1,
+   "oldest": "2026-11-18T11:31:16Z",
+   "newest": "2026-11-18T11:31:16Z",
+   "program": "approved"
+  },
+  {
+   "repo": "os630800-sb33/0b33",
+   "openLabelled": 1,
+   "oldest": "2026-11-18T11:55:04Z",
+   "newest": "2026-11-18T11:55:04Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Tx-wat/stellar-txwatch-contracts",
+   "openLabelled": 1,
+   "oldest": "2026-11-18T13:52:37Z",
+   "newest": "2026-11-18T13:52:37Z",
+   "program": "approved"
+  },
+  {
+   "repo": "RetinaX-Org/RetinaX",
+   "openLabelled": 1,
+   "oldest": "2026-11-18T13:56:08Z",
+   "newest": "2026-11-18T13:56:08Z",
+   "program": "approved"
+  },
+  {
+   "repo": "starboytiimz/procuresettle",
+   "openLabelled": 1,
+   "oldest": "2026-11-18T14:41:39Z",
+   "newest": "2026-11-18T14:41:39Z",
+   "program": "approved"
+  },
+  {
+   "repo": "JafetCHVDev/soroban-quest",
+   "openLabelled": 1,
+   "oldest": "2026-11-18T16:52:22Z",
+   "newest": "2026-11-18T16:52:22Z",
+   "program": "approved"
+  },
+  {
+   "repo": "TricklePay/tricklepay-backend",
+   "openLabelled": 1,
+   "oldest": "2026-11-18T20:55:53Z",
+   "newest": "2026-11-18T20:55:53Z",
+   "program": "approved"
+  },
+  {
+   "repo": "KCEE0901/trustchain-escrow",
+   "openLabelled": 1,
+   "oldest": "2026-11-18T22:37:51Z",
+   "newest": "2026-11-18T22:37:51Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Trellis-Ecosystem/trellis",
+   "openLabelled": 1,
+   "oldest": "2026-11-19T08:59:28Z",
+   "newest": "2026-11-19T08:59:28Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Stanley471/FantasyXI",
+   "openLabelled": 1,
+   "oldest": "2026-11-19T09:07:00Z",
+   "newest": "2026-11-19T09:07:00Z",
+   "program": "approved"
+  },
+  {
+   "repo": "feyisaralawal/Bazaar",
+   "openLabelled": 1,
+   "oldest": "2026-11-19T09:30:47Z",
+   "newest": "2026-11-19T09:30:47Z",
+   "program": "approved"
+  },
+  {
+   "repo": "INVERSEARENA/inversearena-frontend",
+   "openLabelled": 1,
+   "oldest": "2026-11-19T09:35:57Z",
+   "newest": "2026-11-19T09:35:57Z",
+   "program": "approved"
+  },
+  {
+   "repo": "frienzy514-png/stellar-TrueStub",
+   "openLabelled": 1,
+   "oldest": "2026-11-19T10:47:40Z",
+   "newest": "2026-11-19T10:47:40Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Viky207/QiuckEx",
+   "openLabelled": 1,
+   "oldest": "2026-11-19T14:36:46Z",
+   "newest": "2026-11-19T14:36:46Z",
+   "program": "approved"
+  },
+  {
+   "repo": "theblockcade/stellarcade",
+   "openLabelled": 1,
+   "oldest": "2026-11-19T15:47:38Z",
+   "newest": "2026-11-19T15:47:38Z",
+   "program": "approved"
+  },
+  {
+   "repo": "OlaGreat/starbound-realms",
+   "openLabelled": 1,
+   "oldest": "2026-11-20T11:10:36Z",
+   "newest": "2026-11-20T11:10:36Z",
+   "program": "approved"
+  },
+  {
+   "repo": "blockchain-maxis/signet",
+   "openLabelled": 1,
+   "oldest": "2026-11-21T07:24:55Z",
+   "newest": "2026-11-21T07:24:55Z",
+   "program": "approved"
+  },
+  {
+   "repo": "john2ydep2-gt/PERO-J",
+   "openLabelled": 1,
+   "oldest": "2026-11-21T16:46:27Z",
+   "newest": "2026-11-21T16:46:27Z",
+   "program": "approved"
+  },
+  {
+   "repo": "StellarPOS-App/contracts",
+   "openLabelled": 1,
+   "oldest": "2026-11-22T20:11:47Z",
+   "newest": "2026-11-22T20:11:47Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Kaycee276/Chesster",
+   "openLabelled": 1,
+   "oldest": "2026-11-23T17:33:44Z",
+   "newest": "2026-11-23T17:33:44Z",
+   "program": "approved"
+  },
+  {
+   "repo": "Micopay/micopay-rentas",
+   "openLabelled": 1,
+   "oldest": "2026-11-23T22:49:54Z",
+   "newest": "2026-11-23T22:49:54Z",
+   "program": "approved"
+  },
+  {
+   "repo": "LynxXProtocol/Pactum",
+   "openLabelled": 1,
+   "oldest": "2026-11-30T16:10:20Z",
+   "newest": "2026-11-30T16:10:20Z",
+   "program": "approved"
+  },
+  {
+   "repo": "sorark-labs/sorark",
+   "openLabelled": 1,
+   "oldest": "2026-12-14T19:35:55Z",
+   "newest": "2026-12-14T19:35:55Z",
+   "program": "approved"
+  }
+ ]
+}

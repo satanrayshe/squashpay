@@ -113,14 +113,14 @@ export function fromUnits(units, decimals = 7) {
 }
 
 /**
- * @param {{rpcUrl?: string, networkPassphrase?: string, contractId: string, explorer?: string}} cfg
+ * @param {{rpcUrl?: string, networkPassphrase?: string, contractId?: string, explorer?: string}} cfg  contractId may be left out only for deployment
  */
 export function makeChain(cfg) {
   const rpcUrl = cfg.rpcUrl ?? TESTNET.rpcUrl;
   const networkPassphrase = cfg.networkPassphrase ?? TESTNET.networkPassphrase;
   const explorer = cfg.explorer ?? TESTNET.explorer;
   const server = new rpc.Server(rpcUrl, { allowHttp: rpcUrl.startsWith('http://') });
-  const escrow = new Contract(cfg.contractId);
+  const escrow = cfg.contractId ? new Contract(cfg.contractId) : null;
   /** @type {Map<string, {symbol: string, decimals: number, asset: Asset|null}>} */
   const tokenCache = new Map();
 
@@ -245,6 +245,9 @@ export function makeChain(cfg) {
 
     /** Token contract id of a classic asset (its Stellar Asset Contract). */
     tokenId: (asset) => asset.contractId(networkPassphrase),
+
+    /** Close time of the latest ledger, unix seconds: the clock the contract itself uses. */
+    now: async () => Number((await server.getLatestLedger()).closeTime),
 
     /** @returns {Promise<number>} */
     count: () => read(escrow, 'count'),

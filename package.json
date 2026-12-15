@@ -1,5 +1,5 @@
 {
-  "name": "mergebox",
+  "name": "squashpay",
   "version": "0.1.0",
   "description": "Merge-to-pay bounties for GitHub issues, escrowed on Stellar",
   "scripts": {

@@ -2,8 +2,8 @@
 
 import { fromUnits } from './chain.js';
 
-export const BRAND = 'Mergebox';
-const MARK = 'mergebox';
+export const BRAND = 'Squashpay';
+const MARK = 'squashpay';
 
 export const marker = (...parts) => `<!-- ${MARK}:${parts.join(':')} -->`;
 const short = (a) => `${a.slice(0, 6)}...${a.slice(-6)}`;

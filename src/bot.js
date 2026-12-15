@@ -4,7 +4,7 @@
 import { parseClaim, resolveClaim } from './claims.js';
 import { mentions } from './keywords.js';
 import * as msg from './messages.js';
-import { ourOpenBounties, settleBounty } from './settle.js';
+import { clock, ourOpenBounties, settleBounty } from './settle.js';
 import { STATUS } from './verifier.js';
 
 /**
@@ -146,7 +146,7 @@ async function settleAndReport(ctx, repo, pr, bounty, existingComments) {
  * ones, bind new claims, and pay merges that an event missed.
  */
 export async function sweep(ctx, repo) {
-  const now = ctx.now ? ctx.now() : Math.floor(Date.now() / 1000);
+  const now = await clock(ctx);
   const mine = (await ctx.chain.all()).filter(
     (b) => b.status === STATUS.OPEN && b.repo.toLowerCase() === repo.toLowerCase() && b.releaser === ctx.releaser.publicKey,
   );

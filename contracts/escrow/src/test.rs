@@ -71,7 +71,10 @@ fn create_locks_the_money() {
     assert_eq!(b.issue, 7);
     assert_eq!(b.assignee, None);
     assert_eq!(w.escrow.count(), 1);
-    assert_eq!(w.escrow.by_issue(&w.repo(), &7), soroban_sdk::vec![&w.env, 1]);
+    assert_eq!(
+        w.escrow.by_issue(&w.repo(), &7),
+        soroban_sdk::vec![&w.env, 1]
+    );
 }
 
 #[test]
@@ -90,7 +93,10 @@ fn create_rejects_bad_input() {
         )
     };
     assert_eq!(try_create(0, "a/b", START + DAY), Err(Ok(Error::BadAmount)));
-    assert_eq!(try_create(-5, "a/b", START + DAY), Err(Ok(Error::BadAmount)));
+    assert_eq!(
+        try_create(-5, "a/b", START + DAY),
+        Err(Ok(Error::BadAmount))
+    );
     assert_eq!(try_create(10, "a/b", START), Err(Ok(Error::BadDeadline)));
     assert_eq!(
         try_create(10, "a/b", START + MAX_LOCK_SECONDS + 1),
@@ -192,8 +198,14 @@ fn assignment_cannot_be_overwritten() {
     let id = w.create(250, true);
     w.escrow.assign(&id, &w.funder, &w.dev);
     let other = Address::generate(&w.env);
-    assert_eq!(w.escrow.try_assign(&id, &w.funder, &other), Err(Ok(Error::Assigned)));
-    assert_eq!(w.escrow.try_assign(&id, &w.releaser, &other), Err(Ok(Error::Assigned)));
+    assert_eq!(
+        w.escrow.try_assign(&id, &w.funder, &other),
+        Err(Ok(Error::Assigned))
+    );
+    assert_eq!(
+        w.escrow.try_assign(&id, &w.releaser, &other),
+        Err(Ok(Error::Assigned))
+    );
 }
 
 #[test]
@@ -255,7 +267,10 @@ fn assign_is_refused_after_the_deadline() {
     let w = world();
     let id = w.create(250, false);
     w.env.ledger().set_timestamp(START + 30 * DAY + 1);
-    assert_eq!(w.escrow.try_assign(&id, &w.funder, &w.dev), Err(Ok(Error::Expired)));
+    assert_eq!(
+        w.escrow.try_assign(&id, &w.funder, &w.dev),
+        Err(Ok(Error::Expired))
+    );
 }
 
 #[test]

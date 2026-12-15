@@ -14,8 +14,11 @@ import { STATUS, decide } from './verifier.js';
  * @property {boolean} [openClaims]
  * @property {boolean} [dryRun]     decide but never send a transaction
  * @property {(ms: number) => Promise<void>} [sleep]
- * @property {() => number} [now]   unix seconds
+ * @property {() => number|Promise<number>} [now]   unix seconds; defaults to the latest ledger's close time
  */
+
+/** The time to judge deadlines by: the ledger's own clock unless a test overrides it. */
+export const clock = async (ctx) => (ctx.now ? ctx.now() : ctx.chain.now());
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -49,7 +52,7 @@ export async function gatherFacts(ctx, repo, prNumber, issueNumber, bounty) {
         }
       : null,
     recipient,
-    now: ctx.now ? ctx.now() : Math.floor(Date.now() / 1000),
+    now: await clock(ctx),
   };
 }
 

@@ -27,6 +27,7 @@ export function fakeChain(opts = {}) {
     contractId: 'CDEMO',
     bounties,
     noTrustline,
+    now: async () => now(),
     txUrl: (hash) => `https://explorer.test/tx/${hash}`,
     contractUrl: () => 'https://explorer.test/contract/CDEMO',
     accountUrl: (a) => `https://explorer.test/account/${a}`,

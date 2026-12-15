@@ -184,7 +184,11 @@ impl BountyEscrow {
             return Err(Error::BadRepo);
         }
 
-        token::Client::new(&env, &token).transfer(&funder, &env.current_contract_address(), &amount);
+        token::Client::new(&env, &token).transfer(
+            &funder,
+            env.current_contract_address(),
+            &amount,
+        );
 
         let id = Self::count(env.clone()) + 1;
         let bounty = Bounty {
@@ -208,12 +212,24 @@ impl BountyEscrow {
         keep_instance_alive(&env);
 
         let key = DataKey::Issue(repo.clone(), issue);
-        let mut ids: Vec<u32> = env.storage().persistent().get(&key).unwrap_or(Vec::new(&env));
+        let mut ids: Vec<u32> = env
+            .storage()
+            .persistent()
+            .get(&key)
+            .unwrap_or(Vec::new(&env));
         ids.push_back(id);
         env.storage().persistent().set(&key, &ids);
         keep_alive(&env, &key);
 
-        Created { id, funder, token, amount, repo, issue }.publish(&env);
+        Created {
+            id,
+            funder,
+            token,
+            amount,
+            repo,
+            issue,
+        }
+        .publish(&env);
         Ok(id)
     }
 
@@ -237,7 +253,11 @@ impl BountyEscrow {
         }
         b.assignee = Some(contributor.clone());
         save(&env, &b);
-        AssignedEvent { id, assignee: contributor }.publish(&env);
+        AssignedEvent {
+            id,
+            assignee: contributor,
+        }
+        .publish(&env);
         Ok(())
     }
 
@@ -264,12 +284,22 @@ impl BountyEscrow {
             return Err(Error::Expired);
         }
         let to = b.assignee.clone().ok_or(Error::NotAssigned)?;
-        token::Client::new(&env, &b.token).transfer(&env.current_contract_address(), &to, &b.amount);
+        token::Client::new(&env, &b.token).transfer(
+            &env.current_contract_address(),
+            &to,
+            &b.amount,
+        );
         b.status = Status::Released;
         b.pr = pr;
         b.settled = env.ledger().timestamp();
         save(&env, &b);
-        Released { id, to, amount: b.amount, pr }.publish(&env);
+        Released {
+            id,
+            to,
+            amount: b.amount,
+            pr,
+        }
+        .publish(&env);
         Ok(())
     }
 
@@ -287,7 +317,12 @@ impl BountyEscrow {
         b.status = Status::Refunded;
         b.settled = env.ledger().timestamp();
         save(&env, &b);
-        Refunded { id, to: b.funder, amount: b.amount }.publish(&env);
+        Refunded {
+            id,
+            to: b.funder,
+            amount: b.amount,
+        }
+        .publish(&env);
         Ok(())
     }
 
@@ -306,7 +341,12 @@ impl BountyEscrow {
         b.status = Status::Cancelled;
         b.settled = env.ledger().timestamp();
         save(&env, &b);
-        Cancelled { id, to: b.funder, amount: b.amount }.publish(&env);
+        Cancelled {
+            id,
+            to: b.funder,
+            amount: b.amount,
+        }
+        .publish(&env);
         Ok(())
     }
 
@@ -355,7 +395,10 @@ impl BountyEscrow {
 }
 
 fn load(env: &Env, id: u32) -> Result<Bounty, Error> {
-    env.storage().persistent().get(&DataKey::Bounty(id)).ok_or(Error::NotFound)
+    env.storage()
+        .persistent()
+        .get(&DataKey::Bounty(id))
+        .ok_or(Error::NotFound)
 }
 
 fn load_open(env: &Env, id: u32) -> Result<Bounty, Error> {

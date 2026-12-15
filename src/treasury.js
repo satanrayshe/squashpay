@@ -144,7 +144,8 @@ export async function listRules(chain, treasury) {
   const account = client(chain, treasury);
   const count = Number((await account.get_context_rules_count()).result);
   const out = [];
-  for (let id = 0; id < count; id += 1) {
+  // Rule ids are never reused, so after a removal the ids run past the count: scan until every rule is found.
+  for (let id = 0; out.length < count && id < count + 64; id += 1) {
     try {
       const rule = (await account.get_context_rule({ context_rule_id: id })).result;
       out.push({

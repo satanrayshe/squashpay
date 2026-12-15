@@ -184,11 +184,7 @@ impl BountyEscrow {
             return Err(Error::BadRepo);
         }
 
-        token::Client::new(&env, &token).transfer(
-            &funder,
-            env.current_contract_address(),
-            &amount,
-        );
+        token::Client::new(&env, &token).transfer(&funder, env.current_contract_address(), &amount);
 
         let id = Self::count(env.clone()) + 1;
         let bounty = Bounty {

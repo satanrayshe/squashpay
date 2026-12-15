@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "description": "Merge-to-pay bounties for GitHub issues, escrowed on Stellar",
   "scripts": {
-    "test": "node --test"
+    "demo": "node scripts/demo.js",
+    "test": "node --test",
+    "deploy": "node scripts/deploy.js"
   },
   "license": "MIT",
   "type": "module",
@@ -13,5 +15,8 @@
   "private": true,
   "engines": {
     "node": ">=20"
+  },
+  "bin": {
+    "squashpay": "bin/squashpay.js"
   }
 }

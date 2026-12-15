@@ -158,7 +158,7 @@ export async function sweep(ctx, repo) {
       // Look again before the money moves: a revert inside the veto window changes the answer.
       const facts = await gatherFacts(ctx, repo, bounty.pr, bounty.issue, { ...bounty, status: STATUS.OPEN });
       const verdict = decide(facts);
-      const record = { ...base, pr: bounty.pr, code: verdict.code, failed: verdict.failed, naive: 'pay', facts: ctx.trace ? facts : undefined };
+      const record = { ...base, pr: bounty.pr, code: verdict.code, failed: verdict.failed, naive: decideNaive(facts).pay ? 'pay' : 'refuse', facts: ctx.trace ? facts : undefined };
       if (!verdict.pay) {
         const canVeto = bounty.funder === releaser;
         if (ctx.dryRun) records.push({ kind: 'would-withdraw', ...record });
